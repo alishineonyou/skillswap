@@ -31,7 +31,6 @@ type ButtonAsAnchor = ButtonOwnProps &
 
 export type ButtonProps = ButtonAsButton | ButtonAsAnchor;
 
-/** Primary UI component for user interaction */
 export const Button = (props: ButtonProps) => {
   const {
     variant = 'primary',
