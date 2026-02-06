@@ -26,3 +26,4 @@ export interface SkillFilters {
   category?: string;
   type?: 'all' | 'canTeach' | 'wantToLearn';
 }
+
