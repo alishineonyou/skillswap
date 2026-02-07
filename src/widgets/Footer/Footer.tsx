@@ -1,61 +1,45 @@
-const Footer = () => {
+import React from 'react';
+import { Logo } from '../../shared/ui/Logo';
+import styles from './Footer.module.css';
+import { Link } from 'react-router-dom';
+
+// Получаем текущий год
+const currentYear = new Date().getFullYear();
+
+export const Footer = () => {
   return (
-    <footer style={{
-      backgroundColor: '#f8f9fa',
-      borderTop: '1px solid #eaeaea',
-      padding: '40px 20px 20px',
-      marginTop: 'auto',
-    }}>
-      <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-        <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#333', marginBottom: '30px' }}>
-          SkillSwap
-        </div>
-        
-        <div style={{ 
-          display: 'grid', 
-          gridTemplateColumns: 'repeat(3, 1fr)', 
-          gap: '40px',
-          marginBottom: '40px'
-        }}>
-          <div>
-            <h4 style={{ fontSize: '16px', fontWeight: '600', color: '#333', marginBottom: '16px' }}>
-              Навигация
-            </h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <a href="/" style={{ color: '#666', textDecoration: 'none' }}>О проекте</a>
-              <a href="/" style={{ color: '#666', textDecoration: 'none' }}>Все навыки</a>
-            </div>
+    <footer className={styles.footer}>
+      <div className={styles.container}>
+        {/* Логотип */}
+        <Logo isLink={false} />
+
+        {/* Блок с копирайтом */}
+        <span className={styles.copyright}>
+          Skillswap – {currentYear}
+        </span>
+
+        {/* Основное меню футера */}
+        <div className={styles.footerLinks}>
+          <div className={styles.col}>
+            <ul>
+              <li><Link to="/about">О проекте</Link></li>
+              <li><Link to="/skills">Все навыки</Link></li>
+            </ul>
           </div>
-          
-          <div>
-            <h4 style={{ fontSize: '16px', fontWeight: '600', color: '#333', marginBottom: '16px' }}>
-              Информация
-            </h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <a href="/" style={{ color: '#666', textDecoration: 'none' }}>Контакты</a>
-              <a href="/" style={{ color: '#666', textDecoration: 'none' }}>Блог</a>
-            </div>
+
+          <div className={styles.col}>
+            <ul>
+              <li><Link to="/contacts">Контакты</Link></li>
+              <li><Link to="/blog">Блог</Link></li>
+            </ul>
           </div>
-          
-          <div>
-            <h4 style={{ fontSize: '16px', fontWeight: '600', color: '#333', marginBottom: '16px' }}>
-              Правовая информация
-            </h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <a href="/" style={{ color: '#666', textDecoration: 'none' }}>Политика конфиденциальности</a>
-              <a href="/" style={{ color: '#666', textDecoration: 'none' }}>Пользовательское соглашение</a>
-            </div>
+
+          <div className={styles.col}>
+            <ul>
+              <li><Link to="/privacy">Политика конфиденциальности</Link></li>
+              <li><Link to="/terms">Пользовательское соглашение</Link></li>
+            </ul>
           </div>
-        </div>
-        
-        <div style={{ 
-          textAlign: 'center', 
-          color: '#999', 
-          fontSize: '14px',
-          paddingTop: '20px',
-          borderTop: '1px solid #eaeaea'
-        }}>
-          © SkillSwap — 2025
         </div>
       </div>
     </footer>
