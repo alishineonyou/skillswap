@@ -1,0 +1,21 @@
+:root {
+  /*colors*/
+  --bg-color: #ffffff;
+  --text-color: #253017;
+  --color-accent: #abd27a;
+  --color-accent-alt: #ebe5c5;
+  --color-error: #bf3920;
+  /* Typography */
+  --font-family-base:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans',
+    'Droid Sans', 'Helvetica Neue', sans-serif;
+  /*weight*/
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  /*size*/
+  --font-size-xl: 32px;
+  --font-size-lg: 20px;
+  --font-size-md: 16px;
+  --font-size-xs: 12px;
+}

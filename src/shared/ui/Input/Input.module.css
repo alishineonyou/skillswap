@@ -1,0 +1,135 @@
+.inputWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.inputLabel {
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: #253017;
+}
+
+.inputContainer {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #C7CFC3;
+  background-color: #FFF;
+  min-height: 48px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.inputContainer:focus-within {
+  outline: none;
+}
+
+.variant_default {
+  border-color: #C7CFC3;
+}
+
+.variant_filled {
+  background-color: #F9FAFB;
+  border-color: #C7CFC3;
+}
+
+.variant_outline {
+  border-width: 2px;
+  border-color: #253017;
+}
+
+.inputError {
+  border-color: #EF4444;
+}
+
+.inputSuccess {
+  border-color: #10B981;
+}
+
+.inputDisabled {
+  opacity: 0.6;
+  background-color: #F3F4F6;
+  cursor: not-allowed;
+}
+
+.inputLoading {
+  opacity: 0.7;
+}
+
+.inputField {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  color: #253017;
+}
+
+.inputAdornmentStart {
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.inputAdornmentEnd {
+  margin-left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.inputIconButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inputIconButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.inputSpinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(37, 48, 23, 0.1);
+  border-top: 2px solid #253017;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.inputHelper {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  color: #6B7280;
+  min-height: 16px;
+}
+
+.helperError {
+  color: #EF4444;
+}
+
+.helperSuccess {
+  color: #10B981;
+}
