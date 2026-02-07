@@ -23,7 +23,7 @@ type Story = StoryObj<typeof meta>;
 export const SubcategoryActive: Story = {
   args: {
     variant: 'subcategory',
-    defaultChecked: false,
+    defaultChecked: true,
     'aria-label': 'Subcategory checkbox',
   },
 };
