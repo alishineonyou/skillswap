@@ -1,241 +1,73 @@
-SkillSwap — Платформа обмена навыками
+# React + TypeScript + Vite
 
-🚀 Начало работы
-1. Клонирование репозитория
-# Клонируйте репозиторий
-git clone git@github.com:PM-YandexPracticum/SkillSwap_45_3.git
-cd skillswap
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-2. Установка зависимостей
-# Установите зависимости
-npm install
+Currently, two official plugins are available:
 
-3. Запуск проекта
-# Запустите сервер для разработки
-npm run dev
-После запуска откройте браузер и перейдите по адресу:
-Локальная версия: http://localhost:5173
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-4. Проверка работоспособности
-# Проверка TypeScript типов
-npm run type-check
-# Проверка линтером
-npm run lint
+## React Compiler
 
-# Форматирование кода
-npm run format
-📁 Структура проекта
-text
-src/
-├── api/              # API-клиент и моки
-├── app/              # Инициализация приложения, провайдеры
-├── pages/            # Страницы приложения
-├── widgets/          # Крупные составные блоки (Header, Footer, Sidebar)
-├── features/         # Бизнес-фичи (авторизация, избранное, заявки)
-├── entities/         # Сущности предметной области (User, Skill, Request)
-├── shared/           # Переиспользуемый код
-│   ├── ui/           # UI-компоненты (Button, Input, Modal)
-│   ├── lib/          # Вспомогательные функции
-│   ├── hooks/        # Кастомные хуки         
-└── styles/           # Глобальные стили
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-🔧 Рабочий процесс (Git Flow)
-Основные ветки
-main — стабильная ветка, только готовый к продакшену код
-develop — основная ветка для разработки
+## Expanding the ESLint configuration
 
-Работа над задачами
-Переключитесь на develop и получите актуальный код:
-git checkout develop
-git pull origin develop
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-Создайте ветку для задачи:
-git checkout -b feature/component-name
-# или
-git checkout -b fix/bug-description
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-Формат названия ветки:
-feature/ — новая фича или компонент
-fix/ — исправление бага
-refactor/ — рефакторинг без изменения функционала
-docs/ — изменения в документации
-chore/ — служебные обновления
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-Примеры:
-feature/add-header
-fix/search-input-bug
-refactor/auth-logic
-docs/update-readme
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
 
-Работайте над задачей, делайте коммиты:
-# Добавьте изменения
-git add .
-# Сделайте коммит с понятным сообщением
-git commit -m "feature: добавил компонент Header"
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-Формат коммитов (Conventional Commits):
-feature: — новая функциональность
-fix: — исправление бага
-docs: — изменения в документации
-style: — форматирование, пропущенные точки с запятыми
-refactor: — рефакторинг кода
-test: — добавление или исправление тестов
-chore: — обновление зависимостей, настройки
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-Запушьте ветку и создайте Pull Request:
-# Первый пуш в ветку
-git push -u origin feature/component-name
-
-Создайте Pull Request на GitHub:
-Перейдите в репозиторий на GitHub
-Создайте PR из вашей ветки → в ветку develop
-Добавьте описание изменений
-
-Важные правила
-Не коммитьте напрямую в develop или main
-Каждая задача = отдельная ветка
-Перед созданием PR проверьте свой код:
-npm run lint
-npm run type-check
-npm run build
-
-🛠 Технологии
-React 18 — UI библиотека
-TypeScript — типизация
-Vite — сборка и дев-сервер
-React Router 6 — маршрутизация
-CSS Modules — стилизация
-ESLint + Prettier — линтинг и форматирование
-
-📦 Скрипты package.json
-# Запуск в режиме разработки
-npm run dev
-# Сборка проекта
-npm run build
-# Предпросмотр собранного проекта
-npm run preview
-# Проверка TypeScript
-npm run type-check
-# Проверка линтером
-npm run lint
-# Форматирование кода
-npm run format
-# Комплексная проверка (линт + типы)
-npm run check
-
-🎨 Стилизация
-Подход
-Используем CSS Modules для изоляции стилей
-Глобальные стили в src/app/styles/
-Компонентные стили рядом с компонентом
-CSS Custom Properties для тем и цветов
-
-Пример структуры стилей:
-src/shared/ui/Button/
-├── Button.tsx
-├── Button.module.css
-└── index.ts
-
-🔍 Абсолютные импорты
-В проекте настроены алиасы для удобных импортов:
-
-// Вместо:
-import { Button } from '../../../shared/ui/Button';
-
-// Используйте:
-import { Button } from '@/shared/ui/Button';
-import { Header } from '@/widgets/Header';
-import { MainPage } from '@/pages/MainPage';
-Доступные алиасы:
-
-@/* → src/*
-
-@shared/* → src/shared/*
-
-@widgets/* → src/widgets/*
-
-@pages/* → src/pages/*
-
-@features/* → src/features/*
-
-@entities/* → src/entities/*
-
-@app/* → src/app/*
-
-📝 Создание новых компонентов
-UI-компоненты (в shared/ui/)
-# Создайте папку компонента
-mkdir -p src/shared/ui/MyComponent
-
-# Создайте основные файлы
-touch src/shared/ui/MyComponent/MyComponent.tsx
-touch src/shared/ui/MyComponent/MyComponent.module.css
-touch src/shared/ui/MyComponent/index.ts
-
-# Не забудьте экспортировать компонент
-# в src/shared/ui/index.ts
-Страницы (в pages/)
-mkdir -p src/pages/MyPage
-touch src/pages/MyPage/MyPage.tsx
-touch src/pages/MyPage/index.ts
-
-🧪 Тестирование
-# Запуск тестов (когда будут добавлены)
-npm test
-# Запуск тестов в режиме watch
-npm run test:watch
-# Покрытие кода тестами
-npm run test:coverage
-
-🔌 API и моки
-На этапе разработки используем моки данных:
-// Данные находятся в:
-public/db/users.json
-public/db/skills.json
-
-// API функции в:
-src/api/
-
-🐛 Отладка
-Chrome DevTools
-React DevTools — для отладки компонентов
-Redux DevTools — для стейт-менеджмента (если будет добавлен)
-
-VS Code
-Рекомендуемые расширения:
-ESLint
-Prettier
-Error Lens
-Auto Rename Tag
-GitLens
-
-📊 Code Review Checklist
-Перед отправкой PR проверьте:
-Код проходит npm run check (линт + типы)
-Нет ошибок в консоли браузера
-Компоненты корректно отображаются
-Добавлены/обновлены типы TypeScript
-Нет закомментированного кода
-Сообщения коммитов соответствуют Conventional Commits
-Добавлены/обновлены комментарии при необходимости
-
-
-🆘 Полезные команды
-# Показать текущую ветку
-git branch --show-current
-# Список всех веток
-git branch -a
-# Показать историю коммитов
-git log --oneline -10
-# Почистить node_modules и переустановить
-rm -rf node_modules package-lock.json
-npm install
-
-🔗 Полезные ссылки
-Figma макет https://www.figma.com/design/wZhyDwsS6DyYR4Oar0zBc7/SkillSwap---%D0%94%D0%BB%D1%8F-%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%87%D0%B8%D0%BA%D0%BE%D0%B2--Copy-?node-id=713-24139&t=7f79TWMBXYaF21MT-0
-Техническое задание https://disk.yandex.ru/i/D7eaUTIc01-ZiA
-Доска задач https://github.com/orgs/PM-YandexPracticum/projects/64
-
-Важно: Если у вас возникли проблемы с настройкой окружения или работой с проектом, обратитесь к тимлиду или создайте issue в репозитории.
-
-Удачи в разработке! 🚀
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
