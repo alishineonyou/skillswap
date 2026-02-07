@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import styles from './Tag.module.css';
-
+  
 import skillsData from '../../../../public/db/skills.json';
 
 interface SkillsCategory {
@@ -58,4 +58,5 @@ export const Tag = ({ children, overflow }: TagProps) => {
   const variantClass = CATEGORY_CLASSES[categorySlug] ?? styles.tag_overflow;
 
   return <span className={`${styles.tag} ${variantClass}`}>{displayText}</span>;
+>>>>>>> develop
 };
