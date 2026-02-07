@@ -11,7 +11,6 @@ const config: StorybookConfig = {
     "@storybook/addon-a11y",
     "@storybook/addon-docs"
   ],
-  "framework": "@storybook/react-vite",
-  staticDirs: ["../public", "./public"]
+  "framework": "@storybook/react-vite"
 };
 export default config;
