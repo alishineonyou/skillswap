@@ -1,4 +1,10 @@
 /* Reset и базовые стили */
+@import './design-tokens.css';
+@import './theme.css';
+
+:root {
+  color-scheme: light dark;
+}
 * {
   box-sizing: border-box;
   padding: 0;
@@ -6,17 +12,20 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
-    Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: var(--font-family-base);
   line-height: 1.5;
-  color: #333;
+  font-size: var(--font-size-md, 16px);
+  background-color: var(--bg-color, #ffffff);
+  color: var(--text-color, #253017);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+.text-primary {
+  color: var (--text-color, #253017);
+}
 a {
-  color: #abd27a;
+  color: var(--color-accent, #abd27a);
   text-decoration: none;
 }
 
