@@ -15,7 +15,7 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    
+
     /* Абсолютные импорты */
     "baseUrl": ".",
     "paths": {
@@ -23,8 +23,12 @@
       "@shared/*": ["src/shared/*"],
       "@widgets/*": ["src/widgets/*"],
       "@pages/*": ["src/pages/*"]
-    }
+    },
+
+    /* ДОБАВЛЕНО: для CSS-модулей */
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true
   },
-  "include": ["src"],
+  "include": ["src", ".storybook"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

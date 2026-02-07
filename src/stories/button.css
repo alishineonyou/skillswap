@@ -1,0 +1,105 @@
+.storybook-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  border: 0;
+  border-radius: 12px;
+  font-family: Roboto, 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0.32px;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    transform 120ms ease;
+}
+
+.storybook-button__icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.storybook-button__content {
+  display: inline-flex;
+  align-items: center;
+}
+.storybook-button--primary {
+  width: 284px;
+  background-color: var(--Accent, #abd27a);
+  color: var(--Text, #253017);
+}
+
+.storybook-button--primary:hover {
+  background-color: var(--Button-hover, #deebc5);
+  color: var(--Text, #253017);
+}
+
+.storybook-button--primary:active {
+  background-color: var(--text-link-button-pressed, #508826);
+  color: var(--card-input, #fff);
+}
+
+.storybook-button--primary:disabled,
+.storybook-button--primary[aria-disabled='true'] {
+  background-color: var(--Disabled, #e4e8df);
+  color: var(--Caption, #69735d);
+  cursor: not-allowed;
+}
+.storybook-button--secondary {
+  width: 200px;
+  border: 1px solid var(--Accent, #abd27a);
+  background-color: var(--card-input, #fff);
+  color: var(--Text, #253017);
+}
+
+.storybook-button--secondary:hover {
+  border: 1px solid var(--Button-hover, #deebc5);
+  background-color: var(--card-input, #fff);
+  color: var(--Caption, #69735d);
+}
+
+.storybook-button--secondary:active {
+  border: 1px solid var(--text-link-button-pressed, #508826);
+  background-color: var(--card-input, #fff);
+  color: var(--Text, #253017);
+}
+
+.storybook-button--secondary:disabled,
+.storybook-button--secondary[aria-disabled='true'] {
+  border: 1px solid var(--Disabled, #e4e8df);
+  background-color: var(--card-input, #fff);
+  color: var(--Disabled-Text, #9ca197);
+  cursor: not-allowed;
+}
+
+.storybook-button--fullWidth {
+  width: 100%;
+}
+
+.storybook-button--disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+  transform: none;
+}
+
+.storybook-button--tertiary {
+  width: 200px;
+  background-color: transparent;
+  color: var(--Text, #253017);
+  border: 1px solid transparent;
+}
+.storybook-button--small {
+  padding: 10px 16px;
+}
+.storybook-button--medium {
+  padding: 12px 24px;
+}
+.storybook-button--large {
+  padding: 14px 28px;
+}
