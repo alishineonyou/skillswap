@@ -1,0 +1,39 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #253017;
+  white-space: nowrap;
+}
+
+.tag_business {
+  background-color: #EEE7F7;
+}
+
+.tag_creativity {
+  background-color: #F7E7F2;
+}
+
+.tag_languages {
+  background-color: #EBE5C5;
+}
+
+.tag_education {
+  background-color: #E7F2F6;
+}
+
+.tag_home {
+  background-color: #F7EBE5;
+}
+
+.tag_health {
+  background-color: #E9F7E7;
+}
+
+.tag_overflow {
+  background-color: #E8ECF7;
+}
