@@ -18,4 +18,12 @@
   --font-size-lg: 20px;
   --font-size-md: 16px;
   --font-size-xs: 12px;
+
+  /*category-bg-colors*/
+  --color-tag-business: #EEE7F7;
+  --color-tag-art: #F7E7F2;
+  --color-tag-language: #EBE5C5;
+  --color-tag-education: #E7F2F6;
+  --color-tag-home: #F7EBE5;
+  --color-tag-health: #E9F7E7;
 }
