@@ -3,3 +3,4 @@ export { Checkbox, CategoryCheckbox, SubcategoryCheckbox } from './Checkbox/inde
 export { Logo } from './Logo/index';
 export { Input } from './Input/index';
 export { Tag } from './Tag/index';
+export { Headline } from './Headline/index';
