@@ -13,3 +13,5 @@ export interface Skill {
 }
 
 export type SkillsResponse = Skill[];
+export type CreateSkillDto = Omit<Skill, 'id'>;
+export type UpdateSkillDto = Partial<Omit<Skill, 'id'>>;

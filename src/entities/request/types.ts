@@ -11,3 +11,11 @@ export interface SkillShareRequest {
 }
 
 export type SkillShareRequestsResponse = SkillShareRequest[];
+
+export interface CreateSkillShareRequestDto {
+  fromUserId: EntityId;
+  skillId: EntityId;
+  status?: SkillShareRequestStatus;
+}
+
+export type UpdateSkillShareRequestDto = Partial<Omit<SkillShareRequest, 'id'>>;
