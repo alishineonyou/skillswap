@@ -19,9 +19,9 @@
 .inputContainer {
   display: flex;
   align-items: center;
-  padding: 12px 16px;
-  border-radius: 8px;
-  border: 1px solid var(--input-border, #c7cfc3);
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--color-input-border, #69735D);
   background-color: var(--base-color, #ffffff);
   min-height: 48px;
   transition: all 0.2s ease;
@@ -33,17 +33,7 @@
 }
 
 .variant_default {
-  border-color: var(--input-border, #c7cfc3);
-}
-
-.variant_filled {
-  background-color: #f9fafb;
-  border-color: var(--input-border, #c7cfc3);
-}
-
-.variant_outline {
-  border-width: 2px;
-  border-color: var(--text-color, #253017);
+  border-color: var(--color-input-border, #69735D);
 }
 
 .inputError {
@@ -51,12 +41,11 @@
 }
 
 .inputSuccess {
-  border-color: var(--input-success-color, #10b981);
+  border-color: var(--color-input-border, #69735D);
 }
 
 .inputDisabled {
   opacity: 0.6;
-  background-color: var(--input-disabled-color, #f3f4f6);
   cursor: not-allowed;
 }
 
@@ -70,18 +59,23 @@
   outline: none;
   background: transparent;
   font-family: var(--font-family-base, 'Roboto', sans-serif);
-  font-size: 16px;
+  font-size: var(--font-size-md, 16px);
   color: var(--text-color, #253017);
+  caret-color: var(--color-input-caret, #508826);
+}
+
+.inputField:disabled {
+  cursor: not-allowed;
 }
 
 .inputAdornmentStart {
-  margin-right: 8px;
+  margin-right: 12px;
   display: flex;
   align-items: center;
 }
 
 .inputAdornmentEnd {
-  margin-left: 8px;
+  margin-left: 12px;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -91,7 +85,6 @@
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 16px;
   width: 24px;
   height: 24px;
   display: flex;
@@ -107,7 +100,7 @@
 .inputSpinner {
   width: 16px;
   height: 16px;
-  border: 2px solid var(--color-overlay-light, rgba(37, 48, 23, 0.1));
+  border: 2px solid var(--color-input-spinner, rgba(37, 48, 23, 0.1));
   border-top: 2px solid var(--text-color, #253017);
   border-radius: 50%;
   animation: spin 1s linear infinite;
@@ -124,9 +117,10 @@
 
 .inputHelper {
   font-family: var(--font-family-base, 'Roboto', sans-serif);
-  font-size: 12px;
+  font-size: var(--font-size-xs, 12px);
+  font-weight: var(--font-weight-regular, 400);
   line-height: 16px;
-  color: #6b7280;
+  color: var(--text-color, #253017);
   min-height: 16px;
 }
 
@@ -135,5 +129,11 @@
 }
 
 .helperSuccess {
-  color: var(--input-success-color, #10b981);
+  color: var(--text-color, #253017);
+}
+
+.inputIcon {
+  width: 24px;
+  height: 24px;
+  display: block;
 }
