@@ -6,8 +6,10 @@ import React, {
 } from 'react';
 
 import styles from './Input.module.css';
+import EyeIcon from '../../../assets/eye.svg';
+import EyeSlashIcon from '../../../assets/eye-slash.svg';
 
-export type InputVariant = 'default' | 'filled' | 'outline';
+export type InputVariant = 'default';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   variant?: InputVariant;
@@ -63,27 +65,28 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
     value != null &&
     value !== '';
 
-  const handleClear = () => {
-    if (!ref || typeof ref === 'function') {
-      // fallback - просто вызвать onChange
-      onChange?.({
-        target: { value: '' },
-      } as React.ChangeEvent<HTMLInputElement>);
-      return;
-    }
+  const handleClear = (e: React.MouseEvent) => {
+  e.preventDefault();
 
+  if (onChange) {
+    const event = {
+      target: { value: '', name: rest.name },
+      currentTarget: { value: '', name: rest.name },
+    } as React.ChangeEvent<HTMLInputElement>;
+
+    onChange(event);
+  }
+
+  if (ref && typeof ref !== 'function') {
     const inputEl = ref.current;
-    if (!inputEl) return;
-
-    const nativeSetter = Object.getOwnPropertyDescriptor(
-      HTMLInputElement.prototype,
-      'value'
-    )?.set;
-
-    nativeSetter?.call(inputEl, '');
-    inputEl.dispatchEvent(new Event('input', { bubbles: true }));
-    inputEl.focus();
-  };
+    if (inputEl) {
+      inputEl.value = '';
+      inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+      inputEl.dispatchEvent(new Event('change', { bubbles: true }));
+      inputEl.focus();
+    }
+  }
+};
 
   const wrapperClasses = [
     styles.inputWrapper,
@@ -156,8 +159,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
               className={styles.inputIconButton}
               onClick={() => setShowPassword((prev) => !prev)}
             >
-              {/* TODO: Пока в проект не добавлены нужные иконки, потом заменить */}
-              {showPassword ? '🙈' : '👁️'}
+              <img
+                src={showPassword ? EyeSlashIcon : EyeIcon}
+                alt={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
+                className={styles.inputIcon}
+              />
             </button>
           )}
 
