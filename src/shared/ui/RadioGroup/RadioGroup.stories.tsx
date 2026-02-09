@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
-import '../../app/styles/globals.css';
+import '../../../app/styles/globals.css';
 
 import { Radio } from '@/shared/ui/Radio';
-import { RadioGroup } from '@/shared/ui/RadioGroup';
+import { RadioGroup } from './RadioGroup';
 
 const meta = {
   title: 'Shared/RadioGroup',
