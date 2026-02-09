@@ -25,8 +25,8 @@
 
 .indicator {
   flex-shrink: 0;
-  width: var(--font-size-lg);
-  height: var(--font-size-lg);
+  width: 1.25rem;
+  height: 1.25rem;
   margin-top: 0.1em;
   border: 2px solid var(--text-color);
   border-radius: 50%;
@@ -43,7 +43,7 @@
 
 .input:checked + .indicator {
   background: radial-gradient(
-    circle calc(var(--font-size-lg) / 4) at center,
+    circle 0.3125rem at center,
     var(--color-accent-pressed) 100%,
     transparent 100%
   );
