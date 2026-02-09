@@ -14,3 +14,14 @@ export interface SkillExchange {
 }
 
 export type SkillExchangesResponse = SkillExchange[];
+
+export interface CreateSkillExchangeDto {
+  requestId: EntityId;
+  firstUserId: EntityId;
+  firstSkillId: EntityId;
+  secondUserId: EntityId;
+  secondSkillId: EntityId;
+  status?: SkillExchangeStatus;
+}
+
+export type UpdateSkillExchangeDto = Partial<Omit<SkillExchange, 'id'>>;

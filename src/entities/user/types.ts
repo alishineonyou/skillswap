@@ -15,3 +15,5 @@ export interface User {
 }
 
 export type UsersResponse = User[];
+export type CreateUserDto = Omit<User, 'id'>;
+export type UpdateUserDto = Partial<Omit<User, 'id'>>;
