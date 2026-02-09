@@ -1,50 +1,43 @@
 import { Logo } from '@/shared/ui/Logo';
 import { Button } from '@/shared/ui/Button';
 import { Input } from '@/shared/ui/Input';
+import styles from './Header.module.css';
 
-export const Header = () => {
+
+const Header = () => {
   return (
-    <header
-      style={{
-        backgroundColor: '#fff',
-        borderBottom: '1px solid #eaeaea',
-        padding: '16px 20px',
-      }}
-    >
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          maxWidth: '1200px',
-          margin: '0 auto',
-          gap: '20px',
-        }}
-      >
-        {/* Логотип */}
-        <Logo />
+    <header className={styles.header}>
+      <nav className={styles.nav}>
+        <Logo isLink={true} />
+        <ul className={styles.navList}>
+          <li className={styles.navItem}>
+            <a href="/about" className={styles.navLink}>
+              О проекте
+            </a>
+          </li>
+          <li className={styles.navItem}>
+            <a href="/skills" className={styles.navLink}>
+              Все навыки 
+            </a>
+            <img src="/src/assets/chevron-down.svg" alt="Раскрыть список навыков" />
+          </li>
+        </ul>
 
-        {/* Навигация */}
-        <nav style={{ display: 'flex', gap: '20px', flex: 1 }}>
-          <a href="/about" style={{ color: '#666', textDecoration: 'none' }}>
-            О проекте
-          </a>
-          <a href="/skills" style={{ color: '#666', textDecoration: 'none' }}>
-            Все навыки
-          </a>
-        </nav>
-
-        {/* Поиск */}
-        <div style={{ flex: 1, maxWidth: '300px' }}>
-          <Input />
+        <Input />
+        <button className={styles.moonButton}>
+          <img src="/src/assets/moon.svg" alt="Переключить тему" />
+        </button>
+        <div className={styles.authButtons}>
+          <Button variant="secondary" className={styles.loginButton}>
+            Войти
+          </Button>
+          <Button variant="primary" className={styles.registerButton}>
+            Зарегистрироваться
+          </Button>
         </div>
-
-        {/* Кнопки авторизации */}
-        <div style={{ display: 'flex', gap: '10px' }}>
-          <Button></Button>
-          <Button></Button>
-        </div>
-      </div>
+      </nav>
     </header>
   );
 };
+
+export default Header;
