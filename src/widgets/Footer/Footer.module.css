@@ -1,0 +1,56 @@
+@font-face {
+  font-family: 'Roboto';
+  src: url('../../assets/fonts/Roboto_Condensed-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.footer {
+  color: var(--text-color, #253017);
+  background-color: var(--bg-color, #ffffff);
+  max-width: 1440px;
+  max-height: 232px;
+  padding: 36px 32px;
+}
+
+.container {
+  color: var(--text-color, #253017);
+  font-family: var(--font-family-base, Roboto, sans-serif);
+  font-weight: var(--font-weight-regular, 400);
+  font-size: var(--font-size-md, 16px);
+  line-height: 1.5;
+  display: flex;
+  gap: 189px;
+}
+
+.logoSection {
+  display: flex;
+  flex-direction: column;
+  gap: 112px;
+}
+
+.copyright {
+  font-family: var(--font-family-base, Roboto, sans-serif);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  color: #69735d;
+  margin-top: auto; 
+}
+
+.navSection {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-block-size: 60px;
+  margin-block: auto;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
