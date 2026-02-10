@@ -1,6 +1,7 @@
 /* ==========================================================================
    Typography — semantic tokens
    Используются для новых компонентов и при рефакторинге старых
+   (синхронизировано с Figma: Typography)
    ========================================================================== */
 
 :root {
@@ -8,52 +9,58 @@
      Font families
      =============================== */
 
-  /* Заголовки: страницы, секции, сайдбар */
+  /* Headings: Jost */
   --font-family-heading: 'Jost', var(--font-family-base);
 
-  /* Основной текст UI */
+  /* UI / Body: Roboto */
   --font-family-body: 'Roboto', var(--font-family-base);
 
   /* ===============================
-     Headings (Jost, weight 500)
+     Font weights (по макету)
      =============================== */
-
-  /* h1 — заголовки страниц */
-  --heading-h1-font-size: 32px;
-  --heading-h1-line-height: 40px;
-  --heading-h1-letter-spacing: -1.1%;
-
-  /* h2 — заголовки блоков, фильтров, сайдбара */
-  --heading-h2-font-size: 24px;
-  --heading-h2-line-height: 28px;
-  --heading-h2-letter-spacing: -1.1%;
-
-  /* h3 — подзаголовки, имена в карточках */
-  --heading-h3-font-size: 20px;
-  --heading-h3-line-height: 24px;
-  --heading-h3-letter-spacing: -1.1%;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
 
   /* ===============================
-     Body / UI text (Roboto)
+     Headings (Jost Medium)
      =============================== */
 
-  /* text-control — кнопки, чекбоксы, радио, пункты сайдбара */
-  --text-control-font-size: 16px;
-  --text-control-line-height: 24px;
-  --text-control-letter-spacing: 2%;
+  /* H1 — Jost Medium — 32 / 40 */
+  --heading-h1-font-size: 32px;
+  --heading-h1-line-height: 40px;
+  --heading-h1-letter-spacing: 0;
 
-  /* text-skill — описание навыков */
-  --text-skill-font-size: 16px;
-  --text-skill-line-height: 24px;
-  --text-skill-letter-spacing: 2%;
+  /* H2 — Jost Medium — 24 / 32 */
+  --heading-h2-font-size: 24px;
+  --heading-h2-line-height: 32px;
+  --heading-h2-letter-spacing: 0;
 
-  /* text-tag — теги навыков */
-  --text-tag-font-size: 12px;
-  --text-tag-line-height: 16px;
-  --text-tag-letter-spacing: 2%;
+  /* H3 — Jost Medium — 20 / 24 */
+  --heading-h3-font-size: 20px;
+  --heading-h3-line-height: 24px;
+  --heading-h3-letter-spacing: 0;
 
-  /* text-meta — город, возраст, вторичный текст */
-  --text-meta-font-size: 12px;
-  --text-meta-line-height: 16px;
-  --text-meta-letter-spacing: 2%;
+  /* H4 — Roboto Medium — 16 / 24 */
+  --heading-h4-font-size: 16px;
+  --heading-h4-line-height: 24px;
+  --heading-h4-letter-spacing: 0;
+
+  /* Общий вес для заголовков (H1–H4) */
+  --heading-font-weight: var(--font-weight-medium);
+
+  /* ===============================
+     Body / Caption (Roboto)
+     =============================== */
+
+  /* Body — Roboto Regular — 16 / 24 */
+  --body-font-size: 16px;
+  --body-line-height: 24px;
+  --body-letter-spacing: 0;
+  --body-font-weight: var(--font-weight-regular);
+
+  /* Caption — Roboto Regular — 12 / 16 */
+  --caption-font-size: 12px;
+  --caption-line-height: 16px;
+  --caption-letter-spacing: 0;
+  --caption-font-weight: var(--font-weight-regular);
 }

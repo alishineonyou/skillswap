@@ -9,48 +9,35 @@
   width: 100%;
   padding: 0;
   margin: 0;
-  font-family: var(--font-family-heading, var(--font-family-base));
+  font-family: var(--font-family-heading);
+  font-weight: var(--heading-font-weight);
   color: var(--text-color);
 }
 
 .level-1 {
-  font-size: var(--heading-h1-font-size, var(--font-size-xl));
-  font-weight: var(--heading-h1-font-weight, var(--font-weight-medium));
-  line-height: var(--heading-h1-line-height, 40px);
-  letter-spacing: var(--heading-h1-letter-spacing, -0.011em);
+  font-size: var(--heading-h1-font-size);
+  line-height: var(--heading-h1-line-height);
+  letter-spacing: var(--heading-h1-letter-spacing);
 }
 
 .level-2 {
-  font-size: var(--heading-h2-font-size, 24px);
-  font-weight: var(--heading-h2-font-weight, var(--font-weight-medium));
-  line-height: var(--heading-h2-line-height, 28px);
-  letter-spacing: var(--heading-h2-letter-spacing, -0.011em);
+  font-size: var(--heading-h2-font-size);
+  line-height: var(--heading-h2-line-height);
+  letter-spacing: var(--heading-h2-letter-spacing);
 }
 
 .level-3 {
-  font-size: var(--heading-h3-font-size, var(--font-size-lg));
-  font-weight: var(--heading-h3-font-weight, var(--font-weight-medium));
-  line-height: var(--heading-h3-line-height, 24px);
-  letter-spacing: var(--heading-h3-letter-spacing, -0.011em);
+  font-size: var(--heading-h3-font-size);
+  line-height: var(--heading-h3-line-height);
+  letter-spacing: var(--heading-h3-letter-spacing);
 }
 
-/* Пока нет семантических токенов для h4–h6 — используем legacy */
 .level-4 {
-  font-size: var(--font-size-md);
-  font-weight: var(--font-weight-regular);
-  line-height: 1.5;
-}
-
-.level-5 {
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-regular);
-  line-height: 1.5;
-}
-
-.level-6 {
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-regular);
-  line-height: 1.5;
+  font-family: var(--font-family-body);
+  font-size: var(--heading-h4-font-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--heading-h4-line-height);
+  letter-spacing: var(--heading-h4-letter-spacing);
 }
 
 .action {
