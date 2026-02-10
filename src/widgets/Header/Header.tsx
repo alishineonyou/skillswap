@@ -1,6 +1,7 @@
 import { Logo } from '@/shared/ui/Logo';
 import { Button } from '@/shared/ui/Button';
 import { Input } from '@/shared/ui/Input';
+// import { Link } from '../../shared/ui/Link'// компонент еще не создан
 import styles from './Header.module.css';
 
 

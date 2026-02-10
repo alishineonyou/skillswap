@@ -8,11 +8,11 @@
 
 .header {
   background-color: #F9FAF7;
-  --color-accent: #253017;
-  font-family: Roboto, sans-serif;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 24px;
+  color: var (--text-color, #253017);
+  font-family: var(--font-family-base, Roboto, sans-serif);
+  font-weight: var(--font-weight-regular, 400);
+  font-size: var(--font-size-md, 16px);
+  line-height: 1.5;
   display: flex;
   align-items: center;
   padding: 36px 36px 20px;
@@ -38,10 +38,10 @@
 
 .navLink {
   text-decoration: none;
-  color: #333;
-  font-family: 'Roboto', sans-serif;
-  font-weight: 400;
-  font-size: 1rem;
+  color: var (--text-color, #253017);
+  font-family: var(--font-family-base, Roboto, sans-serif);
+  font-weight: var(--font-weight-regular, 400);
+  font-size: var(--font-size-md, 16px);
   transition: color 0.2s;
 }
 
