@@ -8,7 +8,7 @@
 
 .header {
   background-color: #F9FAF7;
-  color: var (--text-color, #253017);
+  color: var(--text-color, #253017);
   font-family: var(--font-family-base, Roboto, sans-serif);
   font-weight: var(--font-weight-regular, 400);
   font-size: var(--font-size-md, 16px);
@@ -16,8 +16,7 @@
   display: flex;
   align-items: center;
   padding: 36px 36px 20px;
-  max-inline-size: 1440px;
-  inline-size: 100%;
+  width: 100%;
 
 }
 
@@ -25,24 +24,27 @@
   display: flex;
   gap: 32px;
   align-items: center;
-  
+  max-width: 1440px;
+  width: 100%;
 }
 
 .navList {
   display: flex;
   list-style: none;
   gap: 24px;
+  flex-direction: row;
+  white-space: nowrap;
+  align-items: baseline;
 }
 
 
 
 .navLink {
   text-decoration: none;
-  color: var (--text-color, #253017);
+  color: var(--text-color, #253017);
   font-family: var(--font-family-base, Roboto, sans-serif);
   font-weight: var(--font-weight-regular, 400);
   font-size: var(--font-size-md, 16px);
-  transition: color 0.2s;
 }
 
 .moonButton {

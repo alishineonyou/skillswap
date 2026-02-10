@@ -22,10 +22,10 @@ body {
 }
 
 .text-primary {
-  color: var (--text-color, #253017);
+  color: var(--text-color, #253017);
 }
 a {
-  color: var(--color-accent, #abd27a);
+  color: var(--text-color, #253017);
   text-decoration: none;
 }
 
