@@ -4,36 +4,36 @@
   justify-content: center;
   padding: 8px 12px;
   border-radius: 20px;
-  font-size: 12px;
-  font-weight: 400;
-  color: #253017;
+  font-size: var(--font-size-xs, 12px);
+  font-weight: var(--font-weight-regular, 400);
+  color: var(--text-color, #253017);
   white-space: nowrap;
 }
 
 .tag_business {
-  background-color: #EEE7F7;
+  background-color: #eee7f7;
 }
 
 .tag_creativity {
-  background-color: #F7E7F2;
+  background-color: var(--tag-business-color, #eee7f7);
 }
 
 .tag_languages {
-  background-color: #EBE5C5;
+  background-color: var(--tag-languages-color, #ebe5c5);
 }
 
 .tag_education {
-  background-color: #E7F2F6;
+  background-color: var(--tag-education-color, #e7f2f6);
 }
 
 .tag_home {
-  background-color: #F7EBE5;
+  background-color: var(--tag-home-color, #f7ebe5);
 }
 
 .tag_health {
-  background-color: #E9F7E7;
+  background-color: var(--tag-health-color, #e9f7e7);
 }
 
 .tag_overflow {
-  background-color: #E8ECF7;
+  background-color: var(--tag-overflow-color, #e8ecf7);
 }
