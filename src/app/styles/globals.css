@@ -1,5 +1,6 @@
 /* Reset и базовые стили */
 @import './design-tokens.css';
+@import './design-tokens-typography.css';
 @import './theme.css';
 
 :root {
