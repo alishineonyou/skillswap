@@ -1,6 +1,7 @@
 import { Logo } from '../../shared/ui/Logo';
 import styles from './Footer.module.css';
 import { Link } from 'react-router-dom';
+// import { Link } from '../../shared/ui/Link'// компонент еще не создан
 
 // Получаем текущий год
 const currentYear = new Date().getFullYear();

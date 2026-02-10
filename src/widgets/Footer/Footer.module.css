@@ -7,18 +7,19 @@
 }
 
 .footer {
-  background-color: #ffffff;
+  color: var(--text-color, #253017);
+  background-color: var(--bg-color, #ffffff);
   max-width: 1440px;
   max-height: 232px;
   padding: 36px 32px;
 }
 
 .container {
-  --color-accent: #253017;
-  font-family: Roboto, sans-serif;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 24px;
+  color: var(--text-color, #253017);
+  font-family: var(--font-family-base, Roboto, sans-serif);
+  font-weight: var(--font-weight-regular, 400);
+  font-size: var(--font-size-md, 16px);
+  line-height: 1.5;
   display: flex;
   gap: 189px;
 }
@@ -30,7 +31,7 @@
 }
 
 .copyright {
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-family-base, Roboto, sans-serif);
   font-weight: 400;
   font-size: 12px;
   line-height: 16px;
