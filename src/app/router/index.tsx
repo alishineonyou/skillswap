@@ -9,6 +9,7 @@ import ProfilePage from '@/pages/ProfilePage';
 import SkillPage from '@/pages/SkillPage';
 import FavoritesPage from '@/pages/FavoritesPage';
 import NotFoundPage from '@/pages/NotFoundPage';
+import { ServerErrorPage } from '@/pages/ServerErrorPage';
 
 export const AppRouter = () => {
   return (
@@ -21,6 +22,7 @@ export const AppRouter = () => {
         <Route path="skill/:id" element={<SkillPage />} />
         <Route path="favorites" element={<FavoritesPage />} />
         <Route path="*" element={<NotFoundPage />} />
+        <Route path="server-error" element={<ServerErrorPage />} />
       </Route>
     </Routes>
   );
