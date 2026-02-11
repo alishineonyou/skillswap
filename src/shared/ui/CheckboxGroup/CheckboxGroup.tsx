@@ -21,7 +21,7 @@ interface BaseProps {
   orientation?: Orientation;
   required?: boolean;
   disabled?: boolean;
-  columns?: number; // only for grid
+  columns?: number;
   showCounter?: boolean;
   maxSelections?: number;
 }
@@ -54,11 +54,12 @@ export const CheckboxGroup = (props: CheckboxGroupProps) => {
     value: controlledValue,
     defaultValue,
     onChange,
-    ...rest // <-- здесь лежит name, но мы его осознанно не пробрасываем в Checkbox
+    ...rest
   } = props;
 
   const errorId = useId();
   const descriptionId = useId();
+  const labelId = useId();
 
   const isControlled = controlledValue !== undefined;
 
@@ -87,38 +88,51 @@ export const CheckboxGroup = (props: CheckboxGroupProps) => {
     onChange?.(newValues, event);
   };
 
-  const childrenWithProps = Children.map(children, (child) => {
-    if (isValidElement<CheckboxProps>(child) && typeof child.props.value === 'string') {
-      const childValue = child.props.value;
+  function isCheckboxElement(
+    child: React.ReactNode
+  ): child is React.ReactElement<CheckboxProps> {
+    if (!isValidElement(child)) return false;
 
-      return cloneElement(
-        child,
-        {
-          checked: selectedValues.includes(childValue),
-          onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
-            handleChange(childValue, e),
-          disabled,
-        } satisfies Partial<CheckboxProps>
-      );
+    const props = child.props as Record<string, unknown>;
+    return typeof props.value === 'string';
+  }
+
+  const childrenWithProps = Children.map(children, (child) => {
+    if (isCheckboxElement(child)) {
+      const childValue = child.props.value as string;
+
+      return cloneElement(child, {
+        name: props.name,
+        checked: selectedValues.includes(childValue),
+        onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
+          handleChange(childValue, e),
+        disabled: disabled || child.props.disabled,
+      });
     }
 
     return child;
   });
 
+  const describedByIds =
+    [
+      error ? errorId : null,
+      description ? descriptionId : null,
+    ]
+      .filter(Boolean)
+      .join(' ') || undefined;
+
   return (
     <fieldset
-      role="group"
       aria-required={required}
       aria-disabled={disabled}
       aria-invalid={!!error}
-      aria-describedby={
-        error ? errorId : description ? descriptionId : undefined
-      }
+      aria-labelledby={label ? labelId : undefined}
+      aria-describedby={describedByIds}
       className={`${styles.root} ${styles[orientation]} ${className ?? ''}`.trim()}
-      {...rest} // сохраняем совместимость с form libraries
+      {...rest}
     >
       {label && (
-        <legend className={styles.label}>
+        <legend id={labelId} className={styles.label}>
           {label}
           {required && <span className={styles.required}> *</span>}
           {showCounter && maxSelections && (
