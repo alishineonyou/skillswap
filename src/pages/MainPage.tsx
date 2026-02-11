@@ -12,6 +12,7 @@ const MainPage = () => {
           <a href="/skill/1">Навык #1</a>
           <a href="/favorites">Избранное</a>
           <a href="/not-found">404 страница</a>
+          <a href="/server-error">500 страница</a>
         </div>
       </div>
     </div>

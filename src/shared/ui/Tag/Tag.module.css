@@ -10,30 +10,31 @@
   white-space: nowrap;
 }
 
+/* Варианты фона - используем CSS переменные из design-tokens.css */
 .tag_business {
-  background-color: #eee7f7;
+  background-color: var(--color-tag-business);
 }
 
-.tag_creativity {
-  background-color: var(--tag-business-color, #eee7f7);
+.tag_art { 
+  background-color: var(--color-tag-art);
 }
 
-.tag_languages {
-  background-color: var(--tag-languages-color, #ebe5c5);
+.tag_language {
+  background-color: var(--color-tag-language); 
 }
 
 .tag_education {
-  background-color: var(--tag-education-color, #e7f2f6);
+  background-color: var(--color-tag-education);
 }
 
 .tag_home {
-  background-color: var(--tag-home-color, #f7ebe5);
+  background-color: var(--color-tag-home);
 }
 
 .tag_health {
-  background-color: var(--tag-health-color, #e9f7e7);
+  background-color: var(--color-tag-health);
 }
 
 .tag_overflow {
-  background-color: var(--tag-overflow-color, #e8ecf7);
+  background-color: var(--color-tag-overflow); 
 }
