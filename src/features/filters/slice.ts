@@ -56,6 +56,26 @@ const filtersSlice = createSlice({
     selectCities: (state) => state.selectedCityIds,
     selectSubcategories: (state) => state.selectedCategoryIds,
     selectTextSearch: (state) => state.search,
+    selectHasActiveFilters: (state) => {
+      return (
+        state.skillType !== 'all' ||
+        state.selectedCategoryIds.length > 0 ||
+        state.selectedCityIds.length > 0 ||
+        state.gender !== 'any'
+      );
+    },
+
+    selectActiveFiltersCount: (state) => {
+      let count = 0;
+      if (state.skillType !== 'all') count++;
+      if (state.selectedCategoryIds.length > 0) count++;
+      if (state.selectedCityIds.length > 0) count++;
+      if (state.gender !== 'any') count++;
+      return count;
+    },
+
+    // Для совместимости со старым кодом (если был)
+    selectFiltersState: (state) => state,
   },
 });
 
