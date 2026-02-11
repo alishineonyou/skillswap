@@ -1,5 +1,6 @@
 /* Reset и базовые стили */
 @import './design-tokens.css';
+@import './design-tokens-typography.css';
 @import './theme.css';
 
 :root {
@@ -12,10 +13,10 @@
 }
 
 body {
-  font-family: var(--font-family-base);
+  font-family: var(--font-family-body);
   line-height: 1.5;
-  font-size: var(--font-size-md, 16px);
-  background-color: var(--bg-color, #ffffff);
+  font-size: var(--body-font-size, 16px);
+  background-color: var(--bg-color, #F9FAF7);
   color: var(--text-color, #253017);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -34,8 +35,8 @@ a:hover {
 }
 
 /* Утилиты */
-.container {
-  max-width: 1200px;
-  padding: 0 20px;
+.layout {
+  max-width: 1440px;
+  padding: 36px;
   margin: 0 auto;
 }

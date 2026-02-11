@@ -139,17 +139,7 @@ const selectDistinctFilteredUsers = createSelector([selectFilteredUsers], (users
   });
 });
 
-export const selectHasActiveUsersFilters = createSelector([selectFilters], (filters) => {
-  const hasSearch = filters.search.trim().length > 0;
-  const hasSkillType = filters.skillType !== 'all';
-  const hasGender = filters.gender !== 'any';
-  const hasCategories = filters.selectedCategoryIds.length > 0;
-  const hasCities = filters.selectedCityIds.length > 0;
-
-  return hasSearch || hasSkillType || hasGender || hasCategories || hasCities;
-});
-
-export const selectMatchedUsers = createSelector([selectDistinctFilteredUsers], (users) => users);
+export const selectDistinctFilteredUsersForExport = selectDistinctFilteredUsers;
 
 const getPopularityScore = (skillsByUserId: Map<EntityId, Skill[]>, userId: EntityId): number =>
   (skillsByUserId.get(userId) ?? []).reduce((sum, skill) => sum + skill.likes.length, 0);
@@ -174,17 +164,15 @@ export const selectPopularUsers = createSelector(
 );
 
 export const selectNewUsers = createSelector([selectDistinctFilteredUsers], (users) =>
-  [...users].sort(
-    (left, right) => {
-      const dateDiff =
-        new Date(right.registrationDate).getTime() - new Date(left.registrationDate).getTime();
-      if (dateDiff !== 0) {
-        return dateDiff;
-      }
-
-      return left.name.localeCompare(right.name);
+  [...users].sort((left, right) => {
+    const dateDiff =
+      new Date(right.registrationDate).getTime() - new Date(left.registrationDate).getTime();
+    if (dateDiff !== 0) {
+      return dateDiff;
     }
-  )
+
+    return left.name.localeCompare(right.name);
+  })
 );
 
 export const selectRecommendedUsers = createSelector(
@@ -271,6 +259,7 @@ export const selectMainPageUsersPreview = (
 });
 
 export const selectMainPageFeedMode = createSelector(
-  [selectHasActiveUsersFilters],
-  (hasActiveFilters): 'single' | 'sections' => (hasActiveFilters ? 'single' : 'sections')
+  [selectDistinctFilteredUsers],
+  (filteredUsers): 'single' | 'sections' => 
+    filteredUsers.length < MAIN_PAGE_PREVIEW_LIMIT * 3 ? 'single' : 'sections'
 );

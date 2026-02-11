@@ -4,7 +4,7 @@ import type { SkillType } from '@/entities/skill/types';
 
 export type GenderFilter = 'any' | Gender;
 
-interface FiltersState {
+export interface FiltersState {
   search: string;
   skillType: SkillType;
   gender: GenderFilter;
@@ -30,6 +30,9 @@ const filtersSlice = createSlice({
     setSearchFilter: (state, action: PayloadAction<string>) => {
       state.search = action.payload;
     },
+    clearSearchFilter: (state) => {
+      state.search = '';
+    },
     setSkillTypeFilter: (state, action: PayloadAction<SkillType>) => {
       state.skillType = action.payload;
     },
@@ -48,17 +51,17 @@ const filtersSlice = createSlice({
     setCityFilters: (state, action: PayloadAction<EntityId[]>) => {
       state.selectedCityIds = Array.from(new Set(action.payload));
     },
-    clearSearchFilter: (state) => {
-      state.search = '';
-    },
     resetFilters: () => initialState,
   },
   selectors: {
-    selectSelectedSkillType: (state) => state.skillType,
-    selectSelectedGender: (state) => state.gender,
-    selectSelectedCityIds: (state) => state.selectedCityIds,
-    selectSelectedSubcategoryIds: (state) => state.selectedCategoryIds,
+    // Основные селекторы с понятными именами
     selectSearch: (state) => state.search,
+    selectSkillType: (state) => state.skillType,
+    selectGender: (state) => state.gender,
+    selectSelectedCategoryIds: (state) => state.selectedCategoryIds,
+    selectSelectedCityIds: (state) => state.selectedCityIds,
+    
+    // Вспомогательные селекторы
     selectHasActiveFilters: (state) => {
       return (
         state.skillType !== 'all' ||
@@ -67,7 +70,6 @@ const filtersSlice = createSlice({
         state.gender !== 'any'
       );
     },
-
     selectActiveFiltersCount: (state) => {
       let count = 0;
       if (state.skillType !== 'all') count++;
@@ -76,14 +78,15 @@ const filtersSlice = createSlice({
       if (state.gender !== 'any') count++;
       return count;
     },
-
-    // Для совместимости со старым кодом (если был)
+    
+    // Полное состояние
     selectFiltersState: (state) => state,
   },
 });
 
 export const {
   setSearchFilter,
+  clearSearchFilter,
   setSkillTypeFilter,
   setGenderFilter,
   toggleCategoryFilter,
@@ -91,17 +94,16 @@ export const {
   setCategoryFilters,
   setCityFilters,
   resetFilters,
-  clearSearchFilter,
 } = filtersSlice.actions;
 
 export const {
-  selectSelectedSkillType,
-  selectSelectedGender,
-  selectSelectedSubcategoryIds,
-  selectSelectedCityIds,
   selectSearch,
-  selectActiveFiltersCount,
+  selectSkillType,
+  selectGender,
+  selectSelectedCategoryIds,
+  selectSelectedCityIds,
   selectHasActiveFilters,
+  selectActiveFiltersCount,
   selectFiltersState,
 } = filtersSlice.selectors;
 
