@@ -163,10 +163,4 @@ export const {
   selectExchangesError,
 } = exchangesSlice.selectors;
 
-// Compatibility aliases with reference naming.
-export const addExchange = createExchange;
-export const deleteExchange = removeExchange;
-export const loadExchanges = initializeExchanges;
-
 export const exchangesReducer = exchangesSlice.reducer;
-export default exchangesSlice.reducer;

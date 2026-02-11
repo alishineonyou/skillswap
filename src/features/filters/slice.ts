@@ -78,12 +78,4 @@ export const {
   selectTextSearch,
 } = filtersSlice.selectors;
 
-// Compatibility aliases with project-month naming.
-export const setSkillType = setSkillTypeFilter;
-export const setGender = setGenderFilter;
-export const setCities = setCityFilters;
-export const setSubcategories = setCategoryFilters;
-export const setTextSearch = setSearchFilter;
-
 export const filtersReducer = filtersSlice.reducer;
-export default filtersSlice.reducer;

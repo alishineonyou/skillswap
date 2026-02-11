@@ -154,10 +154,4 @@ export const {
   selectRequestsError,
 } = requestsSlice.selectors;
 
-// Compatibility aliases with reference naming.
-export const addRequest = createRequest;
-export const deleteRequest = removeRequest;
-export const loadRequests = initializeRequests;
-
 export const requestsReducer = requestsSlice.reducer;
-export default requestsSlice.reducer;
