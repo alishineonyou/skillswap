@@ -96,6 +96,9 @@ export const {
   selectCities,
   selectSubcategories,
   selectTextSearch,
+  selectActiveFiltersCount,
+  selectHasActiveFilters,
+  selectFiltersState
 } = filtersSlice.selectors;
 
 export const filtersReducer = filtersSlice.reducer;
