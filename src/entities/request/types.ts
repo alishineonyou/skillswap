@@ -5,15 +5,18 @@ export type SkillShareRequestStatus = 'pending' | 'accepted' | 'rejected' | 'can
 export interface SkillShareRequest {
   id: EntityId;
   fromUserId: EntityId;
+  toUserId: EntityId;
   skillId: EntityId;
   status: SkillShareRequestStatus;
   createdAt: ISODateString;
+  updatedAt: ISODateString;
 }
 
 export type SkillShareRequestsResponse = SkillShareRequest[];
 
 export interface CreateSkillShareRequestDto {
   fromUserId: EntityId;
+  toUserId: EntityId;
   skillId: EntityId;
   status?: SkillShareRequestStatus;
 }

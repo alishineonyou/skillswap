@@ -108,9 +108,4 @@ export const {
   selectUsersError,
 } = usersSlice.selectors;
 
-// Compatibility aliases with previous naming.
-export const loadUsers = initializeUsers;
-export const deleteUser = removeUser;
-
 export const usersReducer = usersSlice.reducer;
-export default usersSlice.reducer;

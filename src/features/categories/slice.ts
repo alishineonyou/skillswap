@@ -100,8 +100,4 @@ export const {
   selectCategoriesError,
 } = categoriesSlice.selectors;
 
-// Compatibility alias with previous naming.
-export const loadCategories = initializeCategories;
-
 export const categoriesReducer = categoriesSlice.reducer;
-export default categoriesSlice.reducer;

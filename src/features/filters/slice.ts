@@ -48,14 +48,37 @@ const filtersSlice = createSlice({
     setCityFilters: (state, action: PayloadAction<EntityId[]>) => {
       state.selectedCityIds = Array.from(new Set(action.payload));
     },
+    clearSearchFilter: (state) => {
+      state.search = '';
+    },
     resetFilters: () => initialState,
   },
   selectors: {
-    selectSkillType: (state) => state.skillType,
-    selectGender: (state) => state.gender,
-    selectCities: (state) => state.selectedCityIds,
-    selectSubcategories: (state) => state.selectedCategoryIds,
-    selectTextSearch: (state) => state.search,
+    selectSelectedSkillType: (state) => state.skillType,
+    selectSelectedGender: (state) => state.gender,
+    selectSelectedCityIds: (state) => state.selectedCityIds,
+    selectSelectedSubcategoryIds: (state) => state.selectedCategoryIds,
+    selectSearch: (state) => state.search,
+    selectHasActiveFilters: (state) => {
+      return (
+        state.skillType !== 'all' ||
+        state.selectedCategoryIds.length > 0 ||
+        state.selectedCityIds.length > 0 ||
+        state.gender !== 'any'
+      );
+    },
+
+    selectActiveFiltersCount: (state) => {
+      let count = 0;
+      if (state.skillType !== 'all') count++;
+      if (state.selectedCategoryIds.length > 0) count++;
+      if (state.selectedCityIds.length > 0) count++;
+      if (state.gender !== 'any') count++;
+      return count;
+    },
+
+    // Для совместимости со старым кодом (если был)
+    selectFiltersState: (state) => state,
   },
 });
 
@@ -68,22 +91,18 @@ export const {
   setCategoryFilters,
   setCityFilters,
   resetFilters,
+  clearSearchFilter,
 } = filtersSlice.actions;
 
 export const {
-  selectSkillType,
-  selectGender,
-  selectCities,
-  selectSubcategories,
-  selectTextSearch,
+  selectSelectedSkillType,
+  selectSelectedGender,
+  selectSelectedSubcategoryIds,
+  selectSelectedCityIds,
+  selectSearch,
+  selectActiveFiltersCount,
+  selectHasActiveFilters,
+  selectFiltersState,
 } = filtersSlice.selectors;
 
-// Compatibility aliases with project-month naming.
-export const setSkillType = setSkillTypeFilter;
-export const setGender = setGenderFilter;
-export const setCities = setCityFilters;
-export const setSubcategories = setCategoryFilters;
-export const setTextSearch = setSearchFilter;
-
 export const filtersReducer = filtersSlice.reducer;
-export default filtersSlice.reducer;
