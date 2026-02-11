@@ -1,8 +1,13 @@
-import styles from './NotFoundPage.module.css';
+import { Button } from '@/shared/ui';
+import { useNavigate } from 'react-router-dom';
 import illustration from './assets/error 404.svg';
-import { Link } from 'react-router-dom';
+import styles from './NotFoundPage.module.css';
 
-const NotFoundPage = () => {
+export const NotFoundPage = () => {
+  const navigate = useNavigate();
+  const handleGoHome = () => {
+    navigate('/');
+  };
   return (
     <main className={styles.page}>
       <img
@@ -10,21 +15,17 @@ const NotFoundPage = () => {
         alt="Страница не найдена"
         className={styles.image}
       />
-      <h1 className={styles.title}>Страница не найдена</h1>
-      <p className={styles.text}>
-        К сожалению, эта страница недоступна.
-        Вернитесь на главную или попробуйте позже
-      </p>
+      
+      <h1 className={styles.title}>На сервере произошла ошибка</h1>
+      <p className={styles.text}>К сожалению, эта страница недоступна.
+      Вернитесь на главную или попробуйте позже</p>
+    
       <div className={styles.actions}>
-        <button className={styles.secondary}>
-          Сообщить об ошибке
-        </button>
-        <Link to="/" className={styles.primary}>
+        <Button variant="secondary">Сообщить об ошибке</Button>
+        <Button variant="primary" onClick={handleGoHome}>
           На главную
-        </Link>
+        </Button>
       </div>
     </main>
   );
 };
-
-export default NotFoundPage; 

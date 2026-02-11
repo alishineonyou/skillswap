@@ -9,7 +9,7 @@ export const ServerErrorPage = () => {
     navigate('/');
   };
   return (
-    <div className={style.content}>
+    <main className={style.content}>
       <img src={Error500} className={style.img} alt="Ошибка сервера 500" />
 
       <div className={style.errorTitle}>
@@ -22,6 +22,6 @@ export const ServerErrorPage = () => {
           На главную
         </Button>
       </div>
-    </div>
+    </main>
   );
 };
