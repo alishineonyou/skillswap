@@ -22,7 +22,7 @@
 }
 
 .legend {
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   color: var(--text-color);
   margin-bottom: 1em;

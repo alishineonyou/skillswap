@@ -1,6 +1,7 @@
 :root {
   /*colors*/
-  --bg-color: #ffffff;
+  --bg-color: #F9FAF7;
+  --base-color: #ffffff;
   --text-color: #253017;
   --color-accent: #abd27a;
   --color-accent-alt: #ebe5c5;
@@ -8,20 +9,7 @@
   --color-input-border: #69735D;
   --color-input-spinner: rgba(37, 48, 23, 0.1);
   --color-input-caret: #508826;
-  /* Typography */
-  --font-family-base:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans',
-    'Droid Sans', 'Helvetica Neue', sans-serif;
-  /*weight*/
-  --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  /*size*/
-  --font-size-xl: 32px;
-  --font-size-lg: 20px;
-  --font-size-md: 16px;
-  --font-size-xs: 12px;
-
+  
   /*category-bg-colors*/
   --color-tag-business: #EEE7F7;
   --color-tag-art: #F7E7F2;
@@ -30,5 +18,6 @@
   --color-tag-home: #F7EBE5;
   --color-tag-health: #E9F7E7;
   --color-tag-overflow: #E8ECF7;
-}
 
+  --focus-color: #1a73e8;
+}

@@ -11,7 +11,7 @@
   color: var(--text-color, #253017);
   font-family: var(--font-family-base, Roboto, sans-serif);
   font-weight: var(--font-weight-regular, 400);
-  font-size: var(--font-size-md, 16px);
+  font-size: var(--font-size-sm, 16px);
   line-height: 1.5;
   display: flex;
   align-items: center;
@@ -44,7 +44,7 @@
   color: var(--text-color, #253017);
   font-family: var(--font-family-base, Roboto, sans-serif);
   font-weight: var(--font-weight-regular, 400);
-  font-size: var(--font-size-md, 16px);
+  font-size: var(--font-size-sm, 16px);
 }
 
 .moonButton {
