@@ -48,14 +48,17 @@ const filtersSlice = createSlice({
     setCityFilters: (state, action: PayloadAction<EntityId[]>) => {
       state.selectedCityIds = Array.from(new Set(action.payload));
     },
+    clearSearchFilter: (state) => {
+      state.search = '';
+    },
     resetFilters: () => initialState,
   },
   selectors: {
-    selectSkillType: (state) => state.skillType,
-    selectGender: (state) => state.gender,
-    selectCities: (state) => state.selectedCityIds,
-    selectSubcategories: (state) => state.selectedCategoryIds,
-    selectTextSearch: (state) => state.search,
+    selectSelectedSkillType: (state) => state.skillType,
+    selectSelectedGender: (state) => state.gender,
+    selectSelectedCityIds: (state) => state.selectedCityIds,
+    selectSelectedSubcategoryIds: (state) => state.selectedCategoryIds,
+    selectSearch: (state) => state.search,
     selectHasActiveFilters: (state) => {
       return (
         state.skillType !== 'all' ||
@@ -88,17 +91,18 @@ export const {
   setCategoryFilters,
   setCityFilters,
   resetFilters,
+  clearSearchFilter,
 } = filtersSlice.actions;
 
 export const {
-  selectSkillType,
-  selectGender,
-  selectCities,
-  selectSubcategories,
-  selectTextSearch,
+  selectSelectedSkillType,
+  selectSelectedGender,
+  selectSelectedSubcategoryIds,
+  selectSelectedCityIds,
+  selectSearch,
   selectActiveFiltersCount,
   selectHasActiveFilters,
-  selectFiltersState
+  selectFiltersState,
 } = filtersSlice.selectors;
 
 export const filtersReducer = filtersSlice.reducer;

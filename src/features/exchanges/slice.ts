@@ -1,5 +1,5 @@
-import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { AsyncStatus, EntityId } from '@/entities/base.ts';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import type { EntityId } from '@/entities/base.ts';
 import type {
   CreateSkillExchangeDto,
   SkillExchange,
@@ -9,16 +9,10 @@ import type {
 
 export interface ExchangesState {
   items: SkillExchange[];
-  isLoading: boolean;
-  status: AsyncStatus;
-  error: string | null;
 }
 
 const initialState: ExchangesState = {
   items: [],
-  isLoading: false,
-  status: 'idle',
-  error: null,
 };
 
 interface UpdateExchangeStatusPayload {
@@ -35,20 +29,6 @@ const getNextId = (items: { id: EntityId }[]): EntityId =>
   items.length ? Math.max(...items.map((item) => item.id)) + 1 : 1;
 
 const getTodayDate = (): string => new Date().toISOString().split('T')[0];
-
-export const initializeExchanges = createAsyncThunk<SkillExchange[], void>(
-  'exchanges/initialize',
-  async () => [],
-  {
-    condition: (_, { getState }) => {
-      const state = (getState() as { exchanges: ExchangesState }).exchanges;
-      if (state.isLoading) {
-        return false;
-      }
-      return state.status !== 'succeeded' && state.items.length === 0;
-    },
-  }
-);
 
 const exchangesSlice = createSlice({
   name: 'exchanges',
@@ -91,16 +71,6 @@ const exchangesSlice = createSlice({
     clearExchanges: (state) => {
       state.items = [];
     },
-    setExchangesLoading: (state, action: PayloadAction<boolean>) => {
-      state.isLoading = action.payload;
-      state.status = action.payload ? 'loading' : state.status;
-    },
-    setExchangesError: (state, action: PayloadAction<string | null>) => {
-      state.error = action.payload;
-      if (action.payload) {
-        state.status = 'failed';
-      }
-    },
   },
   selectors: {
     selectAllExchanges: (state) => state.items,
@@ -110,32 +80,16 @@ const exchangesSlice = createSlice({
       state.items.find((exchange) => exchange.requestId === requestId),
     selectExchangesByStatus: (state, status: SkillExchangeStatus) =>
       state.items.filter((exchange) => exchange.status === status),
-    selectActiveExchanges: (state) => state.items.filter((exchange) => exchange.status === 'active'),
+    selectActiveExchanges: (state) =>
+      state.items.filter((exchange) => exchange.status === 'active'),
     selectCompletedExchanges: (state) =>
       state.items.filter((exchange) => exchange.status === 'completed'),
     selectCancelledExchanges: (state) =>
       state.items.filter((exchange) => exchange.status === 'cancelled'),
-    selectExchangesLoading: (state) => state.isLoading,
-    selectExchangesStatus: (state) => state.status,
-    selectExchangesError: (state) => state.error,
-  },
-  extraReducers: (builder) => {
-    builder
-      .addCase(initializeExchanges.pending, (state) => {
-        state.isLoading = true;
-        state.status = 'loading';
-        state.error = null;
-      })
-      .addCase(initializeExchanges.fulfilled, (state, action) => {
-        state.items = action.payload;
-        state.isLoading = false;
-        state.status = 'succeeded';
-      })
-      .addCase(initializeExchanges.rejected, (state, action) => {
-        state.isLoading = false;
-        state.status = 'failed';
-        state.error = action.error.message ?? 'Failed to load exchanges';
-      });
+    selectExchangesByUserId: (state, userId: EntityId) =>
+      state.items.filter(
+        (exchange) => exchange.firstUserId === userId || exchange.secondUserId === userId
+      )
   },
 });
 
@@ -146,8 +100,6 @@ export const {
   updateExchange,
   removeExchange,
   clearExchanges,
-  setExchangesLoading,
-  setExchangesError,
 } = exchangesSlice.actions;
 
 export const {
@@ -158,9 +110,7 @@ export const {
   selectActiveExchanges,
   selectCompletedExchanges,
   selectCancelledExchanges,
-  selectExchangesLoading,
-  selectExchangesStatus,
-  selectExchangesError,
+  selectExchangesByUserId
 } = exchangesSlice.selectors;
 
 export const exchangesReducer = exchangesSlice.reducer;

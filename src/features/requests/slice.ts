@@ -1,5 +1,5 @@
-import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { AsyncStatus, EntityId } from '@/entities/base.ts';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import type { EntityId } from '@/entities/base.ts';
 import type {
   CreateSkillShareRequestDto,
   SkillShareRequest,
@@ -9,16 +9,10 @@ import type {
 
 export interface RequestsState {
   items: SkillShareRequest[];
-  isLoading: boolean;
-  status: AsyncStatus;
-  error: string | null;
 }
 
 const initialState: RequestsState = {
   items: [],
-  isLoading: false,
-  status: 'idle',
-  error: null,
 };
 
 interface UpdateRequestStatusPayload {
@@ -36,19 +30,6 @@ const getNextId = (items: { id: EntityId }[]): EntityId =>
 
 const getTodayDate = (): string => new Date().toISOString().split('T')[0];
 
-export const initializeRequests = createAsyncThunk<SkillShareRequest[], void>(
-  'requests/initialize',
-  async () => [],
-  {
-    condition: (_, { getState }) => {
-      const state = (getState() as { requests: RequestsState }).requests;
-      if (state.isLoading) {
-        return false;
-      }
-      return state.status !== 'succeeded' && state.items.length === 0;
-    },
-  }
-);
 
 const requestsSlice = createSlice({
   name: 'requests',
@@ -61,9 +42,11 @@ const requestsSlice = createSlice({
       state.items.push({
         id: getNextId(state.items),
         fromUserId: action.payload.fromUserId,
+        toUserId: action.payload.toUserId,
         skillId: action.payload.skillId,
         status: action.payload.status ?? 'pending',
         createdAt: getTodayDate(),
+        updatedAt: getTodayDate()
       });
     },
     updateRequestStatus: (state, action: PayloadAction<UpdateRequestStatusPayload>) => {
@@ -88,16 +71,6 @@ const requestsSlice = createSlice({
     clearRequests: (state) => {
       state.items = [];
     },
-    setRequestsLoading: (state, action: PayloadAction<boolean>) => {
-      state.isLoading = action.payload;
-      state.status = action.payload ? 'loading' : state.status;
-    },
-    setRequestsError: (state, action: PayloadAction<string | null>) => {
-      state.error = action.payload;
-      if (action.payload) {
-        state.status = 'failed';
-      }
-    },
   },
   selectors: {
     selectAllRequests: (state) => state.items,
@@ -105,30 +78,11 @@ const requestsSlice = createSlice({
       state.items.find((request) => request.id === requestId),
     selectRequestsByFromUserId: (state, fromUserId: EntityId) =>
       state.items.filter((request) => request.fromUserId === fromUserId),
+    selectRequestsByToUserId: (state, toUserId: EntityId) =>
+      state.items.filter((request) => request.toUserId === toUserId),
     selectRequestsByStatus: (state, status: SkillShareRequestStatus) =>
       state.items.filter((request) => request.status === status),
     selectPendingRequests: (state) => state.items.filter((request) => request.status === 'pending'),
-    selectRequestsLoading: (state) => state.isLoading,
-    selectRequestsStatus: (state) => state.status,
-    selectRequestsError: (state) => state.error,
-  },
-  extraReducers: (builder) => {
-    builder
-      .addCase(initializeRequests.pending, (state) => {
-        state.isLoading = true;
-        state.status = 'loading';
-        state.error = null;
-      })
-      .addCase(initializeRequests.fulfilled, (state, action) => {
-        state.items = action.payload;
-        state.isLoading = false;
-        state.status = 'succeeded';
-      })
-      .addCase(initializeRequests.rejected, (state, action) => {
-        state.isLoading = false;
-        state.status = 'failed';
-        state.error = action.error.message ?? 'Failed to load requests';
-      });
   },
 });
 
@@ -139,8 +93,6 @@ export const {
   updateRequest,
   removeRequest,
   clearRequests,
-  setRequestsLoading,
-  setRequestsError,
 } = requestsSlice.actions;
 
 export const {
@@ -149,9 +101,7 @@ export const {
   selectRequestsByFromUserId,
   selectRequestsByStatus,
   selectPendingRequests,
-  selectRequestsLoading,
-  selectRequestsStatus,
-  selectRequestsError,
+  selectRequestsByToUserId
 } = requestsSlice.selectors;
 
 export const requestsReducer = requestsSlice.reducer;
