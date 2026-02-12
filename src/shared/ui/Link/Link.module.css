@@ -1,0 +1,89 @@
+.link {
+  font-family: var(--font-family-body);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* focus */
+.link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Variants ---------- */
+
+.primary {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-accent);
+}
+
+.primary:hover {
+  opacity: 0.85;
+}
+
+.secondary {
+  font-weight: var(--font-weight-medium);
+  color: var(--text-color);
+}
+
+.secondary:hover {
+  opacity: 0.85;
+}
+
+.text {
+  font-weight: var(--font-weight-regular);
+  color: var(--text-color);
+}
+
+/* Active state (NavLink) */
+.active {
+  opacity: 0.9;
+}
+
+/* ---------- Sizes (semantic typography) ---------- */
+
+/* sm — подписи, вторичный текст */
+.sm {
+  font-size: var(--text-tag-font-size);
+  line-height: var(--text-tag-line-height);
+  letter-spacing: var(--text-tag-letter-spacing);
+}
+
+/* md — стандартная навигация */
+.md {
+  font-size: var(--text-control-font-size);
+  line-height: var(--text-control-line-height);
+  letter-spacing: var(--text-control-letter-spacing);
+}
+
+/* lg — крупные навигационные ссылки */
+.lg {
+  font-size: var(--text-control-font-size);
+  line-height: var(--text-control-line-height);
+  letter-spacing: var(--text-control-letter-spacing);
+}
+
+/* ---------- Underline ---------- */
+
+.underline-always {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.underline-hover {
+  text-decoration: none;
+}
+
+.underline-hover:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.underline-never {
+  text-decoration: none;
+}
+
+/* visited — только для внешних <a> */
+.link:visited {
+  color: inherit;
+}
