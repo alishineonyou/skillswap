@@ -42,6 +42,32 @@ const filtersSlice = createSlice({
     toggleCategoryFilter: (state, action: PayloadAction<EntityId>) => {
       state.selectedCategoryIds = toggleEntityId(state.selectedCategoryIds, action.payload);
     },
+    toggleSubcategorySelection: (state, action: PayloadAction<EntityId>) => {
+      state.selectedCategoryIds = toggleEntityId(state.selectedCategoryIds, action.payload);
+    },
+    toggleCategorySelection: (
+      state,
+      action: PayloadAction<{
+        categoryId: EntityId;
+        subcategoryIds: EntityId[];
+        isDeselecting: boolean;
+      }>
+    ) => {
+      const { categoryId, subcategoryIds, isDeselecting } = action.payload;
+      const idsToToggle = new Set(subcategoryIds);
+      if (!idsToToggle.has(categoryId)) {
+        idsToToggle.add(categoryId);
+      }
+      if (isDeselecting) {
+        state.selectedCategoryIds = state.selectedCategoryIds.filter(
+          (id) => !idsToToggle.has(id)
+        );
+      } else {
+        state.selectedCategoryIds = Array.from(
+          new Set([...state.selectedCategoryIds, ...idsToToggle])
+        );
+      }
+    },
     toggleCityFilter: (state, action: PayloadAction<EntityId>) => {
       state.selectedCityIds = toggleEntityId(state.selectedCityIds, action.payload);
     },
@@ -90,6 +116,8 @@ export const {
   setSkillTypeFilter,
   setGenderFilter,
   toggleCategoryFilter,
+  toggleCategorySelection,
+  toggleSubcategorySelection,
   toggleCityFilter,
   setCategoryFilters,
   setCityFilters,
