@@ -1,10 +1,26 @@
-/* ==========================================================================
-   Typography — semantic tokens
-   Используются для новых компонентов и при рефакторинге старых
-   (синхронизировано с Figma: Typography)
-   ========================================================================== */
+@font-face {
+  font-family: 'Jost';
+  src: url('/src/app/assets/Jost-SemiBold.woff2') format('woff2'),
+       url('/src/app/assets/Jost-SemiBold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Jost';
+  src: url('/src/app/assets/Jost-Medium.woff2') format('woff2'),
+       url('/src/app/assets/Jost-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
+    --font-family-base:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans',
+    'Droid Sans', 'Helvetica Neue', sans-serif;
+
   /* ===============================
      Font families
      =============================== */
@@ -20,9 +36,19 @@
      =============================== */
   --font-weight-regular: 400;
   --font-weight-medium: 500;
+  --font-weight-semibold: 600; /* для логотипа */
+
+ /* ===============================
+     Font sizes (по макету)
+     =============================== */
+  --font-size-xl: 32px;
+  --font-size-lg: 24px;
+  --font-size-md: 20px;
+  --font-size-sm: 16px;
+  --font-size-xs: 12px;
 
   /* ===============================
-     Headings (Jost Medium)
+     Headings (Jost Medium)   
      =============================== */
 
   /* H1 — Jost Medium — 32 / 40 */
@@ -30,9 +56,9 @@
   --heading-h1-line-height: 40px;
   --heading-h1-letter-spacing: 0;
 
-  /* H2 — Jost Medium — 24 / 32 */
+  /* H2 — Jost Medium — 24 / 28 */
   --heading-h2-font-size: 24px;
-  --heading-h2-line-height: 32px;
+  --heading-h2-line-height: 28px;
   --heading-h2-letter-spacing: 0;
 
   /* H3 — Jost Medium — 20 / 24 */
