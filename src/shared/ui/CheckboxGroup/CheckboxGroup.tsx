@@ -8,6 +8,7 @@ import {
 
 import styles from './CheckboxGroup.module.css';
 
+import type { ReactNode, ReactElement, ChangeEvent } from 'react';
 import type { CheckboxProps } from '@/shared/ui/Checkbox';
 
 type Orientation = 'vertical' | 'horizontal' | 'grid';
@@ -17,7 +18,7 @@ interface BaseProps {
   description?: string;
   error?: string;
   className?: string;
-  children?: React.ReactNode;
+  children?: ReactNode;
   orientation?: Orientation;
   required?: boolean;
   disabled?: boolean;
@@ -34,7 +35,7 @@ export type CheckboxGroupProps = BaseProps &
     name: string;
     onChange?: (
       values: string[],
-      event: React.ChangeEvent<HTMLInputElement>
+      event: ChangeEvent<HTMLInputElement>
     ) => void;
   };
 
@@ -54,6 +55,7 @@ export const CheckboxGroup = (props: CheckboxGroupProps) => {
     value: controlledValue,
     defaultValue,
     onChange,
+    name,
     ...rest
   } = props;
 
@@ -67,11 +69,13 @@ export const CheckboxGroup = (props: CheckboxGroupProps) => {
     defaultValue ?? []
   );
 
-  const selectedValues = isControlled ? controlledValue! : internalValue;
+  const selectedValues = isControlled
+    ? controlledValue ?? []
+    : internalValue;
 
   const handleChange = (
     childValue: string,
-    event: React.ChangeEvent<HTMLInputElement>
+    event: ChangeEvent<HTMLInputElement>
   ) => {
     let newValues = selectedValues.includes(childValue)
       ? selectedValues.filter((v) => v !== childValue)
@@ -89,8 +93,8 @@ export const CheckboxGroup = (props: CheckboxGroupProps) => {
   };
 
   function isCheckboxElement(
-    child: React.ReactNode
-  ): child is React.ReactElement<CheckboxProps> {
+    child: ReactNode
+  ): child is ReactElement<CheckboxProps> {
     if (!isValidElement(child)) return false;
 
     const props = child.props as Record<string, unknown>;
@@ -102,9 +106,9 @@ export const CheckboxGroup = (props: CheckboxGroupProps) => {
       const childValue = child.props.value as string;
 
       return cloneElement(child, {
-        name: props.name,
+        name,
         checked: selectedValues.includes(childValue),
-        onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
+        onChange: (e: ChangeEvent<HTMLInputElement>) =>
           handleChange(childValue, e),
         disabled: disabled || child.props.disabled,
       });
