@@ -1,0 +1,123 @@
+/* Чекбокс категории: минус при indeterminate (развернута, не все подкатегории выбраны).
+   Класс применяется только при isIndeterminate, иначе используются базовые стили checkbox. */
+.categoryCheckbox[data-indeterminate='true'] input + span {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+.categoryCheckbox[data-indeterminate='true'] input + span span {
+  opacity: 1;
+  position: relative;
+  width: 0.75rem;
+  height: 0.375rem;
+  background: none;
+  border: none;
+  transform: none;
+}
+/* Шеврон категории: виден при ховере, смотрит вверх / вниз при раскрытии */
+.categoryRow {
+  position: relative;
+  width: 100%;
+}
+.chevronIcon {
+  position: absolute;
+  right: 0;
+  top: 0.75rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  transform: translateY(-50%) rotate(180deg);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+.categoryRow:hover .chevronIcon {
+  opacity: 1;
+}
+.chevronIcon.chevronExpanded {
+  transform: translateY(-50%);
+}
+
+.categoryCheckbox[data-indeterminate='true'] input + span span::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0.625rem;
+  height: 0.0625rem;
+  background: var(--base-color, #ffffff);
+  border-radius: 0.0625rem;
+}
+
+.subcategoriesWrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.15s ease;
+}
+
+.subcategoriesWrapper.expanded {
+  grid-template-rows: 1fr;
+}
+
+.subcategoriesInner {
+  overflow: hidden;
+}
+
+.subcategoriesList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+  margin-left: 2rem;
+  margin-top: 0.97rem;
+}
+
+.extraCategoriesWrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.15s ease;
+}
+
+.extraCategoriesWrapper.expanded {
+  grid-template-rows: 1fr;
+}
+
+.extraCategoriesInner {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+}
+
+.showAllButton {
+  width: auto;
+  gap: 0.25rem;
+  margin-top: 0.15rem;
+  margin-left: 0.05rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-input-caret);
+}
+
+.showAllButton:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+.showAllButtonText {
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+}
+
+.showAllChevron {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  transform: rotate(0deg);
+  transition: transform 0.15s ease;
+}
+
+.showAllChevron.showAllChevronExpanded {
+  transform: rotate(180deg);
+}

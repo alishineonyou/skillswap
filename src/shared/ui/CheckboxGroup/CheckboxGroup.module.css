@@ -7,11 +7,12 @@
 }
 
 .label {
-  font-size: var(--font-size-md, 20px);
+  font-family: var(--font-family-heading);
+  font-size: var(--heading-h3-font-size, 20px);
   font-weight: var(--font-weight-medium, 500);
+  line-height: var(--heading-h3-line-height, 24px);
   color: var(--text-color, #253017);
-  margin-bottom: 0.75em;
-  font-family: var(--font-family-base, 'Roboto', sans-serif);
+  margin-bottom: 0.9em;
 }
 
 .required {
@@ -35,11 +36,8 @@
 .options {
   display: flex;
   flex-direction: column;
-  gap: 0.75em;
-}
-
-.vertical .options {
-  flex-direction: column;
+  gap: 0.6em;
+  margin-left: 0.15rem;
 }
 
 .horizontal .options {

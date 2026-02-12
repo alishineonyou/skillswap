@@ -7,7 +7,9 @@ import type { CategoriesResponse, Category, Subcategory } from './types';
 const CATEGORIES_DB_URL = getDbJsonUrl('categories');
 
 async function fetchCategoriesInternal(): Promise<CategoriesResponse> {
-  return fetchJson<CategoriesResponse>(CATEGORIES_DB_URL);
+  return fetchJson<CategoriesResponse>(CATEGORIES_DB_URL, {
+    cache: 'no-store',
+  });
 }
 
 const getCachedCategories = memoizeRequest(fetchCategoriesInternal);

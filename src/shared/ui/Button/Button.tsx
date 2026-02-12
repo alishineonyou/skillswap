@@ -2,7 +2,7 @@ import React from 'react';
 
 import styles from './Button.module.css';
 
-type ButtonVariant = 'primary' | 'secondary' | 'tertiary';
+type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'text';
 type ButtonSize = 'small' | 'medium' | 'large';
 
 type ButtonOwnProps = {
@@ -12,6 +12,7 @@ type ButtonOwnProps = {
   disabled?: boolean;
   isLoading?: boolean;
   startIcon?: React.ReactNode;
+  endIcon?: React.ReactNode;
   as?: 'button' | 'a';
   children: React.ReactNode;
   className?: string;
@@ -39,6 +40,7 @@ export const Button = (props: ButtonProps) => {
     disabled = false,
     isLoading = false,
     startIcon,
+    endIcon,
     as = 'button',
     href,
     children,
@@ -94,6 +96,7 @@ export const Button = (props: ButtonProps) => {
       >
         {startIcon ? <span className={styles.icon}>{startIcon}</span> : null}
         <span className={styles.content}>{children}</span>
+        {endIcon ? <span className={styles.icon}>{endIcon}</span> : null}
       </a>
     );
   }
@@ -112,6 +115,7 @@ export const Button = (props: ButtonProps) => {
     >
       {startIcon ? <span className={styles.icon}>{startIcon}</span> : null}
       <span className={styles.content}>{children}</span>
+      {endIcon ? <span className={styles.icon}>{endIcon}</span> : null}
     </button>
   );
 };
