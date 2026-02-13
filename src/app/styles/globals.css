@@ -37,6 +37,6 @@ a:hover {
 /* Утилиты */
 .layout {
   max-width: 1440px;
-  padding: 36px;
+  padding-inline: 36px;
   margin: 0 auto;
 }

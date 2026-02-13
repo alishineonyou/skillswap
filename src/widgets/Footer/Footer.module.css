@@ -8,19 +8,14 @@
 
 .footer {
   background-color: var(--bg-color, #ffffff);
-  max-width: 1440px;
-  max-height: 232px;
-  padding: 36px 32px;
+  padding-bottom: 32px;
+  width: 100%;
 }
 
 .container {
-  color: var(--text-color, #253017);
-  font-family: var(--font-family-base, Roboto, sans-serif);
-  font-weight: var(--font-weight-regular, 400);
-  font-size: var(--font-size-sm, 16px);
-  line-height: 1.5;
-  display: flex;
-  gap: 189px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  max-width: 1440px;
 }
 
 .logoSection {
@@ -35,15 +30,18 @@
   font-size: 12px;
   line-height: 16px;
   color: #69735d;
-  margin-top: auto; 
+  margin-top: auto;
 }
 
 .navSection {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
-  max-block-size: 60px;
+  inline-size: 1020px;
+  block-size: 60px;
   margin-block: auto;
+  justify-self: end;
+  padding-top: 4px;
 }
 
 .column {
@@ -52,4 +50,10 @@
   gap: 12px;
 }
 
-
+.navLink {
+  text-decoration: none;
+  color: var(--text-color, #253017);
+  font-family: var(--font-family-base, Roboto, sans-serif);
+  font-weight: var(--font-weight-regular, 400);
+  font-size: var(--font-size-sm, 16px);
+}

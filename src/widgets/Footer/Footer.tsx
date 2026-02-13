@@ -1,7 +1,6 @@
-import { Logo } from '../../shared/ui/Logo';
+import { Logo } from '@shared/ui/Logo';
 import styles from './Footer.module.css';
-import { Link } from 'react-router-dom';
-// import { Link } from '../../shared/ui/Link'// компонент еще не создан
+import { Link } from '@shared/ui/Link';
 
 // Получаем текущий год
 const currentYear = new Date().getFullYear();
@@ -20,28 +19,37 @@ export const Footer = () => {
         <div className={styles.navSection}>
             <div className={styles.column}>
               <li>
-                <Link to="/about">О проекте</Link>
+                <Link 
+                to="/about"
+                className={styles.navLink}
+                >О проекте</Link>
               </li>
               <li>
-                <a href="#">Все навыки</a>
-              </li>
-            </div>
-
-            <div className={styles.column}>
-              <li>
-                <a href="#">Контакты</a>
-              </li>
-              <li>
-                <Link to="/blog">Блог</Link>
+                <Link 
+                to="/skills" 
+                className={styles.navLink}
+                >Все навыки</Link>
               </li>
             </div>
 
             <div className={styles.column}>
               <li>
-                <a href="#">Политика конфиденциальности</a>
+                <Link 
+                to="/contacts"
+                className={styles.navLink}
+                >Контакты</Link>
               </li>
               <li>
-                <a href="#">Пользовательское соглашение</a>
+                <Link to="/blog" className={styles.navLink}>Блог</Link>
+              </li>
+            </div>
+
+            <div className={styles.column}>
+              <li>
+                <a href="#" className={styles.navLink}>Политика конфиденциальности</a>
+              </li>
+              <li>
+                <a href="#" className={styles.navLink}>Пользовательское соглашение</a>
               </li>
             </div>
         </div>
