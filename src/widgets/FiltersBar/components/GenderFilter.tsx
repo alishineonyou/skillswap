@@ -1,6 +1,6 @@
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import { selectGender, setGenderFilter } from '@/features/filters/slice';
-import type { GenderFilter } from '@/features/filters/slice'
+import type { GenderFilter as GenderFilterType } from '@/features/filters/slice';
 import { Radio, RadioGroup } from '@/shared/ui';
 
 const OPTIONS = [
@@ -14,13 +14,13 @@ export const GenderFilter = () => {
   const selectedGender = useAppSelector(selectGender);
 
   const handleChange = (value: string) => {
-    dispatch(setGenderFilter(value as GenderFilter));
+    dispatch(setGenderFilter(value as GenderFilterType));
   };
 
   return (
     <RadioGroup name="gender" label="Пол автора" value={selectedGender} onChange={handleChange}>
       {OPTIONS.map((option) => (
-        <Radio key={option.value} value={option.value} label={option.label} />
+        <Radio name="gender" key={option.value} value={option.value} label={option.label} />
       ))}
     </RadioGroup>
   );
