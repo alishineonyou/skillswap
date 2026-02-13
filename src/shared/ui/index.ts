@@ -6,3 +6,4 @@ export { Tag } from './Tag/index';
 export { RadioGroup } from './RadioGroup/index';
 export { Radio } from './Radio/index';
 export {Headline} from './Headline/index';
+export { Link } from './Link/index';
