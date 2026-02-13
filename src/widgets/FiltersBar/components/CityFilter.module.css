@@ -1,0 +1,81 @@
+/* CityFilter.module.css */
+.container {
+  width: 100%;
+}
+
+.cityRow {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.cityRow:last-child {
+  margin-bottom: 0;
+}
+
+/* Чекбокс города (наследуем базовые стили из UI) */
+.cityRow :global(.checkbox) {
+  /* Используем глобальные стили чекбокса */
+}
+
+.extraCitiesWrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.15s ease;
+  margin-top: 0.5rem;
+}
+
+.extraCitiesWrapper.expanded {
+  grid-template-rows: 1fr;
+}
+
+.extraCitiesInner {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.showAllButton {
+  width: auto;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+  margin-left: 0.05rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-input-caret);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.showAllButton:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+.showAllButtonText {
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  font-size: 0.875rem;
+}
+
+.showAllChevron {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  transform: rotate(0deg);
+  transition: transform 0.15s ease;
+}
+
+.showAllChevronExpanded {
+  transform: rotate(180deg);
+}
+
+/* Для пустого состояния или загрузки */
+.loadingState,
+.emptyState {
+  padding: 1rem 0;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
