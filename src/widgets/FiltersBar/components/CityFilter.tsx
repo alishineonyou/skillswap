@@ -54,7 +54,6 @@ export const CityFilter = () => {
         name="cities"
         label="Город"
         value={selectedCityIds.map(String)}
-        onChange={() => {}} // Управление через Redux, onChange не используется
         orientation="vertical"
       >
         {initialCities.map(renderCityRow)}
