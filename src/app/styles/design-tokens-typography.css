@@ -1,7 +1,7 @@
 @font-face {
   font-family: 'Jost';
-  src: url('/src/app/assets/Jost-SemiBold.woff2') format('woff2'),
-       url('/src/app/assets/Jost-SemiBold.woff') format('woff');
+  src: url('/src/assets/fonts/Jost-SemiBold.woff2') format('woff2'),
+       url('/src/assets/fonts/Jost-SemiBold.woff') format('woff');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -9,8 +9,8 @@
 
 @font-face {
   font-family: 'Jost';
-  src: url('/src/app/assets/Jost-Medium.woff2') format('woff2'),
-       url('/src/app/assets/Jost-Medium.woff') format('woff');
+  src: url('/src/assets/fonts/Jost-Medium.woff2') format('woff2'),
+       url('/src/assets/fonts/Jost-Medium.woff') format('woff');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -26,7 +26,7 @@
      =============================== */
 
   /* Headings: Jost */
-  --font-family-heading: 'Jost', var(--font-family-base);
+  --font-family-heading: 'Jost';
 
   /* UI / Body: Roboto */
   --font-family-body: 'Roboto', var(--font-family-base);
