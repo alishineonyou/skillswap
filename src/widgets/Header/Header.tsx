@@ -1,7 +1,7 @@
 import { Logo } from '@/shared/ui/Logo';
 import { Button } from '@/shared/ui/Button';
 import { Input } from '@/shared/ui/Input';
-// import { Link } from '../../shared/ui/Link'// компонент еще не создан
+import { Link } from '@/shared/ui/Link';
 import styles from './Header.module.css';
 
 
@@ -12,14 +12,18 @@ const Header = () => {
         <Logo isLink={true} />
         <ul className={styles.navList}>
           <li className={styles.navItem}>
-            <a href="/about" className={styles.navLink}>
+            <Link 
+            to="/about" 
+            className={styles.navLink}>
               О проекте
-            </a>
+            </Link>
           </li>
           <li className={styles.navItem}>
-            <a href="/skills" className={styles.navLink}>
+            <Link 
+            to="/skills" 
+            className={styles.navLink}>
               Все навыки 
-            </a>
+            </Link>
             <img src="/src/assets/chevron-down.svg" alt="Раскрыть список навыков" />
           </li>
         </ul>
