@@ -14,12 +14,13 @@
   font-weight: var(--font-weight-regular, 400);
   line-height: 24px;
   color: var(--text-color, #253017);
+  letter-spacing: 0.02em;
 }
 
 .inputContainer {
   display: flex;
   align-items: center;
-  padding: 12px 18px;
+  padding: 12px;
   border-radius: 10px;
   border: 1px solid var(--color-input-border, #69735D);
   background-color: var(--base-color, #ffffff);
@@ -62,6 +63,7 @@
   font-size: var(--font-size-sm, 16px);
   color: var(--text-color, #253017);
   caret-color: var(--color-input-caret, #508826);
+  letter-spacing: 0.02em;
 }
 
 .inputField:disabled {
@@ -69,24 +71,22 @@
 }
 
 .inputAdornmentStart {
-  margin-right: 12px;
+  margin-right: 8px;
   display: flex;
   align-items: center;
 }
 
 .inputAdornmentEnd {
-  margin-left: 12px;
   display: flex;
   align-items: center;
   gap: 4px;
+  min-width: 24px;
 }
 
 .inputIconButton {
   background: none;
   border: none;
   cursor: pointer;
-  width: 24px;
-  height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -133,7 +133,5 @@
 }
 
 .inputIcon {
-  width: 24px;
-  height: 24px;
   display: block;
 }

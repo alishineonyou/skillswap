@@ -1,0 +1,13 @@
+.searchInput {
+  border: none;
+  box-shadow: none;
+}
+
+.searchInput input {
+  color: var(--color-input-border, #69735D);
+}
+
+.searchIcon {
+  width: 24px;
+  height: 24px;
+}

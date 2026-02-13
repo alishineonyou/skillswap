@@ -1,6 +1,6 @@
 import { Logo } from '@/shared/ui/Logo';
 import { Button } from '@/shared/ui/Button';
-import { Input } from '@/shared/ui/Input';
+import { SearchInput } from './components/SearchInput';
 import { Link } from '@/shared/ui/Link';
 import styles from './Header.module.css';
 
@@ -28,7 +28,7 @@ const Header = () => {
           </li>
         </ul>
 
-        <Input />
+        <SearchInput />
         <button className={styles.moonButton}>
           <img src="/src/assets/moon.svg" alt="Переключить тему" />
         </button>
