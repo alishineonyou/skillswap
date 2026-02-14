@@ -1,42 +1,66 @@
 import { Logo } from '@/shared/ui/Logo';
 import { Button } from '@/shared/ui/Button';
 import { SearchInput } from './components/SearchInput';
+// import { SkillDropMenu } from './components/SkillDropMenu';
 import { Link } from '@/shared/ui/Link';
 import styles from './Header.module.css';
+import { useNavigate } from 'react-router-dom';
 
 
 const Header = () => {
+  const navigate = useNavigate();
+
+
   return (
     <header className={styles.header}>
       <nav className={styles.nav}>
         <Logo isLink={true} />
         <ul className={styles.navList}>
-          <li className={styles.navItem}>
+          <li>
             <Link 
             to="/about" 
             className={styles.navLink}>
               О проекте
             </Link>
           </li>
-          <li className={styles.navItem}>
+          <li>
             <Link 
             to="/skills" 
             className={styles.navLink}>
               Все навыки 
             </Link>
-            <img src="/src/assets/chevron-down.svg" alt="Раскрыть список навыков" />
+            <img 
+            src="/src/assets/chevron-down.svg" 
+            alt="Раскрыть список навыков" 
+            className={styles.chevronIcon}
+            />
           </li>
         </ul>
 
-        <SearchInput />
+        <div className={styles.input}>
+            <SearchInput/>
+          </div>
+        
         <button className={styles.moonButton}>
-          <img src="/src/assets/moon.svg" alt="Переключить тему" />
+          <img 
+          src="/src/assets/moon.svg" 
+          alt="Переключить тему" 
+          />
         </button>
+
         <div className={styles.authButtons}>
-          <Button variant="secondary" className={styles.loginButton}>
+          <Button 
+          variant="secondary" 
+          className={styles.loginButton}
+          onClick={() => navigate('/login')}
+          >
             Войти
           </Button>
-          <Button variant="primary" className={styles.registerButton}>
+          <Button 
+          variant="primary" 
+          className={styles.registerButton}
+          onClick={() => navigate('/register')}
+          >
             Зарегистрироваться
           </Button>
         </div>
