@@ -1,22 +1,22 @@
 @font-face {
-  font-family: 'Roboto';
-  src: url('../../assets/fonts/Roboto_Condensed-Regular.woff2') format('woff2');
-  font-weight: 400;
+  font-family: Roboto;
   font-style: normal;
+  font-weight: 400;
+  src: url('../../assets/fonts/Roboto_Condensed-Regular.woff2') format('woff2');
   font-display: swap;
 }
 
 .header {
-  background-color: #F9FAF7;
-  color: var(--text-color, #253017);
-  font-family: var(--font-family-base, Roboto, sans-serif);
-  font-weight: var(--font-weight-regular, 400);
-  font-size: var(--font-size-md, 16px);
-  line-height: 1.5;
   display: flex;
   align-items: center;
-  padding: 36px 36px 20px;
   width: 100%;
+  padding: 36px 36px 20px;
+  font-family: var(--font-family-base, Roboto, sans-serif);
+  font-size: var(--font-size-md, 16px);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: 1.5;
+  color: var(--text-color, #253017);
+  background-color: #F9FAF7;
 
 }
 
@@ -24,27 +24,27 @@
   display: flex;
   gap: 32px;
   align-items: center;
-  max-width: 1440px;
   width: 100%;
+  max-width: 1440px;
 }
 
 .navList {
   display: flex;
-  list-style: none;
-  gap: 24px;
   flex-direction: row;
-  white-space: nowrap;
+  gap: 24px;
   align-items: baseline;
+  white-space: nowrap;
+  list-style: none;
 }
 
 
 
 .navLink {
-  text-decoration: none;
-  color: var(--text-color, #253017);
   font-family: var(--font-family-base, Roboto, sans-serif);
-  font-weight: var(--font-weight-regular, 400);
   font-size: var(--font-size-md, 16px);
+  font-weight: var(--font-weight-regular, 400);
+  color: var(--text-color, #253017);
+  text-decoration: none;
 }
 
 .moonButton {
