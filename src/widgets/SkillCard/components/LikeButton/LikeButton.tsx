@@ -1,11 +1,8 @@
-import { useMemo } from 'react';
+import { useId, useMemo, useState } from 'react';
 
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import type { EntityId } from '@/entities/base';
-import {
-  selectIsSkillLikedByCurrentUser,
-  selectSkillLikesCount,
-} from '@/features/skills/selectors';
+import { selectSkillLikes } from '@/features/skills/selectors';
 import { toggleSkillLike } from '@/features/skills/slice';
 
 import styles from './LikeButton.module.css';
@@ -35,21 +32,22 @@ export const LikeButton = ({
   onToggle,
 }: LikeButtonProps) => {
   const dispatch = useAppDispatch();
+  const gradientId = useId();
+  const [isAnimating, setIsAnimating] = useState(false);
   const currentUserId = useAppSelector((state) => state.users.items[0]?.id ?? null);
 
-  const likesCountSelector = useMemo(() => selectSkillLikesCount(skillId), [skillId]);
-  const likesCountFromStore = useAppSelector(likesCountSelector);
-
-  const isLikedSelector = useMemo(
-    () => selectIsSkillLikedByCurrentUser(skillId, currentUserId ?? -1),
-    [skillId, currentUserId]
-  );
-  const isLiked = useAppSelector(isLikedSelector);
+  const likesSelector = useMemo(() => selectSkillLikes(skillId), [skillId]);
+  const likes = useAppSelector(likesSelector);
+  const isLiked = currentUserId !== null ? likes.includes(currentUserId) : false;
+  const displayCount = likes.length > 0 || count === 0 ? likes.length : count;
 
   const handleToggle = () => {
     if (currentUserId === null) {
       return;
     }
+
+    setIsAnimating(true);
+    window.setTimeout(() => setIsAnimating(false), 220);
 
     const nextIsLiked = !isLiked;
     dispatch(toggleSkillLike({ skillId, userId: currentUserId }));
@@ -61,6 +59,7 @@ export const LikeButton = ({
     styles[`size_${size}`],
     isLiked ? styles.liked : '',
     isFavorite ? styles.favorite : '',
+    isAnimating ? styles.animate : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -70,14 +69,32 @@ export const LikeButton = ({
       type="button"
       className={className}
       onClick={handleToggle}
-      aria-label={isLiked ? 'Убрать лайк' : 'Поставить лайк'}
+      aria-label={`${isLiked ? 'Убрать лайк' : 'Поставить лайк'} (${displayCount})`}
       aria-pressed={isLiked}
       disabled={currentUserId === null}
     >
-      <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 21 10.45 19.6C4.95 14.64 1.33 11.38 1.33 7.39 1.33 4.14 3.88 1.6 7.13 1.6c1.84 0 3.6.85 4.87 2.17A6.64 6.64 0 0 1 16.87 1.6c3.25 0 5.8 2.54 5.8 5.79 0 3.99-3.62 7.25-9.12 12.21L12 21Z" />
+      <svg className={styles.icon} viewBox="0 0 20 18" aria-hidden="true">
+        <defs>
+          <linearGradient id={gradientId} gradientTransform="rotate(315)">
+            <stop offset="0%" stopColor="#EA8FB0" />
+            <stop offset="100%" stopColor="#FC0500" />
+          </linearGradient>
+        </defs>
+        <path
+          className={styles.iconFill}
+          fill={`url(#${gradientId})`}
+          d="M10 17.9535C9.71163 17.9535 9.43256 17.9163 9.2 17.8326C5.64651 16.614 0 12.2884 0 5.89767C0 2.64186 2.63256 0 5.86977 0C7.44186 0 8.91163 0.613954 10 1.71163C11.0884 0.613954 12.5581 0 14.1302 0C17.3674 0 20 2.65116 20 5.89767C20 12.2977 14.3535 16.614 10.8 17.8326C10.5674 17.9163 10.2884 17.9535 10 17.9535Z"
+        />
+        <path
+          className={styles.iconOutline}
+          d="M10 17.9535C9.71163 17.9535 9.43256 17.9163 9.2 17.8326C5.64651 16.614 0 12.2884 0 5.89767C0 2.64186 2.63256 0 5.86977 0C7.44186 0 8.91163 0.613954 10 1.71163C11.0884 0.613954 12.5581 0 14.1302 0C17.3674 0 20 2.65116 20 5.89767C20 12.2977 14.3535 16.614 10.8 17.8326C10.5674 17.9163 10.2884 17.9535 10 17.9535ZM5.86977 1.39535C3.40465 1.39535 1.39535 3.41395 1.39535 5.89767C1.39535 12.2512 7.50698 15.786 9.65581 16.5209C9.82326 16.5767 10.186 16.5767 10.3535 16.5209C12.493 15.786 18.614 12.2605 18.614 5.89767C18.614 3.41395 16.6047 1.39535 14.1395 1.39535C12.7256 1.39535 11.414 2.05581 10.5674 3.2C10.307 3.55349 9.71163 3.55349 9.45116 3.2C8.58605 2.04651 7.28372 1.39535 5.86977 1.39535Z"
+        />
+        <path
+          className={styles.iconOutlineActive}
+          fill={`url(#${gradientId})`}
+          d="M10 17.9535C9.71163 17.9535 9.43256 17.9163 9.2 17.8326C5.64651 16.614 0 12.2884 0 5.89767C0 2.64186 2.63256 0 5.86977 0C7.44186 0 8.91163 0.613954 10 1.71163C11.0884 0.613954 12.5581 0 14.1302 0C17.3674 0 20 2.65116 20 5.89767C20 12.2977 14.3535 16.614 10.8 17.8326C10.5674 17.9163 10.2884 17.9535 10 17.9535ZM5.86977 1.39535C3.40465 1.39535 1.39535 3.41395 1.39535 5.89767C1.39535 12.2512 7.50698 15.786 9.65581 16.5209C9.82326 16.5767 10.186 16.5767 10.3535 16.5209C12.493 15.786 18.614 12.2605 18.614 5.89767C18.614 3.41395 16.6047 1.39535 14.1395 1.39535C12.7256 1.39535 11.414 2.05581 10.5674 3.2C10.307 3.55349 9.71163 3.55349 9.45116 3.2C8.58605 2.04651 7.28372 1.39535 5.86977 1.39535Z"
+        />
       </svg>
-      <span className={styles.count}>{likesCountFromStore ?? count}</span>
     </button>
   );
 };
