@@ -76,8 +76,4 @@ export const { setCities, setCitiesLoading, setCitiesError } = citiesSlice.actio
 export const { selectCities, selectCityById, selectCitiesLoading, selectCitiesStatus, selectCitiesError } =
   citiesSlice.selectors;
 
-// Compatibility alias with previous naming.
-export const loadCities = initializeCities;
-
 export const citiesReducer = citiesSlice.reducer;
-export default citiesSlice.reducer;

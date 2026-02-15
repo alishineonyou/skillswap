@@ -1,23 +1,13 @@
-@font-face {
-  font-family: Jost;
-  font-style: normal;
-  font-weight: 600;
-  src: url('../assets/Jost-SemiBold.woff2') format('woff2');
-  font-display: swap;
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px; 
 }
 
 .logoText {
-  font-family: Jost, sans-serif;
-  font-size: 24px;
+  font-family: var(--font-family-heading);
   font-weight: 600;
-  line-height: 32px;
-}
-
-.logo {
-  display: flex;
-  gap: 12px;
-  align-items: center; 
-  width: 159px;
-  height: 40px;
+  font-size: var(--heading-h2-font-size);
+  line-height: var(--heading-h2-line-height);
 }
 

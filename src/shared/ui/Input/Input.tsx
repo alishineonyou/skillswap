@@ -8,6 +8,7 @@ import React, {
 import styles from './Input.module.css';
 import EyeIcon from '../../../assets/eye.svg';
 import EyeSlashIcon from '../../../assets/eye-slash.svg';
+import CrossIcon from '../../../assets/cross.svg';
 
 export type InputVariant = 'default';
 
@@ -66,27 +67,17 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
     value !== '';
 
   const handleClear = (e: React.MouseEvent) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  if (onChange) {
-    const event = {
-      target: { value: '', name: rest.name },
-      currentTarget: { value: '', name: rest.name },
-    } as React.ChangeEvent<HTMLInputElement>;
+    if (onChange) {
+      const event = {
+        target: { value: '', name: rest.name },
+        currentTarget: { value: '', name: rest.name },
+      } as React.ChangeEvent<HTMLInputElement>;
 
-    onChange(event);
-  }
-
-  if (ref && typeof ref !== 'function') {
-    const inputEl = ref.current;
-    if (inputEl) {
-      inputEl.value = '';
-      inputEl.dispatchEvent(new Event('input', { bubbles: true }));
-      inputEl.dispatchEvent(new Event('change', { bubbles: true }));
-      inputEl.focus();
+      onChange(event);
     }
-  }
-};
+  };
 
   const wrapperClasses = [
     styles.inputWrapper,
@@ -133,13 +124,17 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
           className={styles.inputField}
           aria-invalid={isError || undefined}
           aria-busy={isLoading || undefined}
-          aria-describedby={helper ? `${inputId}-helper` : undefined}
+          aria-describedby={
+            helper ? `${inputId}-helper` : undefined
+          }
           {...rest}
         />
 
         <div className={styles.inputAdornmentEnd}>
           {/* Лоадер */}
-          {isLoading && <div className={styles.inputSpinner} />}
+          {isLoading && (
+            <div className={styles.inputSpinner} />
+          )}
 
           {/* Очистка */}
           {showClearBtn && (
@@ -147,8 +142,13 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
               type="button"
               className={styles.inputIconButton}
               onClick={handleClear}
+              aria-label="Очистить поле"
             >
-              ✕
+              <img
+                src={CrossIcon}
+                alt=""
+                className={styles.inputIcon}
+              />
             </button>
           )}
 
@@ -157,11 +157,22 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
             <button
               type="button"
               className={styles.inputIconButton}
-              onClick={() => setShowPassword((prev) => !prev)}
+              onClick={() =>
+                setShowPassword((prev) => !prev)
+              }
+              aria-label={
+                showPassword
+                  ? 'Скрыть пароль'
+                  : 'Показать пароль'
+              }
             >
               <img
-                src={showPassword ? EyeSlashIcon : EyeIcon}
-                alt={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
+                src={
+                  showPassword
+                    ? EyeSlashIcon
+                    : EyeIcon
+                }
+                alt=""
                 className={styles.inputIcon}
               />
             </button>

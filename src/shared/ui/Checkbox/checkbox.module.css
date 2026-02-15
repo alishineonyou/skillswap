@@ -1,6 +1,18 @@
 .root {
-  --color-accent: #abd27a;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.68em;
+}
 
+.content {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0.079em;
+  color: var(--text-color, #253017);
+}
+
+.clickArea {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -20,6 +32,8 @@
 .box {
   box-sizing: border-box;
   display: flex;
+  width: 1.25rem;
+  height: 1.25rem;
   align-items: center;
   justify-content: center;
   width: 24px;
@@ -27,45 +41,42 @@
   background: var(--base-color, #fff);
   border: 2px solid var(--checkbox-border, #000);
   border-radius: 6px;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  background: var(--base-color, #ffffff);
+  box-sizing: border-box;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .icon {
   opacity: 0;
-  transition: opacity 0.15s ease;
+  width: 0.625rem;
+  height: 0.3125rem;
+  flex-shrink: 0;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
 }
 
 .input:checked + .box {
-  background: var(--checkbox-accent);
-  border-color: var(--checkbox-accent);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .input:checked + .box .icon {
   opacity: 1;
+  border-left: 0.125rem solid var(--base-color, #ffffff);
+  border-bottom: 0.125rem solid var(--base-color, #ffffff);
+  transform: translateY(-0.0625rem) rotate(-45deg);
 }
 
 .input:focus-visible + .box {
-  outline: 2px solid  var(--checkbox-border, #000);
-  outline-offset: 2px;
+  outline-color: var(--checkbox-border, #000000);
 }
 
 .input:disabled + .box {
   cursor: not-allowed;
   opacity: 0.5;
-}
-
-.root[data-variant='subcategory'] .icon {
-  width: 10px;
-  height: 6px;
-  margin-top: -2px;
-  border-bottom: 2px solid var(--base-color, #fff);
-  border-left: 2px solid var(--base-color, #fff);
-  transform: rotate(-45deg);
-}
-
-.root[data-variant='category'] .icon {
-  width: 12px;
-  height: 2px;
-  background: var(--base-color, #fff);
-  border-radius: 2px;
 }

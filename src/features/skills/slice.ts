@@ -140,10 +140,4 @@ export const {
   selectSkillsError,
 } = skillsSlice.selectors;
 
-// Compatibility aliases with previous naming.
-export const loadSkills = initializeSkills;
-export const addSkill = createSkill;
-export const deleteSkill = removeSkill;
-
 export const skillsReducer = skillsSlice.reducer;
-export default skillsSlice.reducer;

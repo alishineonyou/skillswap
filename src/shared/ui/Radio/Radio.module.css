@@ -61,7 +61,8 @@
 }
 
 .labelText {
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
+  color: var(--text-color);
   line-height: 1.4;
   color: var(--text-color);
 }

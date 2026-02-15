@@ -7,8 +7,15 @@
 }
 
 .header {
+  background-color: #F9FAF7;
+  color: var(--text-color, #253017);
+  font-family: var(--font-family-base, Roboto, sans-serif);
+  font-weight: var(--font-weight-regular, 400);
+  font-size: var(--font-size-sm, 16px);
+  line-height: 1.5;
   display: flex;
   align-items: center;
+  padding: 36px 36px 20px 36px;
   width: 100%;
   padding: 36px 36px 20px;
   font-family: var(--font-family-base, Roboto, sans-serif);
@@ -41,10 +48,8 @@
 
 .navLink {
   font-family: var(--font-family-base, Roboto, sans-serif);
-  font-size: var(--font-size-md, 16px);
   font-weight: var(--font-weight-regular, 400);
-  color: var(--text-color, #253017);
-  text-decoration: none;
+  font-size: var(--font-size-sm, 16px);
 }
 
 .moonButton {
