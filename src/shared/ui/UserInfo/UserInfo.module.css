@@ -1,6 +1,7 @@
 .root {
-  display: inline-flex;
+  display: flex;
   gap: 12px;
+  width: 100%;
   max-width: 100%;
   color: var(--text-color, #253017);
 }
@@ -24,7 +25,9 @@
 
 .content {
   display: flex;
+  flex: 1;
   flex-direction: column;
+  gap: 4px;
   justify-content: center;
   min-width: 0;
 }
@@ -43,7 +46,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
   font-family: var(--font-family-body);
+  font-size: var(--caption-font-size, 12px);
+  font-weight: var(--caption-font-weight, 400);
+  line-height: var(--caption-line-height, 16px);
   color: var(--color-input-border, #69735d);
+  letter-spacing: var(--caption-letter-spacing, 0);
   white-space: nowrap;
 }
 
@@ -61,14 +68,9 @@
   line-height: var(--heading-h4-line-height, 24px);
 }
 
-.size_sm .meta {
-  font-size: var(--caption-font-size, 12px);
-  line-height: var(--caption-line-height, 16px);
-}
-
 .size_md .avatar {
-  width: 64px;
-  height: 64px;
+  width: 100px;
+  height: 100px;
 }
 
 .size_md .name {
@@ -76,22 +78,12 @@
   line-height: var(--heading-h3-line-height, 24px);
 }
 
-.size_md .meta {
-  font-size: var(--body-font-size, 16px);
-  line-height: var(--body-line-height, 24px);
-}
-
 .size_lg .avatar {
-  width: 96px;
-  height: 96px;
+  width: 120px;
+  height: 120px;
 }
 
 .size_lg .name {
   font-size: var(--heading-h2-font-size, 24px);
   line-height: var(--heading-h2-line-height, 28px);
-}
-
-.size_lg .meta {
-  font-size: var(--heading-h4-font-size, 16px);
-  line-height: var(--heading-h4-line-height, 24px);
 }
