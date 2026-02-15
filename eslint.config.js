@@ -12,14 +12,12 @@ export default [{
   ignores: [
     'dist/**',
     'node_modules/**',
-    '.storybook/**',
     '*.config.js',
     '*.config.ts',
     '*.config.cjs',
     'public/**',
     'build/**',
-    'coverage/**',
-    'storybook-static/**',
+    'coverage/**'
   ],
 }, js.configs.recommended, {
   files: ['**/*.{ts,tsx}'],
@@ -36,7 +34,6 @@ export default [{
       ...globals.browser,
       ...globals.es2021,
       ...globals.node,
-      RequestInit: 'readonly',
     },
   },
   plugins: {
@@ -45,10 +42,6 @@ export default [{
     'react-hooks': reactHooks,
   },
   rules: {
-
-    'no-unused-vars': 'off',
-    'no-undef': 'off',
-
     // TypeScript правила
     '@typescript-eslint/no-unused-vars': ['error', { 
       argsIgnorePattern: '^_',

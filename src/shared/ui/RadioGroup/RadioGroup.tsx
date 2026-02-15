@@ -1,32 +1,23 @@
-import type { ChangeEvent, ReactElement, ReactNode } from 'react';
 import { Children, cloneElement, isValidElement, useId, useState } from 'react';
 
 import styles from './RadioGroup.module.css';
 
-type RadioChildProps = {
-  value: string;
-  name?: string;
-  checked?: boolean;
-  onChange?: (e: ChangeEvent<HTMLInputElement>) => void;
-};
-
 type RadioGroupBaseProps = {
   name: string;
-  onChange?: (value: string, event: ChangeEvent<HTMLInputElement>) => void;
+  onChange?: (value: string, event: React.ChangeEvent<HTMLInputElement>) => void;
   label?: string;
   error?: string;
   className?: string;
-  children?: ReactNode;
+  children?: React.ReactNode;
   orientation?: 'vertical' | 'horizontal';
   required?: boolean;
 };
 
-export type RadioGroupProps =
-  RadioGroupBaseProps &
-    (
-      | { value: string; defaultValue?: never }
-      | { value?: never; defaultValue: string }
-    );
+export type RadioGroupProps = RadioGroupBaseProps &
+  (
+    | { value: string; defaultValue?: never }
+    | { value?: never; defaultValue: string }
+  );
 
 export const RadioGroup = ({
   name,
@@ -46,24 +37,24 @@ export const RadioGroup = ({
   const isControlled = valueProp !== undefined;
   const selectedValue = isControlled ? valueProp : internalValue;
 
-  const handleChange = (childValue: string, event: ChangeEvent<HTMLInputElement>) => {
-    if (!isControlled) setInternalValue(childValue);
+  const handleChange = (childValue: string, event: React.ChangeEvent<HTMLInputElement>) => {
+    if (!isControlled) {
+      setInternalValue(childValue);
+    }
     onChange?.(childValue, event);
   };
 
   const childrenWithProps = Children.map(children, (child) => {
-    if (!isValidElement(child)) return child;
-
-    const element = child as ReactElement<RadioChildProps>;
-    if (element.props.value === undefined) return child;
-
-    const childValue = element.props.value;
-
-    return cloneElement(element, {
-      name,
-      checked: selectedValue === childValue,
-      onChange: (e: ChangeEvent<HTMLInputElement>) => handleChange(childValue, e),
-    });
+    if (isValidElement<{ value: string }>(child) && child.props.value !== undefined) {
+      const childValue = child.props.value;
+      return cloneElement(child, {
+        name,
+        checked: selectedValue === childValue,
+        onChange: (val: string, e: React.ChangeEvent<HTMLInputElement>) =>
+          handleChange(val, e),
+      } as Partial<{ value: string; name: string; checked: boolean; onChange: (val: string, e: React.ChangeEvent<HTMLInputElement>) => void }>);
+    }
+    return child;
   });
 
   return (
@@ -80,9 +71,7 @@ export const RadioGroup = ({
           {required && <span className={styles.required}> *</span>}
         </legend>
       )}
-
       <div className={styles.options}>{childrenWithProps}</div>
-
       {error && (
         <span id={errorId} className={styles.error}>
           {error}

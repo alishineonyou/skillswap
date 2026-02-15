@@ -7,7 +7,7 @@
   --color-accent-alt: #ebe5c5;
   --color-error: #bf3920;
   --color-input-border: #69735D;
-  --color-input-spinner: rgb(37 48 23 / 10%);
+  --color-input-spinner: rgba(37, 48, 23, 0.1);
   --color-input-caret: #508826;
   
   /*category-bg-colors*/
