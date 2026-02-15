@@ -44,10 +44,10 @@
 .input:checked + .indicator {
   background: radial-gradient(
     circle 0.3125rem at center,
-    var(--color-accent-pressed) 100%,
+    var(--color-accent-pressed, var(--color-accent)) 100%,
     transparent 100%
   );
-  border-color: var(--color-accent-pressed);
+  border-color: var(--color-accent-pressed, var(--color-accent));
 }
 
 .input:focus-visible + .indicator {
