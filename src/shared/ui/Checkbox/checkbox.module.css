@@ -1,15 +1,15 @@
 .root {
   display: inline-flex;
-  align-items: center;
   gap: 0.68em;
+  align-items: center;
 }
 
 .content {
   font-family: var(--font-family-body);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-regular);
-  letter-spacing: 0.079em;
   color: var(--text-color, #253017);
+  letter-spacing: 0.079em;
 }
 
 .clickArea {
@@ -25,32 +25,32 @@
   width: 0;
   height: 0;
   margin: 0;
-  opacity: 0;
   pointer-events: none;
+  opacity: 0;
 }
 
 .box {
+  box-sizing: border-box;
   display: flex;
-  width: 1.25rem;
-  height: 1.25rem;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--checkbox-border, #000000);
-  border-radius: 6px;
-  background: var(--base-color, #ffffff);
-  box-sizing: border-box;
+  width: 1.25rem;
+  height: 1.25rem;
   outline: 2px solid transparent;
   outline-offset: 2px;
+  background: var(--base-color, #fff);
+  border: 2px solid var(--checkbox-border, #000);
+  border-radius: 6px;
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease;
 }
 
 .icon {
-  opacity: 0;
+  flex-shrink: 0;
   width: 0.625rem;
   height: 0.3125rem;
-  flex-shrink: 0;
+  opacity: 0;
   transition:
     opacity 0.15s ease,
     transform 0.15s ease;
@@ -62,17 +62,17 @@
 }
 
 .input:checked + .box .icon {
+  border-bottom: 0.125rem solid var(--base-color, #fff);
+  border-left: 0.125rem solid var(--base-color, #fff);
   opacity: 1;
-  border-left: 0.125rem solid var(--base-color, #ffffff);
-  border-bottom: 0.125rem solid var(--base-color, #ffffff);
   transform: translateY(-0.0625rem) rotate(-45deg);
 }
 
 .input:focus-visible + .box {
-  outline-color: var(--checkbox-border, #000000);
+  outline-color: var(--checkbox-border, #000);
 }
 
 .input:disabled + .box {
-  opacity: 0.5;
   cursor: not-allowed;
+  opacity: 0.5;
 }

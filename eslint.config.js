@@ -16,6 +16,8 @@ export default [{
     '*.config.ts',
     '*.config.cjs',
     'public/**',
+    '.storybook/**',
+    'storybook-static/**',
     'build/**',
     'coverage/**'
   ],
@@ -34,6 +36,7 @@ export default [{
       ...globals.browser,
       ...globals.es2021,
       ...globals.node,
+      RequestInit: 'readonly',
     },
   },
   plugins: {
@@ -42,6 +45,8 @@ export default [{
     'react-hooks': reactHooks,
   },
   rules: {
+    
+
     // TypeScript правила
     '@typescript-eslint/no-unused-vars': ['error', { 
       argsIgnorePattern: '^_',
@@ -55,8 +60,13 @@ export default [{
     'react/jsx-uses-react': 'off',
     
     // Общие правила
+    'no-unused-vars': 'off',
+    'no-undef': 'off',
     'no-console': ['warn', { allow: ['warn', 'error'] }],
     'no-debugger': 'warn',
+    'selector-pseudo-class-no-unknown': [true, {
+    ignorePseudoClasses: ['global', 'local'],
+  }],
   },
   settings: {
     react: {
