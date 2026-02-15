@@ -1,0 +1,80 @@
+.root {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  font-family: var(--font-family-body);
+  color: var(--color-input-border, #69735d);
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  transition:
+    color 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.root:hover:not(:disabled) {
+  color: var(--text-color, #253017);
+  background-color: var(--color-accent-alt, #ebe5c5);
+}
+
+.root:focus-visible {
+  outline: 2px solid var(--focus-color, #1a73e8);
+  outline-offset: 2px;
+}
+
+.root:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  fill: currentcolor;
+}
+
+.count {
+  font-size: var(--caption-font-size, 12px);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--caption-line-height, 16px);
+}
+
+.size_sm {
+  gap: 4px;
+  padding: 2px 6px;
+}
+
+.size_sm .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.size_sm .count {
+  font-size: var(--caption-font-size, 12px);
+}
+
+.size_md {
+  gap: 6px;
+  padding: 4px 8px;
+}
+
+.size_md .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.size_md .count {
+  font-size: var(--body-font-size, 16px);
+  line-height: var(--body-line-height, 24px);
+}
+
+.liked {
+  color: var(--text-link-button-pressed, #508826);
+}
+
+.favorite {
+  color: var(--text-color, #253017);
+}
