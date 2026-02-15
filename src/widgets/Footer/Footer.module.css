@@ -1,15 +1,15 @@
 @font-face {
-  font-family: 'Roboto';
-  src: url('../../assets/fonts/Roboto_Condensed-Regular.woff2') format('woff2');
-  font-weight: 400;
+  font-family: Roboto;
   font-style: normal;
+  font-weight: 400;
+  src: url('../../assets/fonts/Roboto_Condensed-Regular.woff2') format('woff2');
   font-display: swap;
 }
 
 .footer {
-  background-color: var(--base-color, #ffffff);
-  padding: 32px 36px;
   width: 100%;
+  padding: 32px 36px;
+  background-color: var(--base-color, #fff);
 }
 
 .container {
@@ -25,23 +25,23 @@
 }
 
 .copyright {
+  margin-top: auto;
   font-family: var(--font-family-base, Roboto, sans-serif);
-  font-weight: 400;
   font-size: 12px;
+  font-weight: 400;
   line-height: 16px;
   color: #69735d;
-  margin-top: auto;
 }
 
 .navSection {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
+  justify-self: end;
   inline-size: 1020px;
   block-size: 60px;
-  margin-block: auto;
-  justify-self: end;
   padding-top: 4px;
+  margin-block: auto;
 }
 
 .column {
@@ -51,9 +51,9 @@
 }
 
 .navLink {
-  text-decoration: none;
-  color: var(--text-color, #253017);
   font-family: var(--font-family-base, Roboto, sans-serif);
-  font-weight: var(--font-weight-regular, 400);
   font-size: var(--font-size-sm, 16px);
+  font-weight: var(--font-weight-regular, 400);
+  color: var(--text-color, #253017);
+  text-decoration: none;
 }

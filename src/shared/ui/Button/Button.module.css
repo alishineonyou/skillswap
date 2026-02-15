@@ -62,27 +62,27 @@
 }
 
 .primary:active {
+  color: var(--base-color, #fff);
   background-color: var(--text-link-button-pressed, #508826);
-  color: var(--base-color, #ffffff);
   transform: translateY(1px);
 }
 
 .secondary {
   width: 200px;
   color: var(--Text, #253017);
-  background-color: var(--base-color, #ffffff);
+  background-color: var(--base-color, #fff);
   border: 1px solid var(--color-accent, #abd27a);
 }
 
 .secondary:hover {
   color: var(--caption-color, #69735d);
-  background-color: var(--base-color, #ffffff);
+  background-color: var(--base-color, #fff);
   border: 1px solid var(--hover-color, #deebc5);
 }
 
 .secondary:active {
   color: var(--Text, #253017);
-  background-color: var(--base-color, #ffffff);
+  background-color: var(--base-color, #fff);
   border: 1px solid var(--text-link-button-pressed, #508826);
   transform: translateY(1px);
 }
@@ -114,12 +114,12 @@
 }
 
 .primary.disabled {
-  background-color: var(--disabled-color, #e4e8df);
   color: var(--caption-color, #69735d);
+  background-color: var(--disabled-color, #e4e8df);
 }
 
 .secondary.disabled {
-  border: 1px solid var(--disabled-color, #e4e8df);
-  background-color: var(--base-color, #ffffff);
   color: var(--disabled-text-color, #9ca197);
+  background-color: var(--base-color, #fff);
+  border: 1px solid var(--disabled-color, #e4e8df);
 }

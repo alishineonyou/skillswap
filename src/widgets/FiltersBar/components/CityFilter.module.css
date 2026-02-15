@@ -20,8 +20,8 @@
 .extraCitiesWrapper {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.15s ease;
   margin-top: 0.5rem;
+  transition: grid-template-rows 0.15s ease;
 }
 
 .extraCitiesWrapper.expanded {
@@ -29,24 +29,24 @@
 }
 
 .extraCitiesInner {
-  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  overflow: hidden;
 }
 
 .showAllButton {
-  width: auto;
+  display: inline-flex;
   gap: 0.25rem;
+  align-items: center;
+  width: auto;
+  padding: 0;
   margin-top: 0.75rem;
   margin-left: 0.05rem;
-  padding: 0;
-  border: none;
-  background: none;
   color: var(--color-input-caret);
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
+  background: none;
+  border: none;
 }
 
 .showAllButton:focus-visible {
@@ -55,15 +55,15 @@
 }
 
 .showAllButtonText {
+  font-size: 0.875rem;
   line-height: 1.5;
   letter-spacing: 0.08em;
-  font-size: 0.875rem;
 }
 
 .showAllChevron {
+  flex-shrink: 0;
   width: 1.5rem;
   height: 1.5rem;
-  flex-shrink: 0;
   transform: rotate(0deg);
   transition: transform 0.15s ease;
 }
@@ -76,6 +76,6 @@
 .loadingState,
 .emptyState {
   padding: 1rem 0;
-  color: var(--color-text-secondary);
   font-size: 0.875rem;
+  color: var(--color-text-secondary);
 }
