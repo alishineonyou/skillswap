@@ -1,5 +1,5 @@
 import type { ChangeEvent, ReactElement, ReactNode } from 'react';
-import { Children, cloneElement, isValidElement, useId, useState } from 'react';
+import { Children, Fragment, cloneElement, isValidElement, useId, useState } from 'react';
 
 import styles from './RadioGroup.module.css';
 
@@ -7,7 +7,8 @@ type RadioChildProps = {
   value: string;
   name?: string;
   checked?: boolean;
-  onChange?: (e: ChangeEvent<HTMLInputElement>) => void;
+  onChange?: (value: string, event: ChangeEvent<HTMLInputElement>) => void;
+  children?: ReactNode;
 };
 
 type RadioGroupBaseProps = {
@@ -51,8 +52,15 @@ export const RadioGroup = ({
     onChange?.(childValue, event);
   };
 
-  const childrenWithProps = Children.map(children, (child) => {
+  const mapChild = (child: ReactNode): ReactNode => {
     if (!isValidElement(child)) return child;
+
+    if (child.type === Fragment) {
+      return Children.map(
+        (child as ReactElement<{ children?: ReactNode }>).props.children,
+        mapChild
+      );
+    }
 
     const element = child as ReactElement<RadioChildProps>;
     if (element.props.value === undefined) return child;
@@ -62,9 +70,12 @@ export const RadioGroup = ({
     return cloneElement(element, {
       name,
       checked: selectedValue === childValue,
-      onChange: (e: ChangeEvent<HTMLInputElement>) => handleChange(childValue, e),
+      onChange: (_value: string, event: ChangeEvent<HTMLInputElement>) =>
+        handleChange(childValue, event),
     });
-  });
+  };
+
+  const childrenWithProps = Children.map(children, mapChild);
 
   return (
     <fieldset
