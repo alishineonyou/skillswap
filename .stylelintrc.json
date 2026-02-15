@@ -7,6 +7,15 @@
   "plugins": [],
   "rules": {
     "selector-class-pattern": null,
+    "selector-pseudo-class-no-unknown": [
+      true,
+      {
+        "ignorePseudoClasses": [
+          "global",
+          "local"
+        ]
+      }
+    ],
     "no-descending-specificity": null,
     "custom-property-pattern": null,
     "scss/no-global-function-names": null
