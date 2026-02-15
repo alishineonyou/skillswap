@@ -6,7 +6,6 @@
 :root {
   color-scheme: light dark;
 }
-
 * {
   box-sizing: border-box;
   padding: 0;
@@ -19,7 +18,6 @@ body {
   font-size: var(--body-font-size, 16px);
   background-color: var(--bg-color, #F9FAF7);
   color: var(--text-color, #253017);
-  background-color: var(--bg-color, #fff);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -27,7 +25,6 @@ body {
 .text-primary {
   color: var(--text-color, #253017);
 }
-
 a {
   color: var(--text-color, #253017);
   text-decoration: none;

@@ -3,11 +3,11 @@
   align-items: center;
   justify-content: center;
   padding: 8px 12px;
+  border-radius: 20px;
   font-size: var(--font-size-xs, 12px);
   font-weight: var(--font-weight-regular, 400);
   color: var(--text-color, #253017);
   white-space: nowrap;
-  border-radius: 20px;
 }
 
 /* Варианты фона - используем CSS переменные из design-tokens.css */

@@ -25,21 +25,17 @@
   width: 0;
   height: 0;
   margin: 0;
-  pointer-events: none;
   opacity: 0;
+  pointer-events: none;
 }
 
 .box {
-  box-sizing: border-box;
   display: flex;
   width: 1.25rem;
   height: 1.25rem;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  background: var(--base-color, #fff);
-  border: 2px solid var(--checkbox-border, #000);
+  border: 2px solid var(--checkbox-border, #000000);
   border-radius: 6px;
   background: var(--base-color, #ffffff);
   box-sizing: border-box;
@@ -77,6 +73,6 @@
 }
 
 .input:disabled + .box {
-  cursor: not-allowed;
   opacity: 0.5;
+  cursor: not-allowed;
 }
