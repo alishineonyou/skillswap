@@ -4,50 +4,55 @@
   background: var(--color-accent);
   border-color: var(--color-accent);
 }
+
 .categoryCheckbox[data-indeterminate='true'] input + span span {
-  opacity: 1;
   position: relative;
   width: 0.75rem;
   height: 0.375rem;
   background: none;
   border: none;
+  opacity: 1;
   transform: none;
 }
+
 /* Шеврон категории: виден при ховере, смотрит вверх / вниз при раскрытии */
 .categoryRow {
   position: relative;
   width: 100%;
 }
+
 .chevronIcon {
   position: absolute;
-  right: 0;
   top: 0.75rem;
+  right: 0;
   width: 1.5rem;
   height: 1.5rem;
-  transform: translateY(-50%) rotate(180deg);
-  opacity: 0;
   pointer-events: none;
+  opacity: 0;
+  transform: translateY(-50%) rotate(180deg);
   transition:
     opacity 0.15s ease,
     transform 0.15s ease;
 }
+
 .categoryRow:hover .chevronIcon {
   opacity: 1;
 }
+
 .chevronIcon.chevronExpanded {
   transform: translateY(-50%);
 }
 
 .categoryCheckbox[data-indeterminate='true'] input + span span::before {
-  content: '';
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
   width: 0.625rem;
   height: 0.0625rem;
-  background: var(--base-color, #ffffff);
+  content: '';
+  background: var(--base-color, #fff);
   border-radius: 0.0625rem;
+  transform: translate(-50%, -50%);
 }
 
 .subcategoriesWrapper {
@@ -68,8 +73,8 @@
   display: flex;
   flex-direction: column;
   gap: 0.75em;
-  margin-left: 2rem;
   margin-top: 0.97rem;
+  margin-left: 2rem;
 }
 
 .extraCategoriesWrapper {
@@ -83,21 +88,21 @@
 }
 
 .extraCategoriesInner {
-  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 0.6em;
+  overflow: hidden;
 }
 
 .showAllButton {
-  width: auto;
   gap: 0.25rem;
+  width: auto;
+  padding: 0;
   margin-top: 0.15rem;
   margin-left: 0.05rem;
-  padding: 0;
-  border: none;
-  background: none;
   color: var(--color-input-caret);
+  background: none;
+  border: none;
 }
 
 .showAllButton:focus-visible {
@@ -111,9 +116,9 @@
 }
 
 .showAllChevron {
+  flex-shrink: 0;
   width: 1.5rem;
   height: 1.5rem;
-  flex-shrink: 0;
   transform: rotate(0deg);
   transition: transform 0.15s ease;
 }

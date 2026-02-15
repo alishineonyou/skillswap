@@ -1,24 +1,24 @@
 @font-face {
-  font-family: 'Jost';
+  font-family: Jost;
+  font-style: normal;
+  font-weight: 600;
   src: url('/src/assets/fonts/Jost-SemiBold.woff2') format('woff2'),
        url('/src/assets/fonts/Jost-SemiBold.woff') format('woff');
-  font-weight: 600;
-  font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Jost';
+  font-family: Jost;
+  font-style: normal;
+  font-weight: 500;
   src: url('/src/assets/fonts/Jost-Medium.woff2') format('woff2'),
        url('/src/assets/fonts/Jost-Medium.woff') format('woff');
-  font-weight: 500;
-  font-style: normal;
   font-display: swap;
 }
 
 :root {
     --font-family-base:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans',
+    -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, oxygen, ubuntu, cantarell, 'Fira Sans',
     'Droid Sans', 'Helvetica Neue', sans-serif;
 
   /* ===============================

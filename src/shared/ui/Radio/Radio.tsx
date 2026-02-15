@@ -3,7 +3,7 @@ import { useId } from 'react';
 import styles from './Radio.module.css';
 
 export interface RadioProps {
-  name: string;
+  name?: string;
   value: string;
   checked?: boolean;
   defaultChecked?: boolean;
