@@ -1,10 +1,10 @@
 .root {
   display: flex;
   flex-direction: column;
-  margin: 0;
   padding: 0;
-  border: 0;
+  margin: 0;
   font-family: var(--font-family-base);
+  border: 0;
 }
 
 .options {
@@ -25,7 +25,6 @@
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   color: var(--text-color);
-  margin-bottom: 1em;
 }
 
 .required {

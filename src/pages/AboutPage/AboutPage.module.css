@@ -6,17 +6,15 @@
 
 .title {
   margin: 0;
-  color: var (--text-color, #253017);
-  font-weight: var(--font-weight-medium, 500);
   font-family: var(--font-family-base, Roboto, sans-serif);
   font-size: 24px;
+  font-weight: var(--font-weight-medium, 500);
   line-height: 28px;
+  color: var (--text-color, #253017);
 }
 
 .text {
   margin: 0;
-  color: var (--text-color, #253017);
-  font-weight: var(--font-weight-regular, 400);
   font-family: var(--font-family-base, Roboto, sans-serif);
   font-size: var(--font-size-sm, 16px);
 }

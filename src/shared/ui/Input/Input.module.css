@@ -18,15 +18,14 @@
 }
 
 .inputContainer {
+  position: relative;
   display: flex;
   align-items: center;
   padding: 12px;
   border-radius: 10px;
   border: 1px solid var(--color-input-border, #69735D);
-  background-color: var(--base-color, #ffffff);
-  min-height: 48px;
+  border-radius: 10px;
   transition: all 0.2s ease;
-  position: relative;
 }
 
 .inputContainer:focus-within {
@@ -46,8 +45,8 @@
 }
 
 .inputDisabled {
-  opacity: 0.6;
   cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .inputLoading {
@@ -56,9 +55,6 @@
 
 .inputField {
   flex: 1;
-  border: none;
-  outline: none;
-  background: transparent;
   font-family: var(--font-family-base, 'Roboto', sans-serif);
   font-size: var(--font-size-sm, 16px);
   color: var(--text-color, #253017);
@@ -74,11 +70,11 @@
   margin-right: 8px;
   display: flex;
   align-items: center;
+  margin-right: 12px;
 }
 
 .inputAdornmentEnd {
   display: flex;
-  align-items: center;
   gap: 4px;
   min-width: 24px;
 }
@@ -90,6 +86,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  background: none;
+  border: none;
 }
 
 .inputIconButton:disabled {
@@ -100,7 +101,7 @@
 .inputSpinner {
   width: 16px;
   height: 16px;
-  border: 2px solid var(--color-input-spinner, rgba(37, 48, 23, 0.1));
+  border: 2px solid var(--color-input-spinner, rgb(37 48 23 / 10%));
   border-top: 2px solid var(--text-color, #253017);
   border-radius: 50%;
   animation: spin 1s linear infinite;
@@ -110,18 +111,19 @@
   0% {
     transform: rotate(0deg);
   }
+
   100% {
     transform: rotate(360deg);
   }
 }
 
 .inputHelper {
+  min-height: 16px;
   font-family: var(--font-family-base, 'Roboto', sans-serif);
   font-size: var(--font-size-xs, 12px);
   font-weight: var(--font-weight-regular, 400);
   line-height: 16px;
   color: var(--text-color, #253017);
-  min-height: 16px;
 }
 
 .helperError {
