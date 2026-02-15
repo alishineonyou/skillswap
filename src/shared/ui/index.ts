@@ -5,5 +5,6 @@ export { Input } from './Input/index';
 export { Tag } from './Tag/index';
 export { RadioGroup } from './RadioGroup/index';
 export { Radio } from './Radio/index';
-export {Headline} from './Headline/index';
+export { Headline } from './Headline/index';
 export { Link } from './Link/index';
+export { UserInfo } from './UserInfo/index';

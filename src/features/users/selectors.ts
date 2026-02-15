@@ -10,6 +10,7 @@ const MAIN_PAGE_PREVIEW_LIMIT = 3;
 
 const selectUsers = (state: RootState): User[] => state.users.items;
 const selectSkills = (state: RootState): Skill[] => state.skills.items;
+const selectCities = (state: RootState) => state.cities.items;
 const selectSubcategories = (state: RootState) => state.categories.subcategories;
 const selectFilters = (state: RootState) => state.filters;
 
@@ -33,8 +34,10 @@ const selectSubcategoryToCategoryIdMap = createSelector([selectSubcategories], (
   return map;
 });
 
-const getUserTeachSubcategoryIds = (skillsByUserId: Map<EntityId, Skill[]>, userId: EntityId): EntityId[] =>
-  (skillsByUserId.get(userId) ?? []).map((skill) => skill.subcategoryId);
+const getUserTeachSubcategoryIds = (
+  skillsByUserId: Map<EntityId, Skill[]>,
+  userId: EntityId
+): EntityId[] => (skillsByUserId.get(userId) ?? []).map((skill) => skill.subcategoryId);
 
 const getUserTeachCategoryIds = (
   skillsByUserId: Map<EntityId, Skill[]>,
@@ -86,7 +89,11 @@ const selectFilteredUsers = createSelector(
       }
 
       const userSkills = skillsByUserId.get(user.id) ?? [];
-      const teachCategoryIds = getUserTeachCategoryIds(skillsByUserId, subcategoryToCategoryIdMap, user.id);
+      const teachCategoryIds = getUserTeachCategoryIds(
+        skillsByUserId,
+        subcategoryToCategoryIdMap,
+        user.id
+      );
       const learnCategoryIds = getUserLearnCategoryIds(user, subcategoryToCategoryIdMap);
 
       if (filters.selectedCategoryIds.length > 0) {
@@ -95,7 +102,10 @@ const selectFilteredUsers = createSelector(
             ? hasIntersection(teachCategoryIds, filters.selectedCategoryIds)
             : filters.skillType === 'learn'
               ? hasIntersection(learnCategoryIds, filters.selectedCategoryIds)
-              : hasIntersection([...teachCategoryIds, ...learnCategoryIds], filters.selectedCategoryIds);
+              : hasIntersection(
+                  [...teachCategoryIds, ...learnCategoryIds],
+                  filters.selectedCategoryIds
+                );
 
         if (!categoryMatchByType) {
           return false;
@@ -148,7 +158,8 @@ export const selectPopularUsers = createSelector(
   [selectDistinctFilteredUsers, selectSkillsByUserId],
   (users, skillsByUserId) =>
     [...users].sort((left, right) => {
-      const scoreDiff = getPopularityScore(skillsByUserId, right.id) - getPopularityScore(skillsByUserId, left.id);
+      const scoreDiff =
+        getPopularityScore(skillsByUserId, right.id) - getPopularityScore(skillsByUserId, left.id);
       if (scoreDiff !== 0) {
         return scoreDiff;
       }
@@ -195,7 +206,10 @@ export const selectRecommendedUsers = createSelector(
     return filteredUsers
       .filter((user) => user.id !== currentUserId)
       .map((candidate) => {
-        const candidateTeachSubcategoryIds = getUserTeachSubcategoryIds(skillsByUserId, candidate.id);
+        const candidateTeachSubcategoryIds = getUserTeachSubcategoryIds(
+          skillsByUserId,
+          candidate.id
+        );
         const candidateLearnSubcategoryIds = candidate.skillInterests;
         const candidateTeachCategoryIds = getUserTeachCategoryIds(
           skillsByUserId,
@@ -258,8 +272,27 @@ export const selectMainPageUsersPreview = (
   recommended: selectRecommendedUsers(state, currentUserId).slice(0, MAIN_PAGE_PREVIEW_LIMIT),
 });
 
+export interface UserWithDetails extends User {
+  cityName: string | null;
+}
+
+export const selectUserWithDetails = (userId: EntityId) =>
+  createSelector([selectUsers, selectCities], (users, cities): UserWithDetails | null => {
+    const user = users.find((item) => item.id === userId);
+    if (!user) {
+      return null;
+    }
+
+    const cityName = cities.find((city) => city.id === user.cityId)?.name ?? null;
+
+    return {
+      ...user,
+      cityName,
+    };
+  });
+
 export const selectMainPageFeedMode = createSelector(
   [selectDistinctFilteredUsers],
-  (filteredUsers): 'single' | 'sections' => 
+  (filteredUsers): 'single' | 'sections' =>
     filteredUsers.length < MAIN_PAGE_PREVIEW_LIMIT * 3 ? 'single' : 'sections'
 );

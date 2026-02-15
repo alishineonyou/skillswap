@@ -64,9 +64,6 @@ export default [{
     'no-undef': 'off',
     'no-console': ['warn', { allow: ['warn', 'error'] }],
     'no-debugger': 'warn',
-    'selector-pseudo-class-no-unknown': [true, {
-    ignorePseudoClasses: ['global', 'local'],
-  }],
   },
   settings: {
     react: {
