@@ -10,7 +10,7 @@
   font-size: 24px;
   font-weight: var(--font-weight-medium, 500);
   line-height: 28px;
-  color: var (--text-color, #253017);
+  color: var(--text-color, #253017);
 }
 
 .text {
@@ -18,5 +18,47 @@
   font-family: var(--font-family-base, Roboto, sans-serif);
   font-size: var(--font-size-sm, 16px);
   font-weight: var(--font-weight-regular, 400);
-  color: var (--text-color, #253017);
+  color: var(--text-color, #253017);
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.card {
+  box-sizing: border-box;
+  width: calc(33.333% - 16px);
+  padding: 25px;
+  background: white;
+  border-radius: 20px;
+}
+
+.metainfo {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.avatar {
+  flex-shrink: 0; /* предотвращает сжатие аватара */
+  width: 100px;
+  height: 100px;
+
+  /* Опционально: добавим фон на случай, если изображение не загрузится */
+  background-color: #f0f0f0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  border-radius: 50%;
+}
+
+.buttons {
+  margin-top: 20px;
+}
+
+.ul {
+  margin-left: 20px;
 }
