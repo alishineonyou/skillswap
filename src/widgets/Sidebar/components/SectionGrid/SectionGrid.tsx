@@ -20,6 +20,10 @@ export const SectionGrid = ({
       ? skillIds.slice(0, limit)
       : skillIds;
 
+  if (idsToRender.length === 0) {
+    return <div className={styles.empty}>Нет навыков</div>;
+  }
+
   return (
     <div className={`${styles.root} ${className ?? ''}`.trim()}>
       {idsToRender.map((skillId) => (

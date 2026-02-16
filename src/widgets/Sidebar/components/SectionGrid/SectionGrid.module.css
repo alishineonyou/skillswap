@@ -3,3 +3,7 @@
   grid-template-columns: repeat(auto-fit, minmax(20.25rem, 20.25rem));
   gap: 1.5rem;
 }
+
+.empty {
+  color: var(--text-color);
+}
