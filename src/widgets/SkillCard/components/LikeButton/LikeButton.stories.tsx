@@ -3,6 +3,7 @@ import { configureStore } from '@reduxjs/toolkit';
 import { Provider } from 'react-redux';
 
 import type { RootState } from '@/app/store';
+import type { EntityId } from '@/entities/base';
 import type { Skill } from '@/entities/skill/types';
 import type { User } from '@/entities/user/types';
 import { categoriesReducer } from '@/features/categories/slice';
@@ -46,7 +47,7 @@ const mockUsers: User[] = [
   },
 ];
 
-const createStoryStore = (likes: number[]) => {
+const createStoryStore = (likes: EntityId[], currentUserId: EntityId | null = 1) => {
   const mockSkills: Skill[] = [
     {
       id: 1,
@@ -59,13 +60,16 @@ const createStoryStore = (likes: number[]) => {
     },
   ];
 
+  const usersState = {
+    items: mockUsers,
+    currentUserId,
+    isLoading: false,
+    status: 'succeeded',
+    error: null,
+  } as RootState['users'];
+
   const preloadedState: RootState = {
-    users: {
-      items: mockUsers,
-      isLoading: false,
-      status: 'succeeded',
-      error: null,
-    },
+    users: usersState,
     skills: {
       items: mockSkills,
       isLoading: false,
@@ -126,13 +130,10 @@ const meta = {
   },
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'md'] },
-    isFavorite: { control: 'boolean' },
-    count: { control: 'number' },
     skillId: { control: 'number' },
   },
   args: {
     skillId: 1,
-    count: 1,
     size: 'md',
   },
 } satisfies Meta<typeof LikeButton>;
@@ -171,6 +172,16 @@ export const Small: Story = {
   decorators: [
     (StoryComponent) => (
       <Provider store={createStoryStore([2])}>
+        <StoryComponent />
+      </Provider>
+    ),
+  ],
+};
+
+export const Guest: Story = {
+  decorators: [
+    (StoryComponent) => (
+      <Provider store={createStoryStore([1, 2], null)}>
         <StoryComponent />
       </Provider>
     ),
