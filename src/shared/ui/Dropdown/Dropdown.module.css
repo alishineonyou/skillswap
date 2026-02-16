@@ -1,0 +1,58 @@
+.dropdown {
+  position: relative;
+  width: 100%;
+}
+
+.trigger {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.rotated {
+  transform: rotate(180deg);
+}
+
+.optionsPanel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  overflow-y: auto;
+  max-height: 200px;
+  z-index: 1000;
+}
+
+.option {
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.option:hover {
+  background-color: #f0f0f0;
+}
+
+.error {
+  border-color: #BF3920;
+}
+
+.helper-text {
+  color: #69735D;
+  font-size: 16px;
+  margin-top: 4px;
+}
+
+.chevronIcon {
+  width: 24px;
+  height: 24px;
+}

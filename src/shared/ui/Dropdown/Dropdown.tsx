@@ -1,0 +1,150 @@
+import clsx from 'clsx';
+import React from 'react';
+import { Checkbox, Radio } from '@/shared/ui';
+import ChevronIcon from '@/assets/chevron-down.svg';
+import styles from './Dropdown.module.css';
+
+// Описывает одну опцию в выпадающем списке
+export type DropdownOption = {
+  value: string;
+  label: string;
+  disabled?: boolean;
+};
+
+// Режим работы Dropdown: множественный выбор  (чекбоксы) или одиночный (радиокнопки)
+export type DropdownMode = 'multiple' | 'single';
+
+//Полный список пропсов (параметров), которые можно передать в компонент
+export interface DropdownProps {
+  value?: string[]; /** Значение (controlled mode) */
+  defaultValue?: string[];/** Значение по умолчанию (uncontrolled mode) */
+  options: DropdownOption[];/** Массив опций */
+  mode?: DropdownMode;/** Режим выбора */
+  onChange?: (values: string[]) => void;/** Callback при изменении */
+  title?: string;/** Заголовок (отображается на кнопке) */
+  placeholder?: string;/** Плейсхолдер когда ничего не выбрано */
+  disabled?: boolean;/** Отключен ли дропдаун */
+  error?: boolean | string;/** Есть ли ошибка */
+  helperText?: string;/** Текст ошибки/подсказки */
+  label?: string;/** Лейбл компонента */
+  name?: string;/** Имя для формы */
+  required?: boolean; /** Требуется ли поле */
+}
+
+export const Dropdown: React.FC<DropdownProps> = ({
+  value,
+  defaultValue,
+  options,
+  mode = 'multiple',
+  onChange,
+  title,
+  placeholder = 'Выберите опцию',
+  disabled = false,
+  error,
+  helperText,
+  label,
+  name,
+}) => {
+  const selectedValues = value ?? defaultValue ?? [];
+  const [isOpen, setIsOpen] = React.useState(false);
+
+  const handleToggle = () => {
+    if (!disabled) {
+      setIsOpen(!isOpen);
+    }
+  };
+
+  const toggleValue = (optionValue: string) => {
+    if (mode === 'single') {
+      onChange?.([optionValue]);
+    } else {
+      const newValues = selectedValues.includes(optionValue)
+        ? selectedValues.filter((v) => v !== optionValue)
+        : [...selectedValues, optionValue];
+      onChange?.(newValues);
+    }
+  };
+
+  const getDisplayText = () => {
+    if (selectedValues.length > 0) {
+      return selectedValues
+        .map((val) => options.find((opt) => opt.value === val)?.label || val)
+        .join(', ');
+    }
+    return title || placeholder;
+  };
+
+  React.useEffect(() => {
+    if (!isOpen) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (!event.target) {
+        return;
+      }
+
+      const target = event.target as Node;
+
+      if (!(target instanceof Element)) {
+        return;
+      }
+
+      if (!target.closest(`.${styles.dropdown}`)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isOpen]);
+
+  return (
+    <div className={styles.dropdown}>
+      {label && <label htmlFor={name}>{label}</label>}
+      <button
+        type="button"
+        className={clsx(styles.trigger, {
+          [styles.error]: error,
+        })}
+        onClick={handleToggle}
+        disabled={disabled}
+        aria-expanded={isOpen}
+        aria-haspopup="listbox"
+        id={name}
+      >
+        {getDisplayText()}
+        <ChevronIcon />
+      </button>
+
+      {isOpen && (
+        <div className={styles.optionsPanel}>
+          {options.map((option) => (
+            <div
+              key={option.value}
+              className={clsx(styles.option, { [styles.disabled]: option.disabled })}
+              onClick={() => !option.disabled && toggleValue(option.value)}
+              aria-disabled={option.disabled}
+            >
+              {mode === 'single' ? (
+                <Radio
+                  checked={selectedValues.includes(option.value)}
+                  onChange={() => toggleValue(option.value)}
+                  value={option.value}
+                  label={option.label}
+                />
+              ) : (
+                <Checkbox
+                  checked={selectedValues.includes(option.value)}
+                  onChange={() => toggleValue(option.value)}
+                  disabled={option.disabled}
+                />
+              )}
+              {option.label}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {(error || helperText) && <div className={styles.helperText}>{helperText}</div>}
+    </div>
+  );
+};
