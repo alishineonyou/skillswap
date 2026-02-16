@@ -1,9 +1,15 @@
 import { Button, Headline } from '@/shared/ui';
+import { useAppSelector } from '@/app/store/hooks';
+import {
+  selectHasAnyFilters,
+  selectTotalActiveFiltersCount,
+} from '@/features/filters/selectors';
 import chevronRightIcon from '@/assets/chevron-right.svg';
 import sortIcon from '@/assets/sort.svg';
 import styles from './SectionHeader.module.css';
 
 export interface SectionHeaderProps {
+  /** Заголовок секции (используется, когда фильтры не применены) */
   title: string;
   level?: 1 | 2 | 3 | 4 | 5 | 6;
   actionLabel?: string;
@@ -25,9 +31,17 @@ export const SectionHeader = ({
   appearance = 'default',
   className,
 }: SectionHeaderProps) => {
+  const hasFilters = useAppSelector(selectHasAnyFilters);
+  const filtersCount = useAppSelector(selectTotalActiveFiltersCount);
+
+  const displayTitle = hasFilters
+    ? `Подходящие предложения: ${filtersCount}`
+    : title;
+  const effectiveAppearance = hasFilters ? 'filtered' : appearance;
+
   const showButton = showAction && actionLabel && onActionClick;
   const buttonClassName =
-    appearance === 'filtered'
+    effectiveAppearance === 'filtered'
       ? `${styles.actionButton} ${styles.actionButtonFiltered}`
       : styles.actionButton;
 
@@ -35,7 +49,7 @@ export const SectionHeader = ({
     <header className={`${styles.root} ${className ?? ''}`.trim()}>
       <div className={styles.inner}>
         <Headline level={level} className={styles.title}>
-          {title}
+          {displayTitle}
         </Headline>
         {showButton && (
           <Button
@@ -44,7 +58,7 @@ export const SectionHeader = ({
             className={buttonClassName}
             onClick={onActionClick}
             startIcon={
-              appearance === 'filtered' ? (
+              effectiveAppearance === 'filtered' ? (
                 <img
                   src={sortIcon}
                   alt=""
@@ -54,7 +68,7 @@ export const SectionHeader = ({
               ) : undefined
             }
             endIcon={
-              appearance === 'default' ? (
+              effectiveAppearance === 'default' ? (
                 <img
                   src={chevronRightIcon}
                   alt=""
