@@ -1,11 +1,8 @@
-import { SkillInfo } from '@/pages/SkillPage/components/SkillInfo/SkillInfo';
-
 const MainPage = () => {
   return (
     <div>
       <h1>Главная страница SkillSwap</h1>
       <p>Здесь будет каталог навыков</p>
-      <SkillInfo skillId={1} />
       <div style={{ marginTop: '20px' }}>
         <p>Ссылки для тестирования роутинга:</p>
         <div style={{ display: 'flex', gap: '10px', marginTop: '10px' }}>
