@@ -54,6 +54,11 @@ export const SkillCard = ({
     [skill?.userId]
   );
   const wantToLearnSkills = useAppSelector(wantToLearnSelector);
+  const cityName = useAppSelector((state) => {
+    if (!skill?.user) return null;
+    const city = state.cities.items.find((c) => c.id === skill!.user!.cityId);
+    return city?.name ?? null;
+  });
 
   if (!skill || !skill.user) {
     return null;
@@ -84,6 +89,7 @@ export const SkillCard = ({
         userId={skill.userId}
         size={variant === 'compact' ? 'sm' : 'md'}
         orientation="horizontal"
+        cityName={cityName}
         className={styles.userInfo}
       />
 

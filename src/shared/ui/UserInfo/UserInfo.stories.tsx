@@ -124,6 +124,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     userId: 101,
+    cityName: 'Санкт-Петербург',
     size: 'md',
     orientation: 'horizontal',
     showCity: true,
@@ -134,6 +135,7 @@ export const Default: Story = {
 export const Small: Story = {
   args: {
     userId: 101,
+    cityName: 'Санкт-Петербург',
     size: 'sm',
     orientation: 'horizontal',
     showCity: true,
@@ -144,6 +146,7 @@ export const Small: Story = {
 export const LargeVertical: Story = {
   args: {
     userId: 102,
+    cityName: 'Москва',
     size: 'lg',
     orientation: 'vertical',
     showCity: true,
@@ -154,6 +157,7 @@ export const LargeVertical: Story = {
 export const NameOnly: Story = {
   args: {
     userId: 101,
+    cityName: 'Санкт-Петербург',
     size: 'md',
     orientation: 'horizontal',
     showCity: false,

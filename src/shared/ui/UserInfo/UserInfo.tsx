@@ -12,6 +12,8 @@ export interface UserInfoProps {
   showCity?: boolean;
   showAge?: boolean;
   orientation?: 'horizontal' | 'vertical';
+  cityName: string | null;
+  nameClassName?: string;
   className?: string;
 }
 
@@ -53,6 +55,8 @@ export const UserInfo = ({
   showCity = true,
   showAge = true,
   orientation = 'horizontal',
+  cityName,
+  nameClassName,
   className = '',
 }: UserInfoProps) => {
   const selector = useMemo(() => selectUserWithDetails(userId), [userId]);
@@ -65,8 +69,8 @@ export const UserInfo = ({
   const age = getAge(user.dateOfBirth);
   const metadata: string[] = [];
 
-  if (showCity && user.cityName) {
-    metadata.push(user.cityName);
+  if (showCity && cityName) {
+    metadata.push(cityName);
   }
 
   if (showAge && age !== null) {
@@ -86,7 +90,7 @@ export const UserInfo = ({
     <div className={rootClassName}>
       <img className={styles.avatar} src={user.avatarUrl} alt={`Аватар ${user.name}`} />
       <div className={styles.content}>
-        <p className={styles.name}>{user.name}</p>
+        <p className={[styles.name, nameClassName].filter(Boolean).join(' ')}>{user.name}</p>
         {metadata.length > 0 && <p className={styles.meta}>{metadata.join(', ')}</p>}
       </div>
     </div>
