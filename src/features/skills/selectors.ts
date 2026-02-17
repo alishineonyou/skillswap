@@ -66,3 +66,23 @@ export const selectUserWantToLearnSkills = (userId: EntityId) =>
       .map((subcategoryId) => subcategories.find((item) => item.id === subcategoryId) ?? null)
       .filter((item): item is Subcategory => item !== null);
   });
+
+/**
+ * Возвращает похожие навыки из той же подкатегории
+ * @param skillId - ID текущего навыка
+ * @param limit - максимальное количество (по умолчанию 4)
+ */
+export const selectSimilarSkills = (skillId: EntityId, limit = 4) =>
+  createSelector(
+    [selectSkillById(skillId), selectSkills],
+    (currentSkill, allSkills): Skill[] => {
+      if (!currentSkill) return [];
+      return allSkills
+        .filter(
+          (skill) =>
+            skill.subcategoryId === currentSkill.subcategoryId && // та же подкатегория
+            skill.id !== currentSkill.id // исключаем текущий
+        )
+        .slice(0, limit);
+    }
+  );

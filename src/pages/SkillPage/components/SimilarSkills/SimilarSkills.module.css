@@ -1,0 +1,73 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 1.7rem; /* 32px */
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--heading-h2-font-size);
+  letter-spacing: -0.018em;
+}
+
+.gridWrapper {
+  position: relative;
+}
+
+.gridViewport {
+  overflow: hidden;
+  width: calc(4 * 20.25rem + 3 * 1.5rem); /* 4 карточки + 3 промежутка */
+}
+
+.gridTrack {
+  display: flex;
+  gap: 1.5rem; /* 24px */
+  transition: transform 0.15s ease;
+}
+
+.gridCell {
+  width: 20.25rem;
+  flex-shrink: 0;
+}
+
+.navButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2rem; /* 32px */
+  height: 2rem; /* 32px */
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-button-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.navButton:active {
+  transform: translateY(calc(-50% + 2px));
+}
+
+.navButtonHidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.navButtonLeft {
+  left: -1rem; /* -2rem + 5px */
+}
+
+.navButtonRight {
+  right: -14rem;
+}
+
+.navIcon {
+  color: var(--color-input-border);
+  flex-shrink: 0;
+}
