@@ -130,6 +130,7 @@ const meta = {
   },
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'md'] },
+    isFavorite: { control: 'boolean' },
     skillId: { control: 'number' },
   },
   args: {

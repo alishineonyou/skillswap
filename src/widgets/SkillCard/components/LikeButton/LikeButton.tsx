@@ -12,7 +12,10 @@ import styles from './LikeButton.module.css';
 export interface LikeButtonProps {
   /** ID навыка */
   skillId: EntityId;
-  
+
+  /** Закладка/избранное? */
+  isFavorite?: boolean;
+
   /** Размер */
   size?: 'sm' | 'md';
   
@@ -21,6 +24,7 @@ export interface LikeButtonProps {
 }
 export const LikeButton = ({
   skillId,
+  isFavorite = false,
   size = 'md',
   onToggle,
 }: LikeButtonProps) => {
@@ -28,16 +32,10 @@ export const LikeButton = ({
   const gradientId = useId();
   const [isAnimating, setIsAnimating] = useState(false);
 
-  const currentUserId = useAppSelector(
-    (state) => (state.users as { currentUserId?: EntityId | null }).currentUserId ?? null
-  );
-
-  const isLiked = useAppSelector((state) =>
-    currentUserId ? selectIsSkillLikedByCurrentUser(skillId, currentUserId)(state) : false
-  );
-
-  const likesCount = useAppSelector((state) => selectSkillLikesCount(skillId)(state));
-
+  const likesSelector = useMemo(() => selectSkillLikes(skillId), [skillId]);
+  const likes = useAppSelector(likesSelector);
+  const isLiked = currentUserId !== null ? likes.includes(currentUserId) : false;
+  const displayCount = likes.length;
 
   const handleToggle = () => {
     if (!currentUserId) return;

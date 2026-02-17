@@ -73,7 +73,10 @@ export const SkillCard = ({
   return (
     <article className={rootClassName}>
       <div className={styles.like}>
-        <LikeButton skillId={skillId} size={variant === 'compact' ? 'sm' : 'md'} />
+        <LikeButton
+          skillId={skillId}
+          size={variant === 'compact' ? 'sm' : 'md'}
+        />
       </div>
 
       <UserInfo
