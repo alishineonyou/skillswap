@@ -6,6 +6,8 @@ import type { Category, Subcategory } from '@/entities/category/types';
 import type { Skill } from '@/entities/skill/types';
 import type { User } from '@/entities/user/types';
 
+import { selectSearch, selectSelectedCategoryIds } from '@/features/filters/selectors';
+
 const selectSkills = (state: RootState): Skill[] => state.skills.items;
 const selectUsers = (state: RootState): User[] => state.users.items;
 const selectCategories = (state: RootState): Category[] => state.categories.categories;
@@ -67,22 +69,95 @@ export const selectUserWantToLearnSkills = (userId: EntityId) =>
       .filter((item): item is Subcategory => item !== null);
   });
 
-/**
- * Возвращает похожие навыки из той же подкатегории
- * @param skillId - ID текущего навыка
- * @param limit - максимальное количество (по умолчанию 4)
- */
-export const selectSimilarSkills = (skillId: EntityId, limit = 4) =>
-  createSelector(
-    [selectSkillById(skillId), selectSkills],
-    (currentSkill, allSkills): Skill[] => {
-      if (!currentSkill) return [];
-      return allSkills
-        .filter(
-          (skill) =>
-            skill.subcategoryId === currentSkill.subcategoryId && // та же подкатегория
-            skill.id !== currentSkill.id // исключаем текущий
-        )
-        .slice(0, limit);
+/** Все популярные навыки (для "Смотреть все") */
+export const selectAllPopularSkills = createSelector([selectSkills], (skills) =>
+  [...skills].sort((a, b) => b.likes.length - a.likes.length)
+);
+
+/** Все новые навыки (для "Смотреть все") */
+export const selectAllNewSkills = createSelector([selectSkills], (skills) =>
+  [...skills].sort((a, b) => b.id - a.id)
+);
+
+/** Популярные навыки (секция, топ-3) */
+export const selectPopularSkills = createSelector([selectAllPopularSkills], (skills) =>
+  skills.slice(0, 3)
+);
+
+/** Новые навыки (секция, топ-3) */
+export const selectNewSkills = createSelector([selectAllNewSkills], (skills) => skills.slice(0, 3));
+
+/** Рекомендованные навыки (секция, топ-3) */
+export const selectRecommendedSkills = createSelector(
+  [selectSkills, selectPopularSkills, selectNewSkills],
+  (all, popularTop, newTop) => {
+    const excludedIds = new Set([...popularTop, ...newTop].map((s) => s.id));
+
+    const candidates = all
+      .filter((s) => !excludedIds.has(s.id))
+      .slice()
+      .sort((a, b) => {
+        const byLikes = b.likes.length - a.likes.length;
+        if (byLikes !== 0) return byLikes;
+        return b.id - a.id;
+      });
+
+    const result = candidates.slice(0, 3);
+
+    // Если данных мало — добираем без дублей
+    if (result.length < 3) {
+      for (const s of all) {
+        if (result.length >= 3) break;
+        if (excludedIds.has(s.id)) continue;
+        if (result.some((r) => r.id === s.id)) continue;
+        result.push(s);
+      }
     }
-  );
+
+    return result;
+  }
+);
+
+/** Достаточно ли данных для режима секций */
+export const selectHasEnoughForSections = createSelector(
+  [selectPopularSkills, selectNewSkills, selectRecommendedSkills],
+  (popular, new_, recommended) => popular.length >= 3 && new_.length >= 3 && recommended.length >= 3
+);
+
+export const selectFilteredSkillIds = createSelector(
+  [selectSkills, selectSearch, selectSelectedCategoryIds, selectSubcategories],
+  (skills, search, selectedCategoryIds, subcategories) => {
+    const query = search.trim().toLowerCase();
+    const selected = new Set(selectedCategoryIds);
+
+    // Быстрый доступ: subcategoryId -> categoryId
+    const subToCat = new Map(subcategories.map((s) => [s.id, s.categoryId]));
+
+    return skills
+      .filter((skill) => {
+        // 1) Поиск
+        const matchesSearch =
+          query.length === 0 ||
+          skill.name.toLowerCase().includes(query) ||
+          skill.description.toLowerCase().includes(query);
+
+        if (!matchesSearch) return false;
+
+        // 2) Категории/подкатегории
+        if (selected.size === 0) return true;
+
+        const categoryId = subToCat.get(skill.subcategoryId);
+
+        // true, если выбрали либо саму подкатегорию, либо её категорию
+        return (
+          selected.has(skill.subcategoryId) || (categoryId != null && selected.has(categoryId))
+        );
+      })
+      .map((skill) => skill.id);
+  }
+);
+
+export const selectFilteredSkillsCount = createSelector(
+  [selectFilteredSkillIds],
+  (ids) => ids.length
+);

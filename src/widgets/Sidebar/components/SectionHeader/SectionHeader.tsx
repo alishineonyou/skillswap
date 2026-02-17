@@ -1,9 +1,7 @@
 import { Button, Headline } from '@/shared/ui';
 import { useAppSelector } from '@/app/store/hooks';
-import {
-  selectHasAnyFilters,
-  selectTotalActiveFiltersCount,
-} from '@/features/filters/selectors';
+import { selectHasAnyFilters } from '@/features/filters/selectors';
+import { selectFilteredSkillsCount } from '@/features/skills/selectors';
 import chevronRightIcon from '@/assets/chevron-right.svg';
 import sortIcon from '@/assets/sort.svg';
 import styles from './SectionHeader.module.css';
@@ -32,10 +30,10 @@ export const SectionHeader = ({
   className,
 }: SectionHeaderProps) => {
   const hasFilters = useAppSelector(selectHasAnyFilters);
-  const filtersCount = useAppSelector(selectTotalActiveFiltersCount);
+  const filteredCount = useAppSelector(selectFilteredSkillsCount);
 
   const displayTitle = hasFilters
-    ? `Подходящие предложения: ${filtersCount}`
+    ? `Подходящие предложения: ${filteredCount}`
     : title;
   const effectiveAppearance = hasFilters ? 'filtered' : appearance;
 
