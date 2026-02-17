@@ -13,12 +13,7 @@ export const SkillTypeFilter = () => {
   };
 
   return (
-    <RadioGroup
-      name="skillType"
-      value={skillType}
-      onChange={handleChange}
-      orientation="horizontal"
-    >
+    <RadioGroup name="skillType" value={skillType} onChange={handleChange} orientation="vertical">
       <Radio value="all" label="Все" />
       <Radio value="learn" label="Хочу научиться" />
       <Radio value="teach" label="Могу научить" />

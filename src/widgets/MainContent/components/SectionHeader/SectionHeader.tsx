@@ -1,10 +1,10 @@
 import { Button, Headline } from '@/shared/ui';
 import { useAppSelector } from '@/app/store/hooks';
 import { selectHasAnyFilters } from '@/features/filters/selectors';
-import { selectFilteredSkillsCount } from '@/features/skills/selectors';
 import chevronRightIcon from '@/assets/chevron-right.svg';
 import sortIcon from '@/assets/sort.svg';
 import styles from './SectionHeader.module.css';
+import { selectDistinctFilteredUsersForExport } from '@/features/users/selectors.ts';
 
 export interface SectionHeaderProps {
   /** Заголовок секции (используется, когда фильтры не применены) */
@@ -30,10 +30,10 @@ export const SectionHeader = ({
   className,
 }: SectionHeaderProps) => {
   const hasFilters = useAppSelector(selectHasAnyFilters);
-  const filteredCount = useAppSelector(selectFilteredSkillsCount);
+  const filteredCount = useAppSelector(selectDistinctFilteredUsersForExport);
 
   const displayTitle = hasFilters
-    ? `Подходящие предложения: ${filteredCount}`
+    ? `Подходящие предложения: ${filteredCount.length}`
     : title;
   const effectiveAppearance = hasFilters ? 'filtered' : appearance;
 
@@ -44,8 +44,8 @@ export const SectionHeader = ({
       : styles.actionButton;
 
   return (
-    <header className={`${styles.root} ${className ?? ''}`.trim()}>
-      <div className={styles.inner}>
+    <header className={styles.root}>
+      <div className={`${styles.inner} ${className ?? ''}`.trim()}>
         <Headline level={level} className={styles.title}>
           {displayTitle}
         </Headline>
@@ -57,12 +57,7 @@ export const SectionHeader = ({
             onClick={onActionClick}
             startIcon={
               effectiveAppearance === 'filtered' ? (
-                <img
-                  src={sortIcon}
-                  alt=""
-                  className={styles.actionIcon}
-                  aria-hidden="true"
-                />
+                <img src={sortIcon} alt="" className={styles.actionIcon} aria-hidden="true" />
               ) : undefined
             }
             endIcon={

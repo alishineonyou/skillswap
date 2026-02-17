@@ -1,0 +1,137 @@
+import styles from './MainContent.module.css';
+import { useEffect, useState } from 'react';
+import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
+import { resetFilters } from '@/features/filters/slice';
+import { selectSkillsError, selectSkillsStatus } from '@/features/skills/slice';
+import { selectUsersError, selectUsersStatus } from '@/features/users/slice';
+import { selectDistinctFilteredUsersForExport, UsersSection } from '@/features/users/selectors';
+import { SectionGrid } from '@widgets/MainContent/components/SectionGrid';
+import { SectionHeader } from '@widgets/MainContent/components/SectionHeader';
+import { useSidebarMode } from '@widgets/MainContent/hooks/useSidebarMode';
+import { EmptyState } from '@widgets/MainContent/components/EmptyState';
+import {
+  selectNewSkills,
+  selectPopularSkills,
+  selectRecommendedSkills,
+} from '@/features/skills/selectors.ts';
+
+const USERS_SECTION_LIMIT = 3;
+
+export const MainContent = () => {
+  const dispatch = useAppDispatch();
+  const [selectedSection, setSelectedSection] = useState<UsersSection | null>(null);
+  const mode = useSidebarMode();
+
+  const users = useAppSelector((state) => state.users.items);
+  const skills = useAppSelector((state) => state.skills.items);
+  const filteredUsers = useAppSelector(selectDistinctFilteredUsersForExport).map((u) => u.id);
+  const usersStatus = useAppSelector(selectUsersStatus);
+  const usersError = useAppSelector(selectUsersError);
+  const skillsStatus = useAppSelector(selectSkillsStatus);
+  const skillsError = useAppSelector(selectSkillsError);
+
+  const popularSkills = useAppSelector((state) => selectPopularSkills(state)).map((s) => s.id);
+  const newSkills = useAppSelector((state) => selectNewSkills(state)).map((s) => s.id);
+  const recommendedSkills = useAppSelector((state) => selectRecommendedSkills(state)).map(
+    (s) => s.id
+  );
+  const sections = [
+    {
+      key: 'popular' as const,
+      title: 'Популярное',
+      skillIds: popularSkills,
+      variant: 'preview' as const,
+    },
+    {
+      key: 'new' as const,
+      title: 'Новое',
+      skillIds: newSkills,
+      variant: 'preview' as const,
+    },
+    {
+      key: 'recommended' as const,
+      title: 'Рекомендуем',
+      skillIds: recommendedSkills,
+      variant: 'full' as const,
+    },
+  ];
+  const sectionsToRender = selectedSection
+    ? sections.filter((section) => section.key === selectedSection)
+    : sections;
+
+  useEffect(
+    () => () => {
+      dispatch(resetFilters());
+    },
+    [dispatch]
+  );
+  useEffect(() => {
+    if (mode === 'single') {
+      setSelectedSection(null);
+    }
+  }, [mode]);
+
+  const isLoading =
+    users.length === 0 &&
+    skills.length === 0 &&
+    (usersStatus === 'loading' || skillsStatus === 'loading');
+  const errorMessage = usersError ?? skillsError;
+
+  return (
+    <section className={styles.content}>
+      {isLoading ? <p className={styles.stateMessage}>Загрузка данных...</p> : null}
+      {errorMessage ? <p className={styles.errorMessage}>Ошибка: {errorMessage}</p> : null}
+
+      {mode === 'single' ? (
+        <>
+          <SectionHeader
+            title="Подходящие предложения"
+            appearance="filtered"
+            showAction
+            className={styles.sectionHeader}
+            actionLabel="Сначала новые"
+            onActionClick={() => {
+              // TODO сортировку подключим позже, когда появится стейт сортировки
+            }}
+          />
+
+          {filteredUsers.length === 0 ? (
+            <EmptyState
+              title="Ничего не найдено"
+              description="Попробуйте изменить фильтры или поисковый запрос."
+            />
+          ) : (
+            <SectionGrid skillIds={filteredUsers} />
+          )}
+        </>
+      ) : (
+        <>
+          <ul className={styles.sectionList}>
+            {sectionsToRender.map((section) => {
+              const isSelected = selectedSection === section.key;
+
+              return (
+                <li key={section.key} className={styles.sectionListItem}>
+                  <SectionHeader
+                    title={section.title}
+                    className={styles.sectionHeader}
+                    showAction={!selectedSection}
+                    actionLabel={'Смотреть все'}
+                    onActionClick={() => setSelectedSection(section.key)}
+                  />
+                  <SectionGrid
+                    skillIds={section.skillIds}
+                    variant={isSelected ? 'full' : section.variant}
+                    limit={isSelected ? undefined : USERS_SECTION_LIMIT}
+                  />
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+    </section>
+  );
+};
+
+export default MainContent;

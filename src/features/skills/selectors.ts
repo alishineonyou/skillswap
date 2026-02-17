@@ -81,11 +81,11 @@ export const selectAllNewSkills = createSelector([selectSkills], (skills) =>
 
 /** Популярные навыки (секция, топ-3) */
 export const selectPopularSkills = createSelector([selectAllPopularSkills], (skills) =>
-  skills.slice(0, 3)
+  skills
 );
 
 /** Новые навыки (секция, топ-3) */
-export const selectNewSkills = createSelector([selectAllNewSkills], (skills) => skills.slice(0, 3));
+export const selectNewSkills = createSelector([selectAllNewSkills], (skills) => skills);
 
 /** Рекомендованные навыки (секция, топ-3) */
 export const selectRecommendedSkills = createSelector(
@@ -93,7 +93,7 @@ export const selectRecommendedSkills = createSelector(
   (all, popularTop, newTop) => {
     const excludedIds = new Set([...popularTop, ...newTop].map((s) => s.id));
 
-    const candidates = all
+    const result = all
       .filter((s) => !excludedIds.has(s.id))
       .slice()
       .sort((a, b) => {
@@ -101,8 +101,6 @@ export const selectRecommendedSkills = createSelector(
         if (byLikes !== 0) return byLikes;
         return b.id - a.id;
       });
-
-    const result = candidates.slice(0, 3);
 
     // Если данных мало — добираем без дублей
     if (result.length < 3) {
@@ -116,12 +114,6 @@ export const selectRecommendedSkills = createSelector(
 
     return result;
   }
-);
-
-/** Достаточно ли данных для режима секций */
-export const selectHasEnoughForSections = createSelector(
-  [selectPopularSkills, selectNewSkills, selectRecommendedSkills],
-  (popular, new_, recommended) => popular.length >= 3 && new_.length >= 3 && recommended.length >= 3
 );
 
 export const selectFilteredSkillIds = createSelector(

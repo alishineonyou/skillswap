@@ -1,0 +1,12 @@
+.page {
+    display: grid;
+    grid-template-columns: fit-content(324px) 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.filters {
+    position: sticky;
+    top: 24px;
+}
+

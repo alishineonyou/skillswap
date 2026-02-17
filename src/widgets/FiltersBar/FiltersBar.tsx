@@ -1,0 +1,41 @@
+import { SkillTypeFilter } from '@widgets/FiltersBar/components/SkillTypeFilter.tsx';
+import { CategoryFilter } from '@widgets/FiltersBar/components/CategoryFilter.tsx';
+import { GenderFilter } from '@widgets/FiltersBar/components/GenderFilter.tsx';
+import { CityFilter } from '@widgets/FiltersBar/components/CityFilter.tsx';
+import styles from './FiltersBar.module.css';
+import { useAppDispatch, useAppSelector } from '@/app/store/hooks.ts';
+import { selectActiveFiltersCount } from '@/features/filters/selectors.ts';
+import { Button } from '@shared/ui';
+import { resetFilters } from '@/features/filters/slice.ts';
+import cross from '@/assets/cross.svg'
+
+function FiltersBar() {
+  const dispatch = useAppDispatch();
+  const selectedFiltersCount = useAppSelector(selectActiveFiltersCount);
+
+  return (
+    <aside className={styles.sidebar}>
+      <div className={styles.top}>
+        <h4 className={styles.title}>
+          Фильтры {selectedFiltersCount > 0 && <span>({selectedFiltersCount})</span>}
+        </h4>
+        <Button
+          endIcon={<img src={cross} alt={cross} />}
+          variant="text"
+          onClick={() => dispatch(resetFilters())}
+        >
+          Сбросить фильтры
+        </Button>
+      </div>
+
+      <div className={styles.filters}>
+        <SkillTypeFilter />
+        <CategoryFilter />
+        <GenderFilter />
+        <CityFilter />
+      </div>
+    </aside>
+  );
+}
+
+export default FiltersBar;
