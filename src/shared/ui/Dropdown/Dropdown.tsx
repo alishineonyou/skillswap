@@ -45,7 +45,18 @@ export const Dropdown: React.FC<DropdownProps> = ({
   label,
   name,
 }) => {
-  const selectedValues = value ?? defaultValue ?? [];
+  // Функция для безопасного получения массива значений
+  const getSafeArray = (input: unknown): string[] => {
+    if (Array.isArray(input)) {
+      return input;
+    }
+    // Если пришло что-то другое (undefined, null, string, number), возвращаем пустой массив
+    return [];
+  };
+
+  // Используем безопасные значения
+  const selectedValues = getSafeArray(value ?? defaultValue);
+  
   const [isOpen, setIsOpen] = React.useState(false);
 
   const handleToggle = () => {
@@ -66,7 +77,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
   };
 
   const getDisplayText = () => {
-    if (selectedValues.length > 0) {
+    if (selectedValues.length > 0) {// проверка на пустой массив
       return selectedValues
         .map((val) => options.find((opt) => opt.value === val)?.label || val)
         .join(', ');
@@ -97,8 +108,19 @@ export const Dropdown: React.FC<DropdownProps> = ({
     }
   };
 
+  // Закрываем по Escape
+  const handleEscape = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') {
+      setIsOpen(false);
+    }
+  };
+
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, [isOpen]);
   
   // Определяем текст ошибки и ID
