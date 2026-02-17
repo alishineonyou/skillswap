@@ -1,0 +1,93 @@
+.gallery {
+  display: flex;
+  gap: 24px;
+  max-width: 500px;
+}
+
+.mainImageContainer {
+  width: 324px;
+  height: 324px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.mainImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbnails {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 80px;
+  overflow-y: auto;
+  max-height: 400px;
+  scrollbar-width: thin;
+}
+
+.thumbnail {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+  position: relative;
+}
+
+.thumbnailWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.thumbnail.selected {
+  border-color: var(--focus-color, #1a73e8);
+}
+
+.thumbnail:hover {
+  border-color: var(--color-input-border, #69735d);
+}
+
+.thumbnailImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.remainingOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  backdrop-filter: blur(2px);
+}
+
+.remainingCount {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.noImages {
+  padding: 24px;
+  text-align: center;
+  background-color: var(--bg-color, #f9faf7);
+  border-radius: 12px;
+  color: var(--text-color, #253017);
+}
