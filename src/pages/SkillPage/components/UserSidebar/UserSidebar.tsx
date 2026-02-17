@@ -6,7 +6,7 @@ import type { TagVariant } from '@/shared/ui/Tag';
 import { Tag, UserInfo } from '@/shared/ui';
 import { selectSkillWithDetails, selectUserWantToLearnSkills } from '@/features/skills/selectors';
 
-import styles from './SkillInfo.module.css';
+import styles from './UserSidebar.module.css';
 
 const categoryToTagVariant = (categoryId: EntityId | null): TagVariant => {
   if (categoryId === 1) return 'business';
@@ -18,12 +18,12 @@ const categoryToTagVariant = (categoryId: EntityId | null): TagVariant => {
   return 'default';
 };
 
-export interface SkillInfoProps {
+export interface UserSidebarProps {
   skillId: EntityId;
   className?: string;
 }
 
-export const SkillInfo = ({ skillId, className }: SkillInfoProps) => {
+export const UserSidebar = ({ skillId, className }: UserSidebarProps) => {
   const skillSelector = useMemo(() => selectSkillWithDetails(skillId), [skillId]);
   const data = useAppSelector(skillSelector);
 
@@ -32,13 +32,6 @@ export const SkillInfo = ({ skillId, className }: SkillInfoProps) => {
     [data?.userId]
   );
   const wantToLearnSkills = useAppSelector(wantToLearnSelector);
-  const cities = useAppSelector((state) => state.cities.items);
-  const cityName = useMemo(() => {
-    const cityId = data?.user?.cityId;
-    if (cityId == null) return null;
-    const city = cities.find((c) => c.id === cityId);
-    return city?.name ?? null;
-  }, [cities, data?.user?.cityId]);
 
   if (!data || !data.user) {
     return null;
@@ -47,14 +40,13 @@ export const SkillInfo = ({ skillId, className }: SkillInfoProps) => {
   const rootClassName = [styles.root, className].filter(Boolean).join(' ');
 
   return (
-    <aside className={rootClassName}>
+    <div className={rootClassName}>
       <UserInfo
         userId={data.user.id}
         size="md"
         showCity
         showAge
         orientation="horizontal"
-        cityName={cityName}
         nameClassName={styles.name}
         className={styles.userInfo}
       />
@@ -86,6 +78,6 @@ export const SkillInfo = ({ skillId, className }: SkillInfoProps) => {
           </section>
         )}
       </div>
-    </aside>
+    </div>
   );
 };

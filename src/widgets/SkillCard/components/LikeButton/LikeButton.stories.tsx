@@ -127,12 +127,10 @@ const meta = {
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'md'] },
     isFavorite: { control: 'boolean' },
-    count: { control: 'number' },
     skillId: { control: 'number' },
   },
   args: {
     skillId: 1,
-    count: 1,
     size: 'md',
   },
 } satisfies Meta<typeof LikeButton>;

@@ -12,7 +12,6 @@ export interface UserInfoProps {
   showCity?: boolean;
   showAge?: boolean;
   orientation?: 'horizontal' | 'vertical';
-  cityName: string | null;
   nameClassName?: string;
   className?: string;
 }
@@ -55,12 +54,15 @@ export const UserInfo = ({
   showCity = true,
   showAge = true,
   orientation = 'horizontal',
-  cityName,
   nameClassName,
   className = '',
 }: UserInfoProps) => {
   const selector = useMemo(() => selectUserWithDetails(userId), [userId]);
   const user = useAppSelector(selector);
+  const cityName = useAppSelector((state) => {
+    const city = state.cities.items.find((c) => c.id === user?.cityId);
+    return city?.name ?? null;
+  });
 
   if (!user) {
     return null;

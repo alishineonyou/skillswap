@@ -11,9 +11,6 @@ export interface LikeButtonProps {
   /** ID навыка */
   skillId: EntityId;
 
-  /** Количество лайков */
-  count: number;
-
   /** Закладка/избранное? */
   isFavorite?: boolean;
 
@@ -26,7 +23,6 @@ export interface LikeButtonProps {
 
 export const LikeButton = ({
   skillId,
-  count,
   isFavorite = false,
   size = 'md',
   onToggle,
@@ -39,7 +35,7 @@ export const LikeButton = ({
   const likesSelector = useMemo(() => selectSkillLikes(skillId), [skillId]);
   const likes = useAppSelector(likesSelector);
   const isLiked = currentUserId !== null ? likes.includes(currentUserId) : false;
-  const displayCount = likes.length > 0 || count === 0 ? likes.length : count;
+  const displayCount = likes.length;
 
   const handleToggle = () => {
     if (currentUserId === null) {
