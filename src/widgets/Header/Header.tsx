@@ -2,7 +2,6 @@ import { Logo } from '@/shared/ui/Logo';
 import { Button } from '@/shared/ui/Button';
 import { SearchInput } from './components/SearchInput';
 import { Link } from '@/shared/ui/Link';
-import { Dropdown } from '@/shared/ui/Dropdown';
 import styles from './Header.module.css';
 
 

@@ -1,58 +1,200 @@
-.dropdown {
+/* Контейнер */
+.container {
   position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+/* Полная ширина */
+.fullWidth {
   width: 100%;
 }
 
+/* Label */
+.label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-color);
+  line-height: var(--line-height-normal);
+}
+
+.labelDisabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.required {
+  color: var(--color-error);
+  margin-left: var(--spacing-xs);
+}
+
+/* Триггер (кнопка) */
 .trigger {
-  padding: 8px 12px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  background-color: white;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-sizing: border-box;
   width: 100%;
+  padding: 0 var(--spacing-md);
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  color: var(--text-color);
+  font-size: var(--font-size-md);
+  font-family: var(--font-family-base);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  gap: var(--spacing-sm);
+}
+
+.trigger:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.trigger.open {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-alpha);
+}
+
+.trigger.error {
+  border-color: var(--color-error);
+}
+
+.trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--bg-disabled);
+}
+
+/* Размеры триггера */
+.size_sm .trigger {
+  height: 32px;
+  font-size: var(--font-size-sm);
+}
+
+.size_md .trigger {
+  height: 40px;
+  font-size: var(--font-size-md);
+}
+
+.size_lg .trigger {
+  height: 48px;
+  font-size: var(--font-size-lg);
+}
+
+/* Текст триггера */
+.triggerText {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Иконка */
+.chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--text-color-secondary);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
 }
 
 .rotated {
   transform: rotate(180deg);
 }
 
+/* Панель опций */
 .optionsPanel {
   position: absolute;
-  top: 100%;
+  top: calc(100% + var(--spacing-xs));
   left: 0;
   right: 0;
-  background-color: white;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  max-height: 300px;
   overflow-y: auto;
-  max-height: 200px;
-  z-index: 1000;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-index-dropdown);
+  animation: fadeIn 0.2s ease;
 }
 
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Опция */
 .option {
-  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-sm) var(--spacing-md);
   cursor: pointer;
+  transition: background 0.2s ease;
+  min-height: 40px;
 }
 
 .option:hover {
-  background-color: #f0f0f0;
+  background: var(--bg-hover);
 }
 
-.error {
-  border-color: #BF3920;
+.option.selected {
+  background: var(--color-primary-alpha);
+  font-weight: var(--font-weight-medium);
 }
 
-.helper-text {
-  color: #69735D;
-  font-size: 16px;
-  margin-top: 4px;
+.option.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-.chevronIcon {
-  width: 24px;
-  height: 24px;
+.option.disabled:hover {
+  background: transparent;
+}
+
+/* Helper текст */
+.helper {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  color: var(--text-color-secondary);
+  margin-top: var(--spacing-xs);
+}
+
+.helper.error {
+  color: var(--color-error);
+}
+
+/* Скроллбар */
+.optionsPanel::-webkit-scrollbar {
+  width: 8px;
+}
+
+.optionsPanel::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 4px;
+}
+
+.optionsPanel::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+.optionsPanel::-webkit-scrollbar-thumb:hover {
+  background: var(--text-color-secondary);
 }

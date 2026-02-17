@@ -88,10 +88,14 @@ export const Dropdown: React.FC<DropdownProps> = ({
         return;
       }
 
-      if (!target.closest(`.${styles.dropdown}`)) {
-        setIsOpen(false);
-      }
-    };
+      // Закрываем, только если клик ВНЕ дропдауна И вне триггера
+    if (
+      !target.closest(`.${styles.dropdown}`) &&
+      !target.closest(`.${styles.trigger}`)
+    ) {
+      setIsOpen(false);
+    }
+  };
 
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
@@ -129,15 +133,18 @@ export const Dropdown: React.FC<DropdownProps> = ({
                   checked={selectedValues.includes(option.value)}
                   onChange={() => toggleValue(option.value)}
                   value={option.value}
-                  label={option.label}
+                  
                 />
               ) : (
                 <Checkbox
                   checked={selectedValues.includes(option.value)}
                   onChange={() => toggleValue(option.value)}
                   disabled={option.disabled}
+          
                 />
               )}
+               {/* У Checkbox нет пропса label, а у Radio - есть. 
+               поэтому вывела вне компонентов*/}
               {option.label}
             </div>
           ))}
