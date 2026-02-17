@@ -113,7 +113,14 @@ export const SkillCard = ({
         </div>
       </div>
 
-      <Button type="button" variant="primary" size="medium" fullWidth onClick={handleOpenDetails}>
+      <Button
+        type="button"
+        variant="primary"
+        size="medium"
+        fullWidth
+        className={styles.actions}
+        onClick={handleOpenDetails}
+      >
         Подробнее
       </Button>
     </article>
