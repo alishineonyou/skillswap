@@ -100,6 +100,15 @@ export const Dropdown: React.FC<DropdownProps> = ({
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [isOpen]);
+  
+  // Определяем текст ошибки и ID
+  const errorText = typeof error === 'string' ? error : '';
+  const hasError = !!error; // true, если error=true или error="текст"
+  const displayText = hasError ? errorText : helperText;
+  const triggerId = name || 'dropdown-trigger';
+  const helperId = hasError ? `${triggerId}-error` : `${triggerId}-helper`;
+
+  const helperRole = hasError ? 'alert' : undefined;
 
   return (
     <div className={styles.dropdown}>
@@ -160,14 +169,19 @@ export const Dropdown: React.FC<DropdownProps> = ({
         </div>
       )}
 
-      {(error || helperText) && (
-        <div 
-          className={styles.helperText}
-          role={error ? "alert" : undefined}
+      {/* Показываем error или helperText, но не оба одновременно */}
+      {displayText && (
+        <div
+          id={helperId}
+          className={clsx(
+            styles.helperText,
+            hasError && styles.errorText
+          )}
+          role={helperRole}
         >
-          {helperText}
+          {displayText}
         </div>
       )}
     </div>
   );
-}
+};
