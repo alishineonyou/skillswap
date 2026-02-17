@@ -1,13 +1,9 @@
-import { useId, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import type { EntityId } from '@/entities/base';
-import { 
-  selectIsSkillLikedByCurrentUser, 
-  selectSkillLikesCount 
-} from '@/features/skills/selectors';
 import { toggleSkillLike } from '@/features/skills/slice';
 import styles from './LikeButton.module.css';
-
+import { selectSkillLikes } from '@/features/skills/selectors.ts';
 
 export interface LikeButtonProps {
   /** ID навыка */
@@ -22,9 +18,12 @@ export interface LikeButtonProps {
   /** Обработчик клика (опционально) */
   onToggle?: (skillId: EntityId, isLiked: boolean) => void;
 }
+
+// TODO поменять после реализаций авторизаций
+const currentUserId = 1;
+
 export const LikeButton = ({
   skillId,
-  isFavorite = false,
   size = 'md',
   onToggle,
 }: LikeButtonProps) => {
@@ -35,20 +34,16 @@ export const LikeButton = ({
   const likesSelector = useMemo(() => selectSkillLikes(skillId), [skillId]);
   const likes = useAppSelector(likesSelector);
   const isLiked = currentUserId !== null ? likes.includes(currentUserId) : false;
-  const displayCount = likes.length;
 
   const handleToggle = () => {
     if (!currentUserId) return;
 
-
     setIsAnimating(true);
     setTimeout(() => setIsAnimating(false), 220);
-
 
     dispatch(toggleSkillLike({ skillId, userId: currentUserId }));
     onToggle?.(skillId, !isLiked);
   };
-
 
   const className = [
     styles.root,
@@ -59,13 +54,12 @@ export const LikeButton = ({
     .filter(Boolean)
     .join(' ');
 
-
   return (
     <button
       type="button"
       className={className}
       onClick={handleToggle}
-      aria-label={`${isLiked ? 'Убрать лайк' : 'Поставить лайк'} (${likesCount})`}
+      aria-label={`${isLiked ? 'Убрать лайк' : 'Поставить лайк'}`}
       aria-pressed={isLiked}
     >
       <svg className={styles.icon} width="24" height="24" viewBox="-1 -1 22 20" aria-hidden="true">
