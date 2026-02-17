@@ -1,7 +1,8 @@
 import { Routes, Route } from 'react-router-dom';
-import { Layout } from '@/pages/Layout';
+import { Layout } from '@/pages/Layout/Layout';
+import { AuthLayout } from '@/pages/Layout/AuthLayout';
+//import { PrivateRoute } from './PrivateRoute';
 
-// Импортируем как default
 import MainPage from '@/pages/MainPage';
 import LoginPage from '@/pages/LoginPage';
 import RegisterPage from '@/pages/RegisterPage';
@@ -15,17 +16,46 @@ import { AboutPage } from '@/pages/AboutPage';
 export const AppRouter = () => {
   return (
     <Routes>
-      <Route path="/" element={<Layout />}>
+      {/* Публичные маршруты с обычным Layout */}
+        <Route path="/" element={<Layout />}>
         <Route index element={<MainPage />} />
         <Route path="about" element={<AboutPage />} />
-        <Route path="login" element={<LoginPage />} />
-        <Route path="register" element={<RegisterPage />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="skill/:id" element={<SkillPage />} />
         <Route path="favorites" element={<FavoritesPage />} />
         <Route path="*" element={<NotFoundPage />} />
         <Route path="server-error" element={<ServerErrorPage />} />
       </Route>
+
+      {/* Маршруты авторизации со специальным AuthLayout */}
+      <Route path="/login" element={
+        <AuthLayout>
+          <LoginPage />
+        </AuthLayout>
+      } />
+      
+      <Route path="/register" element={   
+        <AuthLayout>
+          <RegisterPage />
+        </AuthLayout>
+      } />
+
+      {/* Защищенные маршруты
+         <Route path="/" element={<Layout />}>
+        <Route path="profile" element={
+          <PrivateRoute>
+            <ProfilePage />
+          </PrivateRoute>
+        } />
+        <Route path="favorites" element={
+          <PrivateRoute>
+            <FavoritesPage />
+          </PrivateRoute>
+        } />
+      </Route>
+      */}
+
+     
     </Routes>
   );
 };

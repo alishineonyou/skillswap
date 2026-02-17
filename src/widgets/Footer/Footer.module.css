@@ -57,3 +57,13 @@
   color: var(--text-color, #253017);
   text-decoration: none;
 }
+
+.logoSection a:focus,
+.logoSection a:active,
+.logoSection a:hover {
+  text-decoration: none;
+}
+
+.column {
+  list-style: none;
+}
