@@ -27,7 +27,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 4px;
+  gap: 7px;
   justify-content: center;
   min-width: 0;
 }
@@ -49,7 +49,7 @@
   font-size: var(--caption-font-size, 12px);
   font-weight: var(--caption-font-weight, 400);
   line-height: var(--caption-line-height, 16px);
-  color: var(--color-input-border, #69735d);
+  color: var(--text-color, #253017);
   letter-spacing: var(--caption-letter-spacing, 0);
   white-space: nowrap;
 }
