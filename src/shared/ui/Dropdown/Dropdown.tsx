@@ -113,20 +113,29 @@ export const Dropdown: React.FC<DropdownProps> = ({
         disabled={disabled}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
+        aria-labelledby={label ? name : undefined}
         id={name}
+        aria-description={isOpen ? "Закрыть список" : "Открыть список"}
       >
         {getDisplayText()}
-        <ChevronIcon />
+        <ChevronIcon aria-hidden="true"/> 
       </button>
 
       {isOpen && (
-        <div className={styles.optionsPanel}>
+        <div 
+          className={styles.optionsPanel}// Панель с опциями
+          role="listbox" // Указываем, что это список опций
+          aria-multiselectable={mode === 'multiple'}// Указываем, что можно выбрать несколько опций (для чекбоксов)
+          aria-labelledby={name} // Связываем с заголовком
+        >
           {options.map((option) => (
             <div
               key={option.value}
               className={clsx(styles.option, { [styles.disabled]: option.disabled })}
               onClick={() => !option.disabled && toggleValue(option.value)}
-              aria-disabled={option.disabled}
+              role="option" // Указываем, что это элемент выбора
+              aria-selected={selectedValues.includes(option.value)}// Указываем, выбрана ли опция
+              aria-disabled={option.disabled}// отмечаем недоступные опции
             >
               {mode === 'single' ? (
                 <Radio
@@ -151,7 +160,14 @@ export const Dropdown: React.FC<DropdownProps> = ({
         </div>
       )}
 
-      {(error || helperText) && <div className={styles.helperText}>{helperText}</div>}
+      {(error || helperText) && (
+        <div 
+          className={styles.helperText}
+          role={error ? "alert" : undefined}
+        >
+          {helperText}
+        </div>
+      )}
     </div>
   );
-};
+}
