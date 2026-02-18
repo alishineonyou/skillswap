@@ -35,6 +35,7 @@ export const MainContent = () => {
   const recommendedSkills = useAppSelector((state) => selectRecommendedSkills(state)).map(
     (s) => s.id
   );
+  
   const sections = [
     {
       key: 'popular' as const,
@@ -55,9 +56,14 @@ export const MainContent = () => {
       variant: 'full' as const,
     },
   ];
+
   const sectionsToRender = selectedSection
     ? sections.filter((section) => section.key === selectedSection)
     : sections;
+
+  const handleBackToMain = () => {
+    setSelectedSection(null);
+  };
 
   useEffect(
     () => () => {
@@ -65,6 +71,7 @@ export const MainContent = () => {
     },
     [dispatch]
   );
+  
   useEffect(() => {
     if (mode === 'single') {
       setSelectedSection(null);
@@ -108,25 +115,27 @@ export const MainContent = () => {
         <>
           <ul className={styles.sectionList}>
             {sectionsToRender.map((section) => {
-              const isSelected = selectedSection === section.key;
+            const isSelected = selectedSection === section.key;
 
-              return (
-                <li key={section.key} className={styles.sectionListItem}>
-                  <SectionHeader
-                    title={section.title}
-                    className={styles.sectionHeader}
-                    showAction={!selectedSection}
-                    actionLabel={'Смотреть все'}
-                    onActionClick={() => setSelectedSection(section.key)}
-                  />
-                  <SectionGrid
-                    skillIds={section.skillIds}
-                    variant={isSelected ? 'full' : section.variant}
-                    limit={isSelected ? undefined : USERS_SECTION_LIMIT}
-                  />
-                </li>
-              );
-            })}
+  return (
+    <li key={section.key} className={styles.sectionListItem}>
+      <SectionHeader
+        title={section.title}
+        className={styles.sectionHeader}
+        showAction={!isSelected} // показываем действие только если секция не выбрана
+        actionLabel="Смотреть все"
+        onActionClick={() => setSelectedSection(section.key)}
+        isBackMode={isSelected} // включаем режим "назад" если секция выбрана
+        onBackClick={() => setSelectedSection(null)}
+      />
+      <SectionGrid
+        skillIds={section.skillIds}
+        variant={isSelected ? 'full' : section.variant}
+        limit={isSelected ? undefined : USERS_SECTION_LIMIT}
+      />
+    </li>
+  );
+})}
           </ul>
         </>
       )}
