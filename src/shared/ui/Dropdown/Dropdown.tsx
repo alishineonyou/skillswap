@@ -123,14 +123,19 @@ export const Dropdown: React.FC<DropdownProps> = ({
     };
   }, [isOpen]);
   
-  // Определяем текст ошибки и ID
+  // Определяем текст ошибки и флаги состояния
   const errorText = typeof error === 'string' ? error : '';
-  const hasError = !!error; // true, если error=true или error="текст"
-  const displayText = hasError ? errorText : helperText;
-  const triggerId = name || 'dropdown-trigger';
-  const helperId = hasError ? `${triggerId}-error` : `${triggerId}-helper`;
+  const hasErrorText = !!errorText; // true, если есть текстовый контент ошибки
+  const hasErrorFlag = error === true; // true, если error=true (без текста)
 
-  const helperRole = hasError ? 'alert' : undefined;
+
+  const displayText = errorText || helperText; 
+  const isError = hasErrorFlag || hasErrorText; 
+
+
+  const triggerId = name || 'dropdown-trigger';
+  const helperId = isError ? `${triggerId}-error` : `${triggerId}-helper`;
+  const helperRole = isError ? 'alert' : undefined;
 
   return (
     <div className={styles.dropdown}>
@@ -197,7 +202,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
           id={helperId}
           className={clsx(
             styles.helperText,
-            hasError && styles.errorText
+            isError && styles.errorText
           )}
           role={helperRole}
         >
