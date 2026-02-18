@@ -1,10 +1,5 @@
-/* CityFilter.module.css */
-
-/* Убираем container, так как в CategoryFilter его нет */
-
 .cityRow {
   width: 100%;
-  /* Убираем margin-bottom - он будет управляться через gap в CheckboxGroup */
 }
 
 /* Контейнер для скрытых городов с анимацией */
@@ -22,12 +17,10 @@
 .extraCitiesInner {
   display: flex;
   flex-direction: column;
-  gap: 0.75em; /* Используем em как в CategoryFilter */
+  gap: 0.75em;
   overflow: hidden;
-  /* Убираем margin-top */
 }
 
-/* Стили кнопки "Все города"/"Свернуть" - полностью как в CategoryFilter */
 .showAllButton {
   gap: 0.25rem;
   width: auto;
@@ -44,13 +37,15 @@
   outline-offset: 2px;
 }
 
-/* Текст кнопки - точно как в CategoryFilter */
 .showAllButtonText {
+  font-family: var(--font-family-base, 'Roboto');
+  font-size: var(--font-size-sm, 16px);
+  font-weight: var(--font-weight-regular, 400);
+  color: var(--color-input-caret, #508826);
   line-height: 1.5;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.32px;
 }
 
-/* Иконка шеврона - точно как в CategoryFilter */
 .showAllChevron {
   flex-shrink: 0;
   width: 1.5rem;
@@ -63,4 +58,3 @@
   transform: rotate(180deg);
 }
 
-/* Убираем все лишнее: hover эффекты, loadingState, emptyState, медиа-запросы */

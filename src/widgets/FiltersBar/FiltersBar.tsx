@@ -7,7 +7,7 @@ import { useAppDispatch, useAppSelector } from '@/app/store/hooks.ts';
 import { selectActiveFiltersCount } from '@/features/filters/selectors.ts';
 import { Button } from '@shared/ui';
 import { resetFilters } from '@/features/filters/slice.ts';
-import cross from '@/assets/cross.svg'
+import crossGreen from '@/assets/cross-green.svg'
 
 function FiltersBar() {
   const dispatch = useAppDispatch();
@@ -24,11 +24,12 @@ function FiltersBar() {
         {/* ✅ Кнопка показывается только если есть активные фильтры */}
         {hasActiveFilters && (
           <Button
-            endIcon={<img src={cross} alt="" aria-hidden="true" />}
+            className={styles.clean}
+            endIcon={<img src={crossGreen} alt="" aria-hidden="true" />}
             variant="text"
             onClick={() => dispatch(resetFilters())}
           >
-            Сбросить фильтры
+            Сбросить
           </Button>
         )}
       </div>

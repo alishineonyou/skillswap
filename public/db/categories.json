@@ -25,16 +25,34 @@
       "icon": "book"
     },
     {
+      "id": 5,
+      "name": "Здоровье и лайфстайл",
+      "color": "var(--color-tag-health)",
+      "icon": "lifestyle"
+    },
+    {
       "id": 6,
       "name": "Дом и уют",
       "color": "var(--color-tag-home)",
       "icon": "home"
     },
     {
-      "id": 5,
-      "name": "Здоровье и лайфстайл",
-      "color": "var(--color-tag-health)",
-      "icon": "lifestyle"
+      "id": 7,
+      "name": "IT и технологии",
+      "color": "var(--color-tag-tech)",
+      "icon": "computer"
+    },
+    {
+      "id": 8,
+      "name": "Спорт и активный отдых",
+      "color": "var(--color-tag-sport)",
+      "icon": "sport"
+    },
+    {
+      "id": 9,
+      "name": "Финансы и инвестиции",
+      "color": "var(--color-tag-finance)",
+      "icon": "finance"
     }
   ],
   "subcategories": [
@@ -247,6 +265,126 @@
       "id": 42,
       "name": "Баланс жизни и работы",
       "categoryId": 5
+    },
+    {
+      "id": 43,
+      "name": "Веб-разработка",
+      "categoryId": 7
+    },
+    {
+      "id": 44,
+      "name": "Мобильная разработка",
+      "categoryId": 7
+    },
+    {
+      "id": 45,
+      "name": "Data Science и аналитика",
+      "categoryId": 7
+    },
+    {
+      "id": 46,
+      "name": "Кибербезопасность",
+      "categoryId": 7
+    },
+    {
+      "id": 47,
+      "name": "DevOps и администрирование",
+      "categoryId": 7
+    },
+    {
+      "id": 48,
+      "name": "UI/UX дизайн",
+      "categoryId": 7
+    },
+    {
+      "id": 49,
+      "name": "Тестирование (QA)",
+      "categoryId": 7
+    },
+    {
+      "id": 50,
+      "name": "1С и корпоративные системы",
+      "categoryId": 7
+    },
+    {
+      "id": 51,
+      "name": "Фитнес и силовые тренировки",
+      "categoryId": 8
+    },
+    {
+      "id": 52,
+      "name": "Бег и триатлон",
+      "categoryId": 8
+    },
+    {
+      "id": 53,
+      "name": "Командные виды спорта",
+      "categoryId": 8
+    },
+    {
+      "id": 54,
+      "name": "Боевые искусства",
+      "categoryId": 8
+    },
+    {
+      "id": 55,
+      "name": "Танцы",
+      "categoryId": 8
+    },
+    {
+      "id": 56,
+      "name": "Экстремальный спорт",
+      "categoryId": 8
+    },
+    {
+      "id": 57,
+      "name": "Плавание и водные виды",
+      "categoryId": 8
+    },
+    {
+      "id": 58,
+      "name": "Зимние виды спорта",
+      "categoryId": 8
+    },
+    {
+      "id": 59,
+      "name": "Личные финансы и бюджет",
+      "categoryId": 9
+    },
+    {
+      "id": 60,
+      "name": "Инвестиции в акции",
+      "categoryId": 9
+    },
+    {
+      "id": 61,
+      "name": "Криптовалюта и блокчейн",
+      "categoryId": 9
+    },
+    {
+      "id": 62,
+      "name": "Недвижимость",
+      "categoryId": 9
+    },
+    {
+      "id": 63,
+      "name": "Налоги и бухгалтерия",
+      "categoryId": 9
+    },
+    {
+      "id": 64,
+      "name": "Финансовая независимость",
+      "categoryId": 9
+    },
+    {
+      "id": 65,
+      "name": "Пассивный доход",
+      "categoryId": 9
+    },
+    {
+      "id": 66,
+      "name": "Трейдинг",
+      "categoryId": 9
     }
   ]
 }
