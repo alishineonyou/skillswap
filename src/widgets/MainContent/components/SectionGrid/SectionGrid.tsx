@@ -15,6 +15,7 @@ export const SectionGrid = ({
   variant = 'full',
   className,
 }: SectionGridProps) => {
+
   const idsToRender =
     variant === 'preview' && limit != null
       ? skillIds.slice(0, limit)

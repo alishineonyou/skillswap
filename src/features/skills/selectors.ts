@@ -90,31 +90,28 @@ export const selectNewSkills = createSelector([selectAllNewSkills], (skills) => 
 /** Рекомендованные навыки (секция, топ-3) */
 export const selectRecommendedSkills = createSelector(
   [selectSkills, selectPopularSkills, selectNewSkills],
-  (all, popularTop, newTop) => {
-    const excludedIds = new Set([...popularTop, ...newTop].map((s) => s.id));
+  (allSkills, popularSkills, newSkills) => {
+    // Собираем ID навыков, которые уже показаны (первые 3 из каждой секции)
+    const popularIds = new Set(popularSkills.slice(0, 3).map(s => s.id));
+    const newIds = new Set(newSkills.slice(0, 3).map(s => s.id));
+    
+    // Объединяем все исключаемые ID
+    const excludedIds = new Set([...popularIds, ...newIds]);
 
-    const result = all
-      .filter((s) => !excludedIds.has(s.id))
-      .slice()
-      .sort((a, b) => {
-        const byLikes = b.likes.length - a.likes.length;
-        if (byLikes !== 0) return byLikes;
-        return b.id - a.id;
-      });
+    // Фильтруем, исключая показанные
+    const availableSkills = allSkills.filter(skill => !excludedIds.has(skill.id));
 
-    // Если данных мало — добираем без дублей
-    if (result.length < 3) {
-      for (const s of all) {
-        if (result.length >= 3) break;
-        if (excludedIds.has(s.id)) continue;
-        if (result.some((r) => r.id === s.id)) continue;
-        result.push(s);
-      }
+    // Если доступных навыков меньше 9, возвращаем все доступные
+    if (availableSkills.length <= 9) {
+      return availableSkills;
     }
 
-    return result;
+    // Перемешиваем массив случайным образом и берем первые 9
+    const shuffled = [...availableSkills].sort(() => Math.random() - 0.5);
+    return shuffled.slice(0, 9);
   }
 );
+
 
 export const selectFilteredSkillIds = createSelector(
   [selectSkills, selectSearch, selectSelectedCategoryIds, selectSubcategories],
