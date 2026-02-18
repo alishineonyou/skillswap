@@ -1,4 +1,4 @@
-[
+ [
     {
       "id": 1,
       "name": "Кирилл",
@@ -8,7 +8,7 @@
       "dateOfBirth": "2000-02-06",
       "gender": "male",
       "registrationDate": "2025-01-15",
-      "skillInterests": [1, 2, 3],
+      "skillInterests": [9, 12, 31], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -20,7 +20,7 @@
       "dateOfBirth": "1998-02-06",
       "gender": "female",
       "registrationDate": "2025-02-18",
-      "skillInterests": [9, 10, 11],
+      "skillInterests": [36, 37, 40], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -32,7 +32,7 @@
       "dateOfBirth": "1970-01-09",
       "gender": "male",
       "registrationDate": "2025-01-22",
-      "skillInterests": [30, 34, 35],
+      "skillInterests": [43, 47, 54],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -44,7 +44,7 @@
       "dateOfBirth": "2001-03-11",
       "gender": "male",
       "registrationDate": "2025-03-05",
-      "skillInterests": [16, 17, 19],
+      "skillInterests": [18, 29, 55], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -56,7 +56,7 @@
       "dateOfBirth": "1986-04-06",
       "gender": "male",
       "registrationDate": "2025-04-12",
-      "skillInterests": [22, 25, 27],
+      "skillInterests": [43, 48, 52],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -68,7 +68,7 @@
       "dateOfBirth": "2000-02-06",
       "gender": "male",
       "registrationDate": "2025-05-20",
-      "skillInterests": [18, 21, 29],
+      "skillInterests": [22, 23, 36], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -80,7 +80,7 @@
       "dateOfBirth": "2005-02-06",
       "gender": "male",
       "registrationDate": "2025-06-08",
-      "skillInterests": [36, 37, 39],
+      "skillInterests": [43, 44, 55], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -92,7 +92,7 @@
       "dateOfBirth": "1994-05-22",
       "gender": "female",
       "registrationDate": "2025-07-15",
-      "skillInterests": [20, 21, 29],
+      "skillInterests": [22, 25, 36],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -104,7 +104,7 @@
       "dateOfBirth": "1960-05-22",
       "gender": "female",
       "registrationDate": "2025-08-23",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 38, 42], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -116,7 +116,7 @@
       "dateOfBirth": "2000-02-06",
       "gender": "male",
       "registrationDate": "2025-09-30",
-      "skillInterests": [1, 4, 6],
+      "skillInterests": [23, 25, 38], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -128,7 +128,7 @@
       "dateOfBirth": "1987-07-04",
       "gender": "female",
       "registrationDate": "2025-10-10",
-      "skillInterests": [2, 3, 5],
+      "skillInterests": [36, 38, 51], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -140,7 +140,7 @@
       "dateOfBirth": "1992-08-15",
       "gender": "male",
       "registrationDate": "2025-02-28",
-      "skillInterests": [43, 44, 47],
+      "skillInterests": [1, 3, 5],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -152,7 +152,7 @@
       "dateOfBirth": "1990-03-22",
       "gender": "female",
       "registrationDate": "2025-03-17",
-      "skillInterests": [36, 37, 40],
+      "skillInterests": [22, 23, 55],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -164,7 +164,7 @@
       "dateOfBirth": "1985-11-30",
       "gender": "male",
       "registrationDate": "2025-04-05",
-      "skillInterests": [20, 21, 29],
+      "skillInterests": [15, 24, 45], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -176,7 +176,7 @@
       "dateOfBirth": "1988-07-19",
       "gender": "female",
       "registrationDate": "2025-05-22",
-      "skillInterests": [9, 10, 15],
+      "skillInterests": [36, 37, 55], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -188,7 +188,7 @@
       "dateOfBirth": "1978-09-12",
       "gender": "male",
       "registrationDate": "2025-06-30",
-      "skillInterests": [18, 21, 29],
+      "skillInterests": [22, 23, 28],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -200,7 +200,7 @@
       "dateOfBirth": "1991-12-03",
       "gender": "female",
       "registrationDate": "2025-07-14",
-      "skillInterests": [22, 25, 55],
+      "skillInterests": [36, 37, 40], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -212,7 +212,7 @@
       "dateOfBirth": "1982-04-25",
       "gender": "male",
       "registrationDate": "2025-08-08",
-      "skillInterests": [43, 46, 49],
+      "skillInterests": [1, 3, 6], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -224,7 +224,7 @@
       "dateOfBirth": "1975-06-17",
       "gender": "female",
       "registrationDate": "2025-09-19",
-      "skillInterests": [16, 17, 19],
+      "skillInterests": [18, 21, 29], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -236,7 +236,7 @@
       "dateOfBirth": "1989-10-08",
       "gender": "male",
       "registrationDate": "2025-10-25",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [18, 21, 36], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -248,7 +248,7 @@
       "dateOfBirth": "1983-02-14",
       "gender": "female",
       "registrationDate": "2025-11-05",
-      "skillInterests": [36, 38, 39],
+      "skillInterests": [22, 23, 55], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -260,7 +260,7 @@
       "dateOfBirth": "1972-12-01",
       "gender": "male",
       "registrationDate": "2025-12-01",
-      "skillInterests": [20, 21, 29],
+      "skillInterests": [12, 26, 57], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -272,7 +272,7 @@
       "dateOfBirth": "1985-05-30",
       "gender": "female",
       "registrationDate": "2026-01-10",
-      "skillInterests": [22, 25, 26],
+      "skillInterests": [36, 37, 40], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -284,7 +284,7 @@
       "dateOfBirth": "1980-07-07",
       "gender": "male",
       "registrationDate": "2026-02-05",
-      "skillInterests": [59, 60, 64],
+      "skillInterests": [43, 44, 48], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -296,7 +296,7 @@
       "dateOfBirth": "1987-09-18",
       "gender": "female",
       "registrationDate": "2026-01-15",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 51], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -308,7 +308,7 @@
       "dateOfBirth": "1984-11-11",
       "gender": "male",
       "registrationDate": "2025-08-20",
-      "skillInterests": [51, 52, 55],
+      "skillInterests": [15, 25, 54], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -320,7 +320,7 @@
       "dateOfBirth": "1993-04-03",
       "gender": "female",
       "registrationDate": "2025-09-12",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 40], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -332,7 +332,7 @@
       "dateOfBirth": "1976-08-23",
       "gender": "male",
       "registrationDate": "2025-07-03",
-      "skillInterests": [30, 31, 33],
+      "skillInterests": [15, 18, 48], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -344,7 +344,7 @@
       "dateOfBirth": "1990-12-27",
       "gender": "female",
       "registrationDate": "2025-10-18",
-      "skillInterests": [20, 21, 29],
+      "skillInterests": [36, 37, 51], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -356,7 +356,7 @@
       "dateOfBirth": "1979-03-19",
       "gender": "male",
       "registrationDate": "2025-11-22",
-      "skillInterests": [36, 37, 42],
+      "skillInterests": [22, 23, 55], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -368,7 +368,7 @@
       "dateOfBirth": "1986-06-06",
       "gender": "female",
       "registrationDate": "2025-12-09",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 40],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -380,7 +380,7 @@
       "dateOfBirth": "1988-10-20",
       "gender": "male",
       "registrationDate": "2025-06-27",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [10, 29, 41], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -392,7 +392,7 @@
       "dateOfBirth": "1992-01-15",
       "gender": "female",
       "registrationDate": "2025-04-30",
-      "skillInterests": [27, 30, 31],
+      "skillInterests": [36, 37, 55], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -404,7 +404,7 @@
       "dateOfBirth": "1983-09-09",
       "gender": "male",
       "registrationDate": "2025-05-14",
-      "skillInterests": [43, 47, 49],
+      "skillInterests": [23, 33, 43], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -416,7 +416,7 @@
       "dateOfBirth": "1987-07-07",
       "gender": "female",
       "registrationDate": "2025-03-25",
-      "skillInterests": [1, 3, 6],
+      "skillInterests": [36, 37, 40], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -428,7 +428,7 @@
       "dateOfBirth": "1991-11-11",
       "gender": "male",
       "registrationDate": "2025-09-01",
-      "skillInterests": [43, 48, 49],
+      "skillInterests": [1, 3, 5],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -440,7 +440,7 @@
       "dateOfBirth": "1989-04-04",
       "gender": "female",
       "registrationDate": "2025-10-07",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 51], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -452,7 +452,7 @@
       "dateOfBirth": "1984-08-08",
       "gender": "male",
       "registrationDate": "2025-07-19",
-      "skillInterests": [51, 53, 55],
+      "skillInterests": [34, 45, 57], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -464,7 +464,7 @@
       "dateOfBirth": "1993-02-02",
       "gender": "female",
       "registrationDate": "2025-08-28",
-      "skillInterests": [9, 11, 14],
+      "skillInterests": [36, 37, 55], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -476,7 +476,7 @@
       "dateOfBirth": "1981-12-12",
       "gender": "male",
       "registrationDate": "2025-11-15",
-      "skillInterests": [43, 49, 50],
+      "skillInterests": [11, 21, 31], 
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -488,7 +488,7 @@
       "dateOfBirth": "1990-05-05",
       "gender": "female",
       "registrationDate": "2026-01-20",
-      "skillInterests": [36, 38, 42],
+      "skillInterests": [22, 23, 55],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -500,7 +500,7 @@
       "dateOfBirth": "1982-06-06",
       "gender": "male",
       "registrationDate": "2025-05-05",
-      "skillInterests": [51, 54, 55],
+      "skillInterests": [23, 34, 46],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -512,7 +512,7 @@
       "dateOfBirth": "1978-09-09",
       "gender": "female",
       "registrationDate": "2025-06-12",
-      "skillInterests": [16, 19, 20],
+      "skillInterests": [36, 37, 51],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -524,7 +524,7 @@
       "dateOfBirth": "1975-10-10",
       "gender": "male",
       "registrationDate": "2025-09-09",
-      "skillInterests": [20, 21, 29],
+      "skillInterests": [10, 13, 46],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -536,7 +536,7 @@
       "dateOfBirth": "1965-11-11",
       "gender": "female",
       "registrationDate": "2025-10-10",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 40],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -548,7 +548,7 @@
       "dateOfBirth": "1987-12-12",
       "gender": "male",
       "registrationDate": "2025-11-11",
-      "skillInterests": [51, 55, 58],
+      "skillInterests": [43, 44, 48],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -560,7 +560,7 @@
       "dateOfBirth": "1983-03-03",
       "gender": "female",
       "registrationDate": "2025-12-12",
-      "skillInterests": [30, 31, 34],
+      "skillInterests": [36, 37, 55],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -572,7 +572,7 @@
       "dateOfBirth": "1992-04-04",
       "gender": "male",
       "registrationDate": "2026-01-01",
-      "skillInterests": [43, 44, 49],
+      "skillInterests": [22, 23, 43],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -584,7 +584,7 @@
       "dateOfBirth": "1991-05-05",
       "gender": "female",
       "registrationDate": "2025-07-07",
-      "skillInterests": [16, 17, 19],
+      "skillInterests": [22, 23, 28],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -596,7 +596,7 @@
       "dateOfBirth": "1980-08-08",
       "gender": "male",
       "registrationDate": "2025-08-08",
-      "skillInterests": [18, 21, 29],
+      "skillInterests": [43, 47, 48],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -608,7 +608,7 @@
       "dateOfBirth": "1989-09-09",
       "gender": "female",
       "registrationDate": "2025-09-09",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 40],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -620,7 +620,7 @@
       "dateOfBirth": "1985-10-10",
       "gender": "male",
       "registrationDate": "2025-10-10",
-      "skillInterests": [43, 44, 47],
+      "skillInterests": [31, 32, 45],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -632,7 +632,7 @@
       "dateOfBirth": "1982-11-11",
       "gender": "female",
       "registrationDate": "2025-11-11",
-      "skillInterests": [22, 28, 36],
+      "skillInterests": [36, 37, 51],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -644,7 +644,7 @@
       "dateOfBirth": "1973-12-12",
       "gender": "male",
       "registrationDate": "2025-12-12",
-      "skillInterests": [16, 17, 19],
+      "skillInterests": [11, 33, 45],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -656,7 +656,7 @@
       "dateOfBirth": "1986-01-01",
       "gender": "female",
       "registrationDate": "2026-01-01",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 55],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -668,7 +668,7 @@
       "dateOfBirth": "1977-02-02",
       "gender": "male",
       "registrationDate": "2025-02-02",
-      "skillInterests": [20, 21, 29],
+      "skillInterests": [14, 34, 44],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -680,7 +680,7 @@
       "dateOfBirth": "1988-03-03",
       "gender": "female",
       "registrationDate": "2025-03-03",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 40],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -692,7 +692,7 @@
       "dateOfBirth": "1981-04-04",
       "gender": "male",
       "registrationDate": "2025-04-04",
-      "skillInterests": [30, 31, 33],
+      "skillInterests": [43, 44, 48],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -704,7 +704,7 @@
       "dateOfBirth": "1992-05-05",
       "gender": "female",
       "registrationDate": "2025-05-05",
-      "skillInterests": [30, 34, 35],
+      "skillInterests": [22, 23, 28],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -716,7 +716,7 @@
       "dateOfBirth": "1974-06-06",
       "gender": "male",
       "registrationDate": "2025-06-06",
-      "skillInterests": [20, 21, 29],
+      "skillInterests": [34, 36, 57],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -728,7 +728,7 @@
       "dateOfBirth": "1985-07-07",
       "gender": "female",
       "registrationDate": "2025-07-07",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 51],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -740,7 +740,7 @@
       "dateOfBirth": "1979-08-08",
       "gender": "male",
       "registrationDate": "2025-08-08",
-      "skillInterests": [18, 21, 36],
+      "skillInterests": [1, 13, 46],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -752,7 +752,7 @@
       "dateOfBirth": "1968-09-09",
       "gender": "female",
       "registrationDate": "2025-09-09",
-      "skillInterests": [22, 25, 28],
+      "skillInterests": [36, 37, 40],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -764,7 +764,7 @@
       "dateOfBirth": "1990-10-10",
       "gender": "male",
       "registrationDate": "2025-10-10",
-      "skillInterests": [1, 2, 3],
+      "skillInterests": [23, 36, 37],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -776,7 +776,7 @@
       "dateOfBirth": "1962-11-11",
       "gender": "female",
       "registrationDate": "2025-11-11",
-      "skillInterests": [16, 19, 20],
+      "skillInterests": [18, 21, 29],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -788,7 +788,7 @@
       "dateOfBirth": "1984-12-12",
       "gender": "male",
       "registrationDate": "2025-12-12",
-      "skillInterests": [51, 55, 57],
+      "skillInterests": [43, 44, 48],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -800,7 +800,7 @@
       "dateOfBirth": "1976-01-01",
       "gender": "female",
       "registrationDate": "2026-01-01",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 55],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -812,7 +812,7 @@
       "dateOfBirth": "1980-02-02",
       "gender": "male",
       "registrationDate": "2025-02-02",
-      "skillInterests": [20, 21, 29],
+      "skillInterests": [22, 34, 46],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -824,7 +824,7 @@
       "dateOfBirth": "1989-03-03",
       "gender": "female",
       "registrationDate": "2025-03-03",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 40],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -836,7 +836,7 @@
       "dateOfBirth": "1983-04-04",
       "gender": "male",
       "registrationDate": "2025-04-04",
-      "skillInterests": [22, 25, 26],
+      "skillInterests": [1, 3, 15],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -848,7 +848,7 @@
       "dateOfBirth": "1991-05-05",
       "gender": "female",
       "registrationDate": "2025-05-05",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 51],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -860,7 +860,7 @@
       "dateOfBirth": "1986-06-06",
       "gender": "male",
       "registrationDate": "2025-06-06",
-      "skillInterests": [43, 44, 48],
+      "skillInterests": [14, 24, 34],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -872,7 +872,7 @@
       "dateOfBirth": "1964-07-07",
       "gender": "female",
       "registrationDate": "2025-07-07",
-      "skillInterests": [18, 21, 29],
+      "skillInterests": [22, 23, 28],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -884,7 +884,7 @@
       "dateOfBirth": "1987-08-08",
       "gender": "male",
       "registrationDate": "2025-08-08",
-      "skillInterests": [9, 15, 43],
+      "skillInterests": [1, 32, 43],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -896,7 +896,7 @@
       "dateOfBirth": "1959-09-09",
       "gender": "female",
       "registrationDate": "2025-09-09",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 40],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -908,7 +908,7 @@
       "dateOfBirth": "1989-10-10",
       "gender": "male",
       "registrationDate": "2025-10-10",
-      "skillInterests": [51, 53, 55],
+      "skillInterests": [43, 44, 48],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -920,7 +920,7 @@
       "dateOfBirth": "1990-11-11",
       "gender": "female",
       "registrationDate": "2025-11-11",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 51],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -932,7 +932,7 @@
       "dateOfBirth": "1972-12-12",
       "gender": "male",
       "registrationDate": "2025-12-12",
-      "skillInterests": [20, 21, 29],
+      "skillInterests": [13, 23, 53],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -944,7 +944,7 @@
       "dateOfBirth": "1985-01-01",
       "gender": "female",
       "registrationDate": "2026-01-01",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 55],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -956,7 +956,7 @@
       "dateOfBirth": "1982-02-02",
       "gender": "male",
       "registrationDate": "2025-02-02",
-      "skillInterests": [1, 2, 3],
+      "skillInterests": [12, 32, 42],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -968,7 +968,7 @@
       "dateOfBirth": "1992-03-03",
       "gender": "female",
       "registrationDate": "2025-03-03",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 40],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -980,7 +980,7 @@
       "dateOfBirth": "1994-04-04",
       "gender": "male",
       "registrationDate": "2025-04-04",
-      "skillInterests": [43, 44, 47],
+      "skillInterests": [1, 3, 6],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -992,7 +992,7 @@
       "dateOfBirth": "1978-05-05",
       "gender": "female",
       "registrationDate": "2025-05-05",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 51],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -1004,7 +1004,7 @@
       "dateOfBirth": "1985-06-06",
       "gender": "male",
       "registrationDate": "2025-06-06",
-      "skillInterests": [51, 54, 55],
+      "skillInterests": [43, 44, 48],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -1016,7 +1016,7 @@
       "dateOfBirth": "1955-07-07",
       "gender": "female",
       "registrationDate": "2025-07-07",
-      "skillInterests": [16, 17, 19],
+      "skillInterests": [22, 23, 28],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -1028,7 +1028,7 @@
       "dateOfBirth": "1976-08-08",
       "gender": "male",
       "registrationDate": "2025-08-08",
-      "skillInterests": [20, 21, 29],
+      "skillInterests": [33, 43, 53],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -1040,7 +1040,7 @@
       "dateOfBirth": "1958-09-09",
       "gender": "female",
       "registrationDate": "2025-09-09",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 40],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -1052,7 +1052,7 @@
       "dateOfBirth": "1988-10-10",
       "gender": "male",
       "registrationDate": "2025-10-10",
-      "skillInterests": [22, 25, 27],
+      "skillInterests": [1, 3, 5],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -1064,7 +1064,7 @@
       "dateOfBirth": "1991-11-11",
       "gender": "female",
       "registrationDate": "2025-11-11",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 51],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -1076,7 +1076,7 @@
       "dateOfBirth": "1983-12-12",
       "gender": "male",
       "registrationDate": "2025-12-12",
-      "skillInterests": [1, 3, 6],
+      "skillInterests": [11, 31, 51],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -1088,7 +1088,7 @@
       "dateOfBirth": "1987-01-01",
       "gender": "female",
       "registrationDate": "2026-01-01",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 40],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -1100,7 +1100,7 @@
       "dateOfBirth": "1979-02-02",
       "gender": "male",
       "registrationDate": "2025-02-02",
-      "skillInterests": [30, 31, 33],
+      "skillInterests": [43, 44, 48],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -1112,7 +1112,7 @@
       "dateOfBirth": "1989-03-03",
       "gender": "female",
       "registrationDate": "2025-03-03",
-      "skillInterests": [51, 53, 55],
+      "skillInterests": [22, 23, 28],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -1124,7 +1124,7 @@
       "dateOfBirth": "1970-04-04",
       "gender": "male",
       "registrationDate": "2025-04-04",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [19, 29, 49],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -1136,7 +1136,7 @@
       "dateOfBirth": "1980-05-05",
       "gender": "female",
       "registrationDate": "2025-05-05",
-      "skillInterests": [22, 25, 26],
+      "skillInterests": [36, 37, 51],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -1148,7 +1148,7 @@
       "dateOfBirth": "1975-06-06",
       "gender": "male",
       "registrationDate": "2025-06-06",
-      "skillInterests": [20, 21, 29],
+      "skillInterests": [1, 3, 6],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -1160,7 +1160,7 @@
       "dateOfBirth": "1984-07-07",
       "gender": "female",
       "registrationDate": "2025-07-07",
-      "skillInterests": [30, 31, 33],
+      "skillInterests": [36, 37, 40],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -1172,7 +1172,7 @@
       "dateOfBirth": "1990-08-08",
       "gender": "male",
       "registrationDate": "2025-08-08",
-      "skillInterests": [43, 44, 48],
+      "skillInterests": [12, 22, 42],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -1184,7 +1184,7 @@
       "dateOfBirth": "1986-09-09",
       "gender": "female",
       "registrationDate": "2025-09-09",
-      "skillInterests": [22, 23, 28],
+      "skillInterests": [36, 37, 55],
       "passwordHash": "ПАРОЛЬ"
     },
     {
@@ -1196,7 +1196,7 @@
       "dateOfBirth": "1982-10-10",
       "gender": "male",
       "registrationDate": "2025-10-10",
-      "skillInterests": [16, 17, 20],
+      "skillInterests": [43, 44, 48],
       "passwordHash": "ПАРОЛЬ"
     }
   ]
