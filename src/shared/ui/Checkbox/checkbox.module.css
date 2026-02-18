@@ -5,11 +5,10 @@
 }
 
 .content {
-  font-family: var(--font-family-body);
+  font-family: var(--font-family-base, 'Roboto');
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-regular);
   color: var(--text-color, #253017);
-  letter-spacing: 0.079em;
 }
 
 .clickArea {

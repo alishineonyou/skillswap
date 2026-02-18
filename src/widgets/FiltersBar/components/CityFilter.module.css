@@ -1,26 +1,16 @@
 /* CityFilter.module.css */
-.container {
-  width: 100%;
-}
+
+/* Убираем container, так как в CategoryFilter его нет */
 
 .cityRow {
   width: 100%;
-  margin-bottom: 0.5rem;
+  /* Убираем margin-bottom - он будет управляться через gap в CheckboxGroup */
 }
 
-.cityRow:last-child {
-  margin-bottom: 0;
-}
-
-/* Чекбокс города (наследуем базовые стили из UI) */
-.cityRow :global(.checkbox) {
-  /* Используем глобальные стили чекбокса */
-}
-
+/* Контейнер для скрытых городов с анимацией */
 .extraCitiesWrapper {
   display: grid;
   grid-template-rows: 0fr;
-  margin-top: 0.5rem;
   transition: grid-template-rows 0.15s ease;
 }
 
@@ -28,23 +18,23 @@
   grid-template-rows: 1fr;
 }
 
+/* Внутренний контейнер для анимации */
 .extraCitiesInner {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.75em; /* Используем em как в CategoryFilter */
   overflow: hidden;
+  /* Убираем margin-top */
 }
 
+/* Стили кнопки "Все города"/"Свернуть" - полностью как в CategoryFilter */
 .showAllButton {
-  display: inline-flex;
   gap: 0.25rem;
-  align-items: center;
   width: auto;
   padding: 0;
-  margin-top: 0.75rem;
+  margin-top: 0.15rem;
   margin-left: 0.05rem;
   color: var(--color-input-caret);
-  cursor: pointer;
   background: none;
   border: none;
 }
@@ -54,12 +44,13 @@
   outline-offset: 2px;
 }
 
+/* Текст кнопки - точно как в CategoryFilter */
 .showAllButtonText {
-  font-size: 0.875rem;
   line-height: 1.5;
   letter-spacing: 0.08em;
 }
 
+/* Иконка шеврона - точно как в CategoryFilter */
 .showAllChevron {
   flex-shrink: 0;
   width: 1.5rem;
@@ -68,14 +59,8 @@
   transition: transform 0.15s ease;
 }
 
-.showAllChevronExpanded {
+.showAllChevron.showAllChevronExpanded {
   transform: rotate(180deg);
 }
 
-/* Для пустого состояния или загрузки */
-.loadingState,
-.emptyState {
-  padding: 1rem 0;
-  font-size: 0.875rem;
-  color: var(--color-text-secondary);
-}
+/* Убираем все лишнее: hover эффекты, loadingState, emptyState, медиа-запросы */
