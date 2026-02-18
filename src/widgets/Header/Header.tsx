@@ -7,9 +7,9 @@ import styles from './Header.module.css';
 import { useNavigate } from 'react-router-dom';
 
 
-const Header = () => {
-  const navigate = useNavigate();
 
+export const Header = () => {
+  const navigate = useNavigate();
 
   return (
     <header className={styles.header}>
@@ -39,15 +39,20 @@ const Header = () => {
 
         <div className={styles.input}>
             <SearchInput/>
-          </div>
+        </div>
         
-        <button className={styles.moonButton}>
+        
+        {/* Кнопка смены темы */}
+        <button 
+          className={styles.moonButton}
+          >
           <img 
           src="/src/assets/moon.svg" 
           alt="Переключить тему" 
           />
         </button>
 
+        {/* Кнопки входа/регистрации */}
         <div className={styles.authButtons}>
           <Button 
           variant="secondary" 
@@ -69,4 +74,3 @@ const Header = () => {
   );
 };
 
-export default Header;
