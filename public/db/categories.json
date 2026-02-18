@@ -47,12 +47,6 @@
       "name": "Спорт и активный отдых",
       "color": "var(--color-tag-sport)",
       "icon": "sport"
-    },
-    {
-      "id": 9,
-      "name": "Финансы и инвестиции",
-      "color": "var(--color-tag-finance)",
-      "icon": "finance"
     }
   ],
   "subcategories": [
@@ -308,7 +302,7 @@
     },
     {
       "id": 51,
-      "name": "Фитнес и силовые тренировки",
+      "name": "Фитнес",
       "categoryId": 8
     },
     {
@@ -345,46 +339,6 @@
       "id": 58,
       "name": "Зимние виды спорта",
       "categoryId": 8
-    },
-    {
-      "id": 59,
-      "name": "Личные финансы и бюджет",
-      "categoryId": 9
-    },
-    {
-      "id": 60,
-      "name": "Инвестиции в акции",
-      "categoryId": 9
-    },
-    {
-      "id": 61,
-      "name": "Криптовалюта и блокчейн",
-      "categoryId": 9
-    },
-    {
-      "id": 62,
-      "name": "Недвижимость",
-      "categoryId": 9
-    },
-    {
-      "id": 63,
-      "name": "Налоги и бухгалтерия",
-      "categoryId": 9
-    },
-    {
-      "id": 64,
-      "name": "Финансовая независимость",
-      "categoryId": 9
-    },
-    {
-      "id": 65,
-      "name": "Пассивный доход",
-      "categoryId": 9
-    },
-    {
-      "id": 66,
-      "name": "Трейдинг",
-      "categoryId": 9
     }
   ]
 }
