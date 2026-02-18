@@ -7,7 +7,9 @@
 }
 
 .title {
-    font-size: 24px;
+    font-family: var(--font-family-heading, 'Jost');
+    font-size: var(--heading-h2-font-size, 24px);
+    font-weight: var(--font-weight-medium, 500);
 }
 
 .top {

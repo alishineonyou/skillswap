@@ -17,9 +17,9 @@ function FiltersBar() {
   return (
     <aside className={styles.sidebar}>
       <div className={styles.top}>
-        <h4 className={styles.title}>
+        <h2 className={styles.title}>
           Фильтры {hasActiveFilters && <span>({selectedFiltersCount})</span>}
-        </h4>
+        </h2>
         
         {/* ✅ Кнопка показывается только если есть активные фильтры */}
         {hasActiveFilters && (
