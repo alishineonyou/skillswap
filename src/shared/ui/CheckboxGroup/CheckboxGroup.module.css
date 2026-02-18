@@ -8,7 +8,7 @@
 
 .label {
   margin-bottom: 0.9em;
-  font-family: var(--font-family-heading);
+  font-family: var(--font-family-heading, 'Jost');
   font-size: var(--heading-h3-font-size, 20px);
   font-weight: var(--font-weight-medium, 500);
   line-height: var(--heading-h3-line-height, 24px);
@@ -36,7 +36,7 @@
 .options {
   display: flex;
   flex-direction: column;
-  gap: 0.6em;
+  gap: 12px;
   margin-left: 0.15rem;
 }
 

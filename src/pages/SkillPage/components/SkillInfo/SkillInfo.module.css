@@ -1,0 +1,29 @@
+.content {
+  display: grid;
+  margin: 32px 52px 40px;
+}
+.info {
+  display: grid;
+  align-items: center;
+  width: 399px;
+}
+
+.category {
+  margin: 4px 0 20px;
+  font-size: var(--caption-font-size, 12px);
+  font-weight: var(--font-weight-regular, 400);
+  line-height: var(--caption-line-height, 16px);
+  color: var(--color-input-border, #69735d);
+}
+
+.description {
+  margin: 0 0 28px;
+  font-weight: var(--font-weight-regular, 400);
+  line-height: var( --body-line-height, 24px);
+}
+.icon {
+    display: flex;
+    gap: 16px;
+    margin: 0 0 24px;
+    justify-content: end;
+}

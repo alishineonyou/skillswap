@@ -2,60 +2,88 @@ import { Logo } from '@shared/ui/Logo';
 import styles from './Footer.module.css';
 import { Link } from '@shared/ui/Link';
 
-// Получаем текущий год
-const currentYear = new Date().getFullYear();
+interface FooterProps {
+  copyrightText?: string; 
+  showLogo?: boolean;     
+}
 
-export const Footer = () => {
+// Данные для колонок ссылок
+const navColumns: { 
+  title: string; 
+  items: { label: string; to: string; external?: boolean }[];
+}[] = [
+  {
+    title: '1 колонка',
+    items: [
+      { label: 'О проекте', to: '/about' },
+      { label: 'Все навыки', to: '/skills' },
+    ],
+  },
+  {
+    title: '2 колонка',
+    items: [
+      { label: 'Контакты', to: '/contacts' },
+      { label: 'Блог', to: '/blog' },
+    ],
+  },
+  {
+    title: '3 колонка',
+    items: [
+      { label: 'Политика конфиденциальности', to: '/', external: true },
+      { label: 'Пользовательское соглашение', to: '/', external: true },
+    ],
+  },
+];
+
+export const Footer = ({
+  copyrightText = `Skillswap – ${new Date().getFullYear()}`,
+  showLogo = true,
+}: FooterProps) => {
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} role="contentinfo">
       <div className={styles.container}>
         {/* Блок с лого и копирайтом */}
         <div className={styles.logoSection}>
-          <Logo isLink={false} />
-          <span className={styles.copyright}>Skillswap – {currentYear}</span>
+          {showLogo && <Logo isLink={true} />}
+          <span
+            className={styles.copyright}
+            aria-label={`© ${copyrightText}`}
+          >
+            {copyrightText}
+          </span>
         </div>
 
         {/* Блок с навигацией */}
-        <div className={styles.navSection}>
-            <div className={styles.column}>
-              <li>
-                <Link 
-                to="/about"
-                className={styles.navLink}
-                >О проекте</Link>
-              </li>
-              <li>
-                <Link 
-                to="/skills" 
-                className={styles.navLink}
-                >Все навыки</Link>
-              </li>
-            </div>
-
-            <div className={styles.column}>
-              <li>
-                <Link 
-                to="/contacts"
-                className={styles.navLink}
-                >Контакты</Link>
-              </li>
-              <li>
-                <Link to="/blog" className={styles.navLink}>Блог</Link>
-              </li>
-            </div>
-
-            <div className={styles.column}>
-              <li>
-                <a href="#" className={styles.navLink}>Политика конфиденциальности</a>
-              </li>
-              <li>
-                <a href="#" className={styles.navLink}>Пользовательское соглашение</a>
-              </li>
-            </div>
-        </div>
+        <nav aria-label="Нижняя навигация" className={styles.navSection}>
+          {navColumns.map((column, colIndex) => (
+            <ul key={colIndex} className={styles.column}>
+              {column.items.map((item) => (
+                <li key={item.to}>
+                  {item.external ? (
+                    <a
+                      href={item.to}
+                      className={styles.navLink}
+                      aria-label={item.label}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <Link
+                      to={item.to}
+                      className={styles.navLink}
+                      aria-label={item.label}
+                    >
+                      {item.label}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ))}
+        </nav>
       </div>
     </footer>
   );
 };
-
-export default Footer;

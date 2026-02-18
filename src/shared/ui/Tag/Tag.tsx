@@ -8,6 +8,8 @@ export type TagVariant =
   | 'education'     // Образование и развитие
   | 'home'          // Дом и уют
   | 'health'        // Здоровье и лайфстайл
+  | 'tech'        // IT 
+  | 'sport'         // спорт
   | 'overflow'      // +N индикатор
   | 'default';      // Серый по умолчанию
 
