@@ -151,7 +151,8 @@ export const Dropdown: React.FC<DropdownProps> = ({
         aria-haspopup="listbox"
         aria-labelledby={label ? name : undefined}
         id={name}
-        aria-description={isOpen ? "Закрыть список" : "Открыть список"}
+        aria-label={isOpen ? "Закрыть список" : "Открыть список"}
+        aria-disabled={disabled}
       >
         {getDisplayText()}
         <ChevronIcon aria-hidden="true"/> 
