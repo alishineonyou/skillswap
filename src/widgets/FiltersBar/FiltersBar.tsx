@@ -12,20 +12,25 @@ import cross from '@/assets/cross.svg'
 function FiltersBar() {
   const dispatch = useAppDispatch();
   const selectedFiltersCount = useAppSelector(selectActiveFiltersCount);
+  const hasActiveFilters = selectedFiltersCount > 0;
 
   return (
     <aside className={styles.sidebar}>
       <div className={styles.top}>
         <h4 className={styles.title}>
-          Фильтры {selectedFiltersCount > 0 && <span>({selectedFiltersCount})</span>}
+          Фильтры {hasActiveFilters && <span>({selectedFiltersCount})</span>}
         </h4>
-        <Button
-          endIcon={<img src={cross} alt={cross} />}
-          variant="text"
-          onClick={() => dispatch(resetFilters())}
-        >
-          Сбросить фильтры
-        </Button>
+        
+        {/* ✅ Кнопка показывается только если есть активные фильтры */}
+        {hasActiveFilters && (
+          <Button
+            endIcon={<img src={cross} alt="" aria-hidden="true" />}
+            variant="text"
+            onClick={() => dispatch(resetFilters())}
+          >
+            Сбросить фильтры
+          </Button>
+        )}
       </div>
 
       <div className={styles.filters}>
