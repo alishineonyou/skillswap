@@ -3,7 +3,7 @@ import { Layout } from '@/pages/Layout/Layout';
 import { AuthLayout } from '@/pages/Layout/AuthLayout';
 //import { PrivateRoute } from './PrivateRoute';
 
-import MainPage from '@/pages/MainPage';
+import { MainPage } from '@/pages/MainPage/MainPage';
 import LoginPage from '@/pages/LoginPage';
 import RegisterPage from '@/pages/RegisterPage';
 import ProfilePage from '@/pages/ProfilePage';

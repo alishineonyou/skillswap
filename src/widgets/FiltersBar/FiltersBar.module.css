@@ -7,7 +7,9 @@
 }
 
 .title {
-    font-size: 24px;
+    font-family: var(--font-family-heading, 'Jost');
+    font-size: var(--heading-h2-font-size, 24px);
+    font-weight: var(--font-weight-medium, 500);
 }
 
 .top {
@@ -23,3 +25,12 @@
     gap: 32px;
 }
 
+.clean {
+  font-family: var(--font-family-base, 'Roboto');
+  font-size: var(--font-size-sm, 16px);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-input-caret, #508826);
+  letter-spacing: 0.32px;
+  display: flex;
+  gap: 4px;
+}

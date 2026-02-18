@@ -7,25 +7,31 @@ import { useAppDispatch, useAppSelector } from '@/app/store/hooks.ts';
 import { selectActiveFiltersCount } from '@/features/filters/selectors.ts';
 import { Button } from '@shared/ui';
 import { resetFilters } from '@/features/filters/slice.ts';
-import cross from '@/assets/cross.svg'
+import crossGreen from '@/assets/cross-green.svg'
 
 function FiltersBar() {
   const dispatch = useAppDispatch();
   const selectedFiltersCount = useAppSelector(selectActiveFiltersCount);
+  const hasActiveFilters = selectedFiltersCount > 0;
 
   return (
     <aside className={styles.sidebar}>
       <div className={styles.top}>
-        <h4 className={styles.title}>
-          Фильтры {selectedFiltersCount > 0 && <span>({selectedFiltersCount})</span>}
-        </h4>
-        <Button
-          endIcon={<img src={cross} alt={cross} />}
-          variant="text"
-          onClick={() => dispatch(resetFilters())}
-        >
-          Сбросить фильтры
-        </Button>
+        <h2 className={styles.title}>
+          Фильтры {hasActiveFilters && <span>({selectedFiltersCount})</span>}
+        </h2>
+        
+        {/* ✅ Кнопка показывается только если есть активные фильтры */}
+        {hasActiveFilters && (
+          <Button
+            className={styles.clean}
+            endIcon={<img src={crossGreen} alt="" aria-hidden="true" />}
+            variant="text"
+            onClick={() => dispatch(resetFilters())}
+          >
+            Сбросить
+          </Button>
+        )}
       </div>
 
       <div className={styles.filters}>

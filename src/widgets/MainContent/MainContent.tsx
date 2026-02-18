@@ -16,6 +16,7 @@ import {
 } from '@/features/skills/selectors.ts';
 
 const USERS_SECTION_LIMIT = 3;
+const RECOMMENDED_SECTION_LIMIT = 9;
 
 export const MainContent = () => {
   const dispatch = useAppDispatch();
@@ -30,34 +31,41 @@ export const MainContent = () => {
   const skillsStatus = useAppSelector(selectSkillsStatus);
   const skillsError = useAppSelector(selectSkillsError);
 
-  const popularSkills = useAppSelector((state) => selectPopularSkills(state)).map((s) => s.id);
-  const newSkills = useAppSelector((state) => selectNewSkills(state)).map((s) => s.id);
-  const recommendedSkills = useAppSelector((state) => selectRecommendedSkills(state)).map(
-    (s) => s.id
-  );
+  const popularSkills = useAppSelector(selectPopularSkills).map((s) => s.id);
+  const newSkills = useAppSelector(selectNewSkills).map((s) => s.id);
+  const recommendedSkills = useAppSelector(selectRecommendedSkills).map((s) => s.id);
+  
   const sections = [
     {
       key: 'popular' as const,
       title: 'Популярное',
       skillIds: popularSkills,
       variant: 'preview' as const,
+      limit: USERS_SECTION_LIMIT,
     },
     {
       key: 'new' as const,
       title: 'Новое',
       skillIds: newSkills,
       variant: 'preview' as const,
+      limit: USERS_SECTION_LIMIT,
     },
     {
       key: 'recommended' as const,
       title: 'Рекомендуем',
       skillIds: recommendedSkills,
       variant: 'full' as const,
+      limit: RECOMMENDED_SECTION_LIMIT,
     },
   ];
+
   const sectionsToRender = selectedSection
     ? sections.filter((section) => section.key === selectedSection)
     : sections;
+
+  const handleBackToMain = () => {
+    setSelectedSection(null);
+  };
 
   useEffect(
     () => () => {
@@ -65,6 +73,7 @@ export const MainContent = () => {
     },
     [dispatch]
   );
+  
   useEffect(() => {
     if (mode === 'single') {
       setSelectedSection(null);
@@ -109,20 +118,24 @@ export const MainContent = () => {
           <ul className={styles.sectionList}>
             {sectionsToRender.map((section) => {
               const isSelected = selectedSection === section.key;
+              const isRecommended = section.key === 'recommended';
 
               return (
                 <li key={section.key} className={styles.sectionListItem}>
                   <SectionHeader
                     title={section.title}
                     className={styles.sectionHeader}
-                    showAction={!selectedSection}
-                    actionLabel={'Смотреть все'}
+                    showAction={!isRecommended && !isSelected}
+                    actionLabel="Смотреть все"
                     onActionClick={() => setSelectedSection(section.key)}
+                    isBackMode={isSelected && !isRecommended}
+                    onBackClick={handleBackToMain}
                   />
                   <SectionGrid
                     skillIds={section.skillIds}
                     variant={isSelected ? 'full' : section.variant}
-                    limit={isSelected ? undefined : USERS_SECTION_LIMIT}
+                    // Для выбранной секции показываем всё, иначе - лимит
+                    limit={isSelected ? undefined : section.limit}
                   />
                 </li>
               );

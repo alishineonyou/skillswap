@@ -25,16 +25,28 @@
       "icon": "book"
     },
     {
+      "id": 5,
+      "name": "Здоровье и лайфстайл",
+      "color": "var(--color-tag-health)",
+      "icon": "lifestyle"
+    },
+    {
       "id": 6,
       "name": "Дом и уют",
       "color": "var(--color-tag-home)",
       "icon": "home"
     },
     {
-      "id": 5,
-      "name": "Здоровье и лайфстайл",
-      "color": "var(--color-tag-health)",
-      "icon": "lifestyle"
+      "id": 7,
+      "name": "IT и технологии",
+      "color": "var(--color-tag-tech)",
+      "icon": "computer"
+    },
+    {
+      "id": 8,
+      "name": "Спорт и активный отдых",
+      "color": "var(--color-tag-sport)",
+      "icon": "sport"
     }
   ],
   "subcategories": [
@@ -110,7 +122,7 @@
     },
     {
       "id": 15,
-      "name": "Подготовка к экзаменам (IELTS, TOEFL)",
+      "name": "Подготовка к экзаменам",
       "categoryId": 3
     },
     {
@@ -247,6 +259,86 @@
       "id": 42,
       "name": "Баланс жизни и работы",
       "categoryId": 5
+    },
+    {
+      "id": 43,
+      "name": "Веб-разработка",
+      "categoryId": 7
+    },
+    {
+      "id": 44,
+      "name": "Мобильная разработка",
+      "categoryId": 7
+    },
+    {
+      "id": 45,
+      "name": "Data Science",
+      "categoryId": 7
+    },
+    {
+      "id": 46,
+      "name": "Кибербезопасность",
+      "categoryId": 7
+    },
+    {
+      "id": 47,
+      "name": "DevOps",
+      "categoryId": 7
+    },
+    {
+      "id": 48,
+      "name": "UI/UX дизайн",
+      "categoryId": 7
+    },
+    {
+      "id": 49,
+      "name": "Тестирование (QA)",
+      "categoryId": 7
+    },
+    {
+      "id": 50,
+      "name": "1С",
+      "categoryId": 7
+    },
+    {
+      "id": 51,
+      "name": "Фитнес",
+      "categoryId": 8
+    },
+    {
+      "id": 52,
+      "name": "Бег и триатлон",
+      "categoryId": 8
+    },
+    {
+      "id": 53,
+      "name": "Командные виды спорта",
+      "categoryId": 8
+    },
+    {
+      "id": 54,
+      "name": "Боевые искусства",
+      "categoryId": 8
+    },
+    {
+      "id": 55,
+      "name": "Танцы",
+      "categoryId": 8
+    },
+    {
+      "id": 56,
+      "name": "Экстремальный спорт",
+      "categoryId": 8
+    },
+    {
+      "id": 57,
+      "name": "Плавание",
+      "categoryId": 8
+    },
+    {
+      "id": 58,
+      "name": "Зимние виды спорта",
+      "categoryId": 8
     }
   ]
 }
