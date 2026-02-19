@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom';
-import SkillGallery from './SkillPage/components/SkillGallery';
-import skillsData from '../../public/db/skills.json';
+import SkillGallery from './components/SkillGallery';
+import skillsData from '../../../public/db/skills.json';
 
 const SkillPage = () => {
   const { id } = useParams<{ id: string }>();
