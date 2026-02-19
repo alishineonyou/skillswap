@@ -1,8 +1,10 @@
+// src/widgets/Header/Header.tsx
 import { Logo } from '@/shared/ui/Logo';
 import { Button } from '@/shared/ui/Button';
 import { SearchInput } from './components/SearchInput';
 // import { SkillDropMenu } from './components/SkillDropMenu';
 import { Link } from '@/shared/ui/Link';
+import { SkillsDropdownMenu } from './components/SkillsDropdownMenu'; 
 import styles from './Header.module.css';
 import { useNavigate } from 'react-router-dom';
 
@@ -15,6 +17,7 @@ export const Header = () => {
     <header className={styles.header}>
       <nav className={styles.nav}>
         <Logo isLink={true} />
+        
         <ul className={styles.navList}>
           <li>
             <Link 

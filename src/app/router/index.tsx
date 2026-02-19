@@ -13,6 +13,7 @@ import { NotFoundPage } from '@/pages/NotFoundPage';
 import { ServerErrorPage } from '@/pages/ServerErrorPage';
 import { AboutPage } from '@/pages/AboutPage';
 
+
 export const AppRouter = () => {
   return (
     <Routes>

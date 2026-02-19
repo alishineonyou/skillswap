@@ -4,7 +4,7 @@ import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import { resetFilters } from '@/features/filters/slice';
 import { selectSkillsError, selectSkillsStatus } from '@/features/skills/slice';
 import { selectUsersError, selectUsersStatus } from '@/features/users/slice';
-import { selectDistinctFilteredUsersForExport, UsersSection } from '@/features/users/selectors';
+import { UsersSection } from '@/features/users/selectors';
 import { SectionGrid } from '@widgets/MainContent/components/SectionGrid';
 import { SectionHeader } from '@widgets/MainContent/components/SectionHeader';
 import { useSidebarMode } from '@widgets/MainContent/hooks/useSidebarMode';
@@ -13,6 +13,7 @@ import {
   selectNewSkills,
   selectPopularSkills,
   selectRecommendedSkills,
+  selectFilteredSkillIds  
 } from '@/features/skills/selectors.ts';
 
 const USERS_SECTION_LIMIT = 3;
@@ -25,7 +26,7 @@ export const MainContent = () => {
 
   const users = useAppSelector((state) => state.users.items);
   const skills = useAppSelector((state) => state.skills.items);
-  const filteredUsers = useAppSelector(selectDistinctFilteredUsersForExport).map((u) => u.id);
+  const filteredSkillIds = useAppSelector(selectFilteredSkillIds);
   const usersStatus = useAppSelector(selectUsersStatus);
   const usersError = useAppSelector(selectUsersError);
   const skillsStatus = useAppSelector(selectSkillsStatus);
@@ -104,13 +105,13 @@ export const MainContent = () => {
             }}
           />
 
-          {filteredUsers.length === 0 ? (
+          {filteredSkillIds.length === 0 ? (  // ✅ Используем filteredSkillIds!
             <EmptyState
               title="Ничего не найдено"
               description="Попробуйте изменить фильтры или поисковый запрос."
             />
           ) : (
-            <SectionGrid skillIds={filteredUsers} />
+            <SectionGrid skillIds={filteredSkillIds} />  // ✅ Передаем filteredSkillIds!
           )}
         </>
       ) : (

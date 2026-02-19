@@ -52,7 +52,6 @@
 }
 
 .primary {
-  width: 284px;
   color: var(--text-color, #253017);
   background-color: var(--color-accent, #abd27a);
 }
