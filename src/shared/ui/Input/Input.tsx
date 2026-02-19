@@ -182,20 +182,18 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
         </div>
       </div>
 
-      {(helper || isError) && (
-        <p
-          id={`${inputId}-helper`}
-          className={[
-            styles.inputHelper,
-            isError ? styles.helperError : '',
-            isSuccess ? styles.helperSuccess : '',
-          ]
-            .filter(Boolean)
-            .join(' ')}
-        >
-          {helper}
-        </p>
-      )}
+      <p
+        id={helper ? `${inputId}-helper` : undefined}
+        className={[
+          styles.inputHelper,
+          isError ? styles.helperError : '',
+          isSuccess ? styles.helperSuccess : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      >
+        {helper}
+      </p>
     </div>
   );
 });

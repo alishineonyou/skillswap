@@ -1,0 +1,49 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 1.17rem;
+}
+
+.social {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.socialButton {
+  flex-shrink: 0;
+  gap: 0.75rem;
+  justify-content: center;
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-sm);
+  border-color: var(--color-input-border);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-button-muted);
+}
+
+.dividerText {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.1em;
+  color: var(--text-color);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.82rem;
+}
