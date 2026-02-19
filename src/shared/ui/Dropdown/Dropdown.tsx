@@ -179,19 +179,17 @@ export const Dropdown: React.FC<DropdownProps> = ({
                   checked={selectedValues.includes(option.value)}
                   onChange={() => toggleValue(option.value)}
                   value={option.value}
-                  
+                  label={option.label} 
                 />
               ) : (
                 <Checkbox
                   checked={selectedValues.includes(option.value)}
                   onChange={() => toggleValue(option.value)}
                   disabled={option.disabled}
-          
+                  label={option.label} 
                 />
               )}
-               {/* У Checkbox нет пропса label, а у Radio - есть. 
-               поэтому вывела вне компонентов*/}
-              {option.label}
+
             </div>
           ))}
         </div>
