@@ -211,3 +211,28 @@ export const selectFilteredSkillsCount = createSelector(
   [selectFilteredSkillIds],
   (ids) => ids.length
 );
+
+// Тип сортировки
+export type SortType = 'new' | 'popular' | 'default';
+
+// Селектор для отсортированных навыков
+export const selectSortedSkillIds = createSelector(
+  [selectFilteredSkillIds, (state: RootState, sortType: SortType) => sortType, selectSkills],
+  (filteredIds, sortType, allSkills) => {
+    if (sortType === 'default') return filteredIds;
+    
+    const skillsToSort = allSkills.filter(skill => filteredIds.includes(skill.id));
+    
+    const sorted = [...skillsToSort].sort((a, b) => {
+      if (sortType === 'new') {
+        return b.id - a.id; // По ID (чем больше ID, тем новее)
+      }
+      if (sortType === 'popular') {
+        return b.likes.length - a.likes.length; // По количеству лайков
+      }
+      return 0;
+    });
+    
+    return sorted.map(skill => skill.id);
+  }
+);
