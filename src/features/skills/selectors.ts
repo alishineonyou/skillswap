@@ -112,28 +112,15 @@ export const selectRecommendedSkills = createSelector(
 
 
 export const selectFilteredSkillIds = createSelector(
-  [selectSkills,  selectUsers, selectSearch,  selectGender, selectSelectedCityIds, selectSelectedCategoryIds, selectSubcategories],
-    (skills, users, search, gender, cityIds, selectedCategoryIds, subcategories) => {
-    // 🔍 ЛОГ ДЛЯ ОТЛАДКИ
-    if (selectedCategoryIds.includes(1)) {
-      console.log('🔍 Категория 1 выбрана!');
-      
-      // Все подкатегории для категории 1
-      const subIdsForCat1 = subcategories
-        .filter(sub => sub.categoryId === 1)
-        .map(sub => sub.id);
-      console.log('📋 Подкатегории для категории 1:', subIdsForCat1);
-      
-      // Навыки, которые ссылаются на эти подкатегории
-      const skillsInCat1 = skills.filter(skill => 
-        subIdsForCat1.includes(skill.subcategoryId)
-      );
-      console.log('💡 Навыки в категории 1:', skillsInCat1.map(s => ({ id: s.id, name: s.name, subcategoryId: s.subcategoryId })));
-      
-      // Навыки, которые ссылаются прямо на категорию 1 (проблемные)
-      const skillsWithCat1 = skills.filter(skill => skill.subcategoryId === 1);
-      console.log('⚠️ Навыки с subcategoryId = 1 (прямая ссылка на категорию):', skillsWithCat1.map(s => s.id));
-    }
+  [selectSkills, selectUsers, selectSearch, selectGender, selectSelectedCityIds, selectSelectedCategoryIds, selectSubcategories],
+  (skills, users, search, gender, cityIds, selectedCategoryIds, subcategories) => {
+
+    console.log('🎯 ===== НАЧАЛО ФИЛЬТРАЦИИ =====');
+    console.log('1. Выбранные категории:', selectedCategoryIds);
+    
+    // Создаем карту подкатегорий
+    const subToCat = new Map(subcategories.map(s => [s.id, s.categoryId]));
+    console.log('2. Пример mapping:', Array.from(subToCat.entries()).slice(0, 5));
 
     // Фильтруем пользователей
     const filteredUserIds = users
@@ -142,30 +129,75 @@ export const selectFilteredSkillIds = createSelector(
         if (cityIds.length > 0 && !cityIds.includes(user.cityId)) return false;
         return true;
       })
-      .map(user => user.id);
+      .map(u => u.id);
+    
+    console.log('3. Отфильтровано пользователей:', filteredUserIds.length);
 
-    const filteredUserIdsSet = new Set(filteredUserIds);
     const query = search.trim().toLowerCase();
-    const selected = new Set(selectedCategoryIds);
-    const subToCat = new Map(subcategories.map((s) => [s.id, s.categoryId]));
+    const selectedSet = new Set(selectedCategoryIds);
 
-    const filtered = skills.filter((skill) => {
-      if (!filteredUserIdsSet.has(skill.userId)) return false;
+    // Типизируем результат анализа
+    type SkillAnalysis = {
+      id: number;
+      name: string;
+      userId: number;
+      subcategoryId: number;
+      userOk: boolean;
+      searchOk: boolean;
+      categoryOk: boolean;
+      categoryReason: string;
+      passed: boolean;
+    };
 
-      const matchesSearch =
-        query.length === 0 ||
-        skill.name.toLowerCase().includes(query) ||
+    // Анализируем каждый навык
+    const results: SkillAnalysis[] = skills.map(skill => {
+      const userOk = filteredUserIds.includes(skill.userId);
+      const searchOk = query.length === 0 || 
+        skill.name.toLowerCase().includes(query) || 
         skill.description.toLowerCase().includes(query);
+      
+      let categoryOk = true;
+      let categoryReason = 'нет фильтра';
+      
+      if (selectedSet.size > 0) {
+        const catId = subToCat.get(skill.subcategoryId);
+        categoryOk = selectedSet.has(skill.subcategoryId) || (catId != null && selectedSet.has(catId));
+        categoryReason = `subId=${skill.subcategoryId}, catId=${catId}, ${categoryOk ? '✅' : '❌'}`;
+      }
 
-      if (!matchesSearch) return false;
-
-      if (selected.size === 0) return true;
-
-      const categoryId = subToCat.get(skill.subcategoryId);
-      return selected.has(skill.subcategoryId) || (categoryId != null && selected.has(categoryId));
+      return {
+        id: skill.id,
+        name: skill.name.substring(0, 20),
+        userId: skill.userId,
+        subcategoryId: skill.subcategoryId,
+        userOk,
+        searchOk,
+        categoryOk,
+        categoryReason,
+        passed: userOk && searchOk && categoryOk
+      };
     });
 
-    return filtered.map((s) => s.id);
+    // Группировка по категориям
+    const byCategory = new Map<number | string, SkillAnalysis[]>();
+    results.forEach(r => {
+      const catId = subToCat.get(r.subcategoryId) || 'unknown';
+      if (!byCategory.has(catId)) byCategory.set(catId, []);
+      byCategory.get(catId)!.push(r);
+    });
+
+    console.log('4. Результаты по категориям:');
+    for (let [catId, items] of byCategory.entries()) {
+      const passed = items.filter((i: SkillAnalysis) => i.passed).length;
+      console.log(`   Категория ${catId}: ${passed}/${items.length} прошло`);
+    }
+
+    console.log('5. Первые 10 результатов подробно:');
+    results.slice(0, 10).forEach((r: SkillAnalysis) => {
+      console.log(`   Навык ${r.id}: ${r.name} | user=${r.userOk} | search=${r.searchOk} | cat=${r.categoryReason} | ${r.passed ? '✅' : '❌'}`);
+    });
+
+    return results.filter(r => r.passed).map(r => r.id);
   }
 );
 
