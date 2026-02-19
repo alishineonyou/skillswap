@@ -1,18 +1,21 @@
-export interface StepOneData {
+export interface Step1Data {
   email: string;
   password: string;
 }
 
-export interface StepTwoData {
-  avatar?: File;
+export interface Step2Data {
+  avatarSeed?: string | null;  
   name: string;
   dateOfBirth?: string;
-  gender?: string;
+  gender?: 'male' | 'female' | 'other';
   cityId?: number;
-  skillInterests: Array<{ categoryId: number; subcategoryIds: number[] }>;
+  skillInterests: Array<{ 
+    categoryId: number; 
+    subcategoryIds: number[] 
+  }>;
 }
 
-export interface StepThreeData {
+export interface Step3Data {
   teachSkill: {
     name: string;
     categoryId: number;
@@ -21,11 +24,12 @@ export interface StepThreeData {
     images: File[];
   };
 }
-export interface RegistrationStepsData extends StepOneData, StepTwoData, StepThreeData {}
+
+export interface RegistrationData extends Step1Data, Step2Data, Step3Data {}
 
 export interface StepProps {
-  data: RegistrationStepsData;
-  onUpdate: (data: RegistrationStepsData) => void;
-  onNext?: () => void;
-  onBack?: () => void;
+  data: RegistrationData;
+  onUpdate: (data: Partial<RegistrationData>) => void;
+  onNext: () => void;
+  onBack: () => void;
 }

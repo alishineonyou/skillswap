@@ -5,8 +5,9 @@ export interface RegistrationData {
   // Шаг 1: Email и пароль
   email: string;
   password: string;
+  
   // Шаг 2: Профиль и интересы
-  avatar?: File;
+  avatarSeed?: string | null;  
   name: string;
   dateOfBirth?: string;
   gender?: 'male' | 'female' | 'other';
@@ -15,6 +16,7 @@ export interface RegistrationData {
     categoryId: EntityId;
     subcategoryIds: EntityId[];
   }>;
+  
   // Шаг 3: Навык пользователя (чему может научить)
   teachSkill: {
     name: string;
@@ -24,16 +26,18 @@ export interface RegistrationData {
     images: File[];
   };
 }
+
 export type Step1Data = Pick<RegistrationData, 'email' | 'password'>;
-export type Step2Data = Pick<RegistrationData, 'avatar' | 'name' | 'dateOfBirth' | 'gender' |
-  'cityId' | 'skillInterests'>;
+export type Step2Data = Pick<RegistrationData, 'avatarSeed' | 'name' | 'dateOfBirth' | 'gender' | 'cityId' | 'skillInterests'>;
 export type Step3Data = Pick<RegistrationData, 'teachSkill'>;
+
 export interface StepProps {
-  data: Partial<RegistrationData>;
+  data: RegistrationData;
   onUpdate: (data: Partial<RegistrationData>) => void;
   onNext: () => void;
   onBack?: () => void;
 }
+
 interface UseRegistrationReturn {
   currentStep: number;
   data: RegistrationData;
@@ -44,10 +48,13 @@ interface UseRegistrationReturn {
   resetData: () => void;
   isStepValid: () => boolean;
 }
+
 const TOTAL_STEPS = 3;
+
 const initialData: RegistrationData = {
   email: '',
   password: '',
+  avatarSeed: null,  
   name: '',
   skillInterests: [],
   teachSkill: {
@@ -58,29 +65,36 @@ const initialData: RegistrationData = {
     images: [],
   },
 };
+
 export const useRegistration = (): UseRegistrationReturn => {
   const [currentStep, setCurrentStep] = useState<number>(1);
   const [data, setData] = useState<RegistrationData>(initialData);
+
   const nextStep = useCallback(() => {
     setCurrentStep(prev => Math.min(prev + 1, TOTAL_STEPS));
   }, []);
+
   const prevStep = useCallback(() => {
     setCurrentStep(prev => Math.max(prev - 1, 1));
   }, []);
+
   const goToStep = useCallback((step: number) => {
     const targetStep = Math.max(1, Math.min(step, TOTAL_STEPS));
     setCurrentStep(targetStep);
   }, []);
+
   const updateData = useCallback((newData: Partial<RegistrationData>) => {
     setData(prevData => ({
       ...prevData,
       ...newData,
     }));
   }, []);
+
   const resetData = useCallback(() => {
     setData(initialData);
     setCurrentStep(1);
   }, []);
+
   const isStepValid = useCallback((): boolean => {
     switch (currentStep) {
       case 1:
@@ -94,6 +108,7 @@ export const useRegistration = (): UseRegistrationReturn => {
         return true;
     }
   }, [currentStep, data]);
+
   return {
     currentStep,
     data,
@@ -105,4 +120,5 @@ export const useRegistration = (): UseRegistrationReturn => {
     isStepValid,
   };
 };
+
 export default useRegistration;
