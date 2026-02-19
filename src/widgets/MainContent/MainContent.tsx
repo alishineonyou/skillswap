@@ -1,10 +1,12 @@
 import styles from './MainContent.module.css';
 import { useEffect, useState } from 'react';
-import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
-import { resetFilters } from '@/features/filters/slice';
+import { useAppSelector } from '@/app/store/hooks';
 import { selectSkillsError, selectSkillsStatus } from '@/features/skills/slice';
 import { selectUsersError, selectUsersStatus } from '@/features/users/slice';
-import { UsersSection } from '@/features/users/selectors';
+import {
+  selectFilteredUsers,
+  UsersSection,
+} from '@/features/users/selectors';
 import { SectionGrid } from '@widgets/MainContent/components/SectionGrid';
 import { SectionHeader } from '@widgets/MainContent/components/SectionHeader';
 import { useSidebarMode } from '@widgets/MainContent/hooks/useSidebarMode';
@@ -13,20 +15,18 @@ import {
   selectNewSkills,
   selectPopularSkills,
   selectRecommendedSkills,
-  selectFilteredSkillIds  
 } from '@/features/skills/selectors.ts';
 
 const USERS_SECTION_LIMIT = 3;
 const RECOMMENDED_SECTION_LIMIT = 9;
 
 export const MainContent = () => {
-  const dispatch = useAppDispatch();
   const [selectedSection, setSelectedSection] = useState<UsersSection | null>(null);
   const mode = useSidebarMode();
 
   const users = useAppSelector((state) => state.users.items);
   const skills = useAppSelector((state) => state.skills.items);
-  const filteredSkillIds = useAppSelector(selectFilteredSkillIds);
+  const filteredSkillIds = useAppSelector(selectFilteredUsers).map((u) => u.id);
   const usersStatus = useAppSelector(selectUsersStatus);
   const usersError = useAppSelector(selectUsersError);
   const skillsStatus = useAppSelector(selectSkillsStatus);
@@ -148,5 +148,3 @@ export const MainContent = () => {
     </section>
   );
 };
-
-export default MainContent;
