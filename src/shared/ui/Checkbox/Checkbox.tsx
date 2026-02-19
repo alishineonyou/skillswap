@@ -8,12 +8,14 @@ export type CheckboxVariant = 'category' | 'subcategory';
 export type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
   variant?: CheckboxVariant;
   indeterminate?: boolean;
+  label?: string; // добавлен пропс label
 };
 
 export const Checkbox = ({
   variant = 'subcategory',
   className,
   indeterminate = false,
+  label: labelText, // переименовали пропс в labelText
   children,
   ...props
 }: CheckboxProps) => {
