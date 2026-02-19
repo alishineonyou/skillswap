@@ -67,6 +67,20 @@ export const selectUserWantToLearnSkills = (userId: EntityId) =>
       .filter((item): item is Subcategory => item !== null);
   });
 
+/**
+ * Находит skillId пользователя (чему он может научить)
+ * Для режима "Хочу научиться" - когда у нас есть userId, но нужен skillId
+ */
+export const selectUserTeachSkillId = (userId: EntityId) =>
+  createSelector(
+    [selectSkills],
+    (skills) => {
+      const userSkill = skills.find(skill => skill.userId === userId);
+      return userSkill?.id ?? null;
+    }
+  );
+  
+  
 /** Все популярные навыки (для "Смотреть все") */
 export const selectAllPopularSkills = createSelector([selectSkills], (skills) =>
   [...skills].sort((a, b) => b.likes.length - a.likes.length)

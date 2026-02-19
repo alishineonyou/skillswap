@@ -4,11 +4,11 @@ import { MainContent } from '@widgets/MainContent';
 
 export const MainPage = () => {
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <aside className={styles.filters}>
         <FiltersBar />
       </aside>
       <MainContent />
-    </main>
+    </div>
   );
 };

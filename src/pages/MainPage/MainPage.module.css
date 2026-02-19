@@ -1,7 +1,7 @@
 .page {
     display: grid;
-    grid-template-columns: fit-content(324px) 1fr;
-    gap: 32px;
+    grid-template-columns: 324px 1fr;
+    gap: 24px;
     align-items: start;
 }
 

@@ -1,5 +1,5 @@
 import styles from './MainContent.module.css';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { useAppSelector } from '@/app/store/hooks';
 import { selectSkillsError, selectSkillsStatus } from '@/features/skills/slice';
 import { selectUsersError, selectUsersStatus } from '@/features/users/slice';
@@ -19,6 +19,7 @@ import {
   selectSortedSkillIds,
   SortType
 } from '@/features/skills/selectors.ts';
+import { selectSkillType } from '@/features/filters/selectors'; // ← ДОБАВИТЬ!
 
 const USERS_SECTION_LIMIT = 3;
 const RECOMMENDED_SECTION_LIMIT = 9;
@@ -30,8 +31,11 @@ export const MainContent = () => {
 
   const users = useAppSelector((state) => state.users.items);
   const skills = useAppSelector((state) => state.skills.items);
+  const skillType = useAppSelector(selectSkillType); // ← ДОБАВИТЬ!
+  
   const filteredSkillIds = useAppSelector(selectFilteredSkillIds);
   const sortedSkillIds = useAppSelector(state => selectSortedSkillIds(state, sortType));
+  const filteredUsers = useAppSelector(selectFilteredUsers); // ← ДОБАВИТЬ!
   
   const usersStatus = useAppSelector(selectUsersStatus);
   const usersError = useAppSelector(selectUsersError);
@@ -90,8 +94,22 @@ export const MainContent = () => {
     (usersStatus === 'loading' || skillsStatus === 'loading');
   const errorMessage = usersError ?? skillsError;
 
-  // Определяем, какие ID показывать (с учётом сортировки)
-  const displaySkillIds = sortType === 'default' ? filteredSkillIds : sortedSkillIds;
+  // ✅ ЛОГИКА ВЫБОРА ID В ЗАВИСИМОСТИ ОТ РЕЖИМА
+  const displaySkillIds = useMemo(() => {
+    if (skillType === 'learn') {
+      // Для режима "Хочу научиться" — показываем навыки пользователей,
+      // которые прошли фильтрацию по интересам
+      return filteredUsers
+        .map(user => {
+          // Находим первый навык пользователя (чем он может научить)
+          return skills.find(skill => skill.userId === user.id)?.id;
+        })
+        .filter((id): id is number => id !== undefined);
+    } else {
+      // Для режимов "teach" и "all" — используем стандартную фильтрацию навыков
+      return sortType === 'default' ? filteredSkillIds : sortedSkillIds;
+    }
+  }, [skillType, filteredUsers, skills, filteredSkillIds, sortedSkillIds, sortType]);
 
   return (
     <section className={styles.content}>

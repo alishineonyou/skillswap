@@ -15,7 +15,7 @@ function FiltersBar() {
   const hasActiveFilters = selectedFiltersCount > 0;
 
   return (
-    <aside className={styles.sidebar}>
+    <div className={styles.sidebar}>
       <div className={styles.top}>
         <h2 className={styles.title}>
           Фильтры {hasActiveFilters && <span>({selectedFiltersCount})</span>}
@@ -40,7 +40,7 @@ function FiltersBar() {
         <GenderFilter />
         <CityFilter />
       </div>
-    </aside>
+    </div>
   );
 }
 

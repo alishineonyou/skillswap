@@ -15,7 +15,7 @@ export interface SkillCardProps {
   onClick?: (skillId: EntityId) => void;
 }
 
-const MAX_VISIBLE_WANT_TO_LEARN = 3;
+const MAX_VISIBLE_WANT_TO_LEARN = 2;
 
 const categoryToTagVariant = (categoryId: EntityId | null): TagVariant => {
   if (categoryId === 1) {
