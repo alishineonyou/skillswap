@@ -4,6 +4,9 @@ import clsx from 'clsx';
 import { Button } from '@/shared/ui/Button'; 
 import styles from './Modal.module.css';
 
+const FOCUSABLE_SELECTOR =
+  'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
 export interface ModalProps {
   /** Открыта ли модалка */
   isOpen: boolean;
@@ -62,7 +65,6 @@ export const Modal = ({
 }: ModalProps) => {
   const modalRef = useRef<HTMLDivElement>(null);
   const previouslyFocusedElement = useRef<HTMLElement | null>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
 
   // Блокировка скролла и фокус на кнопку
   useEffect(() => {
@@ -71,13 +73,56 @@ export const Modal = ({
     previouslyFocusedElement.current = document.activeElement as HTMLElement;
     document.body.style.overflow = 'hidden';
 
-    // Фокус на кнопку при открытии
-    buttonRef.current?.focus();
+    // Фокус на кнопку при открытии (после отрисовки модалки)
+    const raf = requestAnimationFrame(() => {
+      const btn = modalRef.current?.querySelector<HTMLButtonElement>('button');
+      btn?.focus();
+    });
 
     return () => {
+      cancelAnimationFrame(raf);
       document.body.style.overflow = '';
       previouslyFocusedElement.current?.focus();
     };
+  }, [isOpen]);
+
+  // Focus-trap внутри модалки (Tab / Shift+Tab)
+  useEffect(() => {
+    if (!isOpen) return;
+    const root = modalRef.current;
+    if (!root) return;
+
+    const getFocusable = () =>
+      Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+        (el) => !el.hasAttribute('disabled') && el.tabIndex !== -1
+      );
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab') return;
+
+      const focusable = getFocusable();
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+
+      if (event.shiftKey) {
+        if (active === first || active == null || !root.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+        return;
+      }
+
+      if (active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    root.addEventListener('keydown', handleKeyDown);
+    return () => root.removeEventListener('keydown', handleKeyDown);
   }, [isOpen]);
 
   // Закрытие по Escape
