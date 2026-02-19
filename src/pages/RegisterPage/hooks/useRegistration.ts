@@ -1,107 +1,99 @@
-// src/pages/RegisterPage/hooks/useRegistration.ts
-
 import { useState, useCallback } from 'react';
+import type { EntityId } from '@/entities/base';
 
-// Типы для данных регистрации
 export interface RegistrationData {
-  // Шаг 1: Основная информация
-  email?: string;
-  password?: string;
-  confirmPassword?: string;
-  
-  // Шаг 2: Персональные данные
-  firstName?: string;
-  lastName?: string;
-  phone?: string;
-  birthDate?: string;
-  
-  // Шаг 3: Адрес
-  country?: string;
-  city?: string;
-  address?: string;
-  postalCode?: string;
-  
-  // Шаг 4: Дополнительная информация
-  agreeToTerms?: boolean;
-  newsletter?: boolean;
-  
-  // Разрешаем любые дополнительные поля
-  [key: string]: any;
+  // Шаг 1: Email и пароль
+  email: string;
+  password: string;
+  // Шаг 2: Профиль и интересы
+  avatar?: File;
+  name: string;
+  dateOfBirth?: string;
+  gender?: 'male' | 'female' | 'other';
+  cityId?: EntityId;
+  skillInterests: Array<{
+    categoryId: EntityId;
+    subcategoryIds: EntityId[];
+  }>;
+  // Шаг 3: Навык пользователя (чему может научить)
+  teachSkill: {
+    name: string;
+    categoryId: EntityId;
+    subcategoryId: EntityId;
+    description: string;
+    images: File[];
+  };
 }
-
+export type Step1Data = Pick<RegistrationData, 'email' | 'password'>;
+export type Step2Data = Pick<RegistrationData, 'avatar' | 'name' | 'dateOfBirth' | 'gender' |
+  'cityId' | 'skillInterests'>;
+export type Step3Data = Pick<RegistrationData, 'teachSkill'>;
+export interface StepProps {
+  data: Partial<RegistrationData>;
+  onUpdate: (data: Partial<RegistrationData>) => void;
+  onNext: () => void;
+  onBack?: () => void;
+}
 interface UseRegistrationReturn {
-  // Текущее состояние
   currentStep: number;
   data: RegistrationData;
-  
-  // Навигация
   nextStep: () => void;
   prevStep: () => void;
   goToStep: (step: number) => void;
-  
-  // Управление данными
   updateData: (newData: Partial<RegistrationData>) => void;
   resetData: () => void;
-  
-  // Валидация (опционально)
   isStepValid: () => boolean;
 }
-
-const TOTAL_STEPS = 4; // Общее количество шагов
-
-export const useRegistration = (initialData?: RegistrationData): UseRegistrationReturn => {
-  // Состояние текущего шага (начинаем с 1)
+const TOTAL_STEPS = 3;
+const initialData: RegistrationData = {
+  email: '',
+  password: '',
+  name: '',
+  skillInterests: [],
+  teachSkill: {
+    name: '',
+    categoryId: 0,
+    subcategoryId: 0,
+    description: '',
+    images: [],
+  },
+};
+export const useRegistration = (): UseRegistrationReturn => {
   const [currentStep, setCurrentStep] = useState<number>(1);
-  
-  // Состояние данных регистрации
-  const [data, setData] = useState<RegistrationData>(initialData || {});
-  
-  // Переход к следующему шагу
+  const [data, setData] = useState<RegistrationData>(initialData);
   const nextStep = useCallback(() => {
     setCurrentStep(prev => Math.min(prev + 1, TOTAL_STEPS));
   }, []);
-  
-  // Переход к предыдущему шагу
   const prevStep = useCallback(() => {
     setCurrentStep(prev => Math.max(prev - 1, 1));
   }, []);
-  
-  // Переход к конкретному шагу
   const goToStep = useCallback((step: number) => {
     const targetStep = Math.max(1, Math.min(step, TOTAL_STEPS));
     setCurrentStep(targetStep);
   }, []);
-  
-  // Обновление данных (мержит новые данные с существующими)
   const updateData = useCallback((newData: Partial<RegistrationData>) => {
     setData(prevData => ({
       ...prevData,
-      ...newData
+      ...newData,
     }));
   }, []);
-  
-  // Сброс всех данных
   const resetData = useCallback(() => {
-    setData({});
+    setData(initialData);
     setCurrentStep(1);
   }, []);
-  
-  // Простая валидация (можно расширить под конкретные нужды)
   const isStepValid = useCallback((): boolean => {
     switch (currentStep) {
       case 1:
-        return !!(data.email && data.password && data.confirmPassword);
+        return !!(data.email && data.password && data.password.length >= 8);
       case 2:
-        return !!(data.firstName && data.lastName && data.phone);
+        return !!(data.name && data.skillInterests.length > 0);
       case 3:
-        return !!(data.country && data.city && data.address);
-      case 4:
-        return !!data.agreeToTerms;
+        return !!(data.teachSkill.name && data.teachSkill.categoryId > 0 &&
+          data.teachSkill.subcategoryId > 0);
       default:
         return true;
     }
   }, [currentStep, data]);
-  
   return {
     currentStep,
     data,
@@ -110,8 +102,7 @@ export const useRegistration = (initialData?: RegistrationData): UseRegistration
     goToStep,
     updateData,
     resetData,
-    isStepValid
+    isStepValid,
   };
 };
-
 export default useRegistration;
