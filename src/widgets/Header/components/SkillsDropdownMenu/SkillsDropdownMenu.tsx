@@ -46,6 +46,63 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
     }
   };
 
+  // закрытие по клику вне и Esc
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as Node;
+      
+      // Проверяем, есть ли клик внутри кнопки или меню
+      const isClickInsideButton = buttonRef.current?.contains(target);
+      const isClickInsideMenu = menuRef.current?.contains(target);
+      
+      // Если клик НЕ внутри кнопки И НЕ внутри меню — закрываем
+      if (!isClickInsideButton && !isClickInsideMenu) {
+        handleClose();
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        handleClose();
+      }
+    };
+
+    // Добавляем слушатели
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [isOpen]);
+
+  // Обновление позиции при ресайзе
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleResize = () => {
+      updatePosition();
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [isOpen]);
+
+  // Обновление позиции при скролле
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleScroll = () => {
+      updatePosition();
+    };
+
+    window.addEventListener('scroll', handleScroll, true);
+    return () => window.removeEventListener('scroll', handleScroll, true);
+  }, [isOpen]);
+
   // Открытие меню
   const handleOpen = () => {
     updatePosition();
