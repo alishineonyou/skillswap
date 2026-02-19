@@ -57,10 +57,25 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
     setIsOpen(false);
   };
 
-  
-  const handleFilterSelect = (id: EntityId) => {
+  const handleCategorySelect = (categoryId: EntityId) => {
+    const category = categories.find((item) => item.id === categoryId);
+    if (!category) {
+      return;
+    }
+
+    const subcategoryIds = category.subcategories.map((sub) => sub.id);
+
     dispatch(setSkillTypeFilter('all'));
-    dispatch(setCategoryFilters([id]));
+    dispatch(setCategoryFilters(subcategoryIds));
+    handleClose();
+    if (location.pathname !== '/') {
+      navigate('/');
+    }
+  };
+
+  const handleSubcategorySelect = (subcategoryId: EntityId) => {
+    dispatch(setSkillTypeFilter('all'));
+    dispatch(setCategoryFilters([subcategoryId]));
     handleClose();
     if (location.pathname !== '/') {
       navigate('/');
@@ -92,8 +107,8 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
         categories={categories}
         isOpen={isOpen}
         position={position}
-        onCategoryClick={handleFilterSelect}        
-        onSubcategoryClick={handleFilterSelect}    
+        onCategoryClick={handleCategorySelect}
+        onSubcategoryClick={handleSubcategorySelect}
         onClose={handleClose}
       />
     </>

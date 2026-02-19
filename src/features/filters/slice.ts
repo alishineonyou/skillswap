@@ -54,10 +54,7 @@ const filtersSlice = createSlice({
       }>
     ) => {
       const { categoryId, subcategoryIds, isDeselecting } = action.payload;
-      const idsToToggle = new Set(subcategoryIds);
-      if (!idsToToggle.has(categoryId)) {
-        idsToToggle.add(categoryId);
-      }
+      const idsToToggle = new Set(subcategoryIds.length > 0 ? subcategoryIds : [categoryId]);
       if (isDeselecting) {
         state.selectedCategoryIds = state.selectedCategoryIds.filter(
           (id) => !idsToToggle.has(id)
