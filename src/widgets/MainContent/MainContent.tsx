@@ -3,7 +3,10 @@ import { useEffect, useState } from 'react';
 import { useAppSelector } from '@/app/store/hooks';
 import { selectSkillsError, selectSkillsStatus } from '@/features/skills/slice';
 import { selectUsersError, selectUsersStatus } from '@/features/users/slice';
-import { UsersSection } from '@/features/users/selectors';
+import {
+  selectFilteredUsers,
+  UsersSection,
+} from '@/features/users/selectors';
 import { SectionGrid } from '@widgets/MainContent/components/SectionGrid';
 import { SectionHeader } from '@widgets/MainContent/components/SectionHeader';
 import { useSidebarMode } from '@widgets/MainContent/hooks/useSidebarMode';
@@ -147,5 +150,3 @@ export const MainContent = () => {
     </section>
   );
 };
-
-export default MainContent;

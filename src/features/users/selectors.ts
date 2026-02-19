@@ -56,15 +56,6 @@ const getUserLearnCategoryIds = (
     .map((subcategoryId) => subcategoryToCategoryIdMap.get(subcategoryId))
     .filter((value): value is EntityId => typeof value === 'number');
 
-const hasIntersection = (left: EntityId[], right: EntityId[]): boolean => {
-  if (!left.length || !right.length) {
-    return false;
-  }
-
-  const rightSet = new Set(right);
-  return left.some((id) => rightSet.has(id));
-};
-
 const intersectionCount = (left: EntityId[], right: EntityId[]): number => {
   if (!left.length || !right.length) {
     return 0;
@@ -74,10 +65,56 @@ const intersectionCount = (left: EntityId[], right: EntityId[]): number => {
   return left.reduce((acc, id) => acc + (rightSet.has(id) ? 1 : 0), 0);
 };
 
-const selectFilteredUsers = createSelector(
+export const selectFilteredUsers = createSelector(
   [selectUsers, selectSkillsByUserId, selectSubcategoryToCategoryIdMap, selectFilters],
   (users, skillsByUserId, subcategoryToCategoryIdMap, filters) => {
     const search = filters.search.trim().toLowerCase();
+    const selected = new Set(filters.selectedCategoryIds);
+    const categoryToSubcategoryIds = new Map<EntityId, EntityId[]>();
+
+    subcategoryToCategoryIdMap.forEach((categoryId, subcategoryId) => {
+      const current = categoryToSubcategoryIds.get(categoryId) ?? [];
+      current.push(subcategoryId);
+      categoryToSubcategoryIds.set(categoryId, current);
+    });
+
+    const selectedCategoryIdsByCoverage = new Set<EntityId>();
+    categoryToSubcategoryIds.forEach((subcategoryIds, categoryId) => {
+      const isCategorySelected =
+        subcategoryIds.length > 0 && subcategoryIds.every((subcategoryId) => selected.has(subcategoryId));
+
+      if (isCategorySelected) {
+        selectedCategoryIdsByCoverage.add(categoryId);
+      }
+    });
+    const selectedSubcategoryIds = new Set<EntityId>();
+    selected.forEach((id) => {
+      if (!subcategoryToCategoryIdMap.has(id)) {
+        return;
+      }
+
+      const categorySubcategoryIds = categoryToSubcategoryIds.get(id);
+      const looksLikeCategoryMarker =
+        categorySubcategoryIds != null &&
+        categorySubcategoryIds.length > 0 &&
+        categorySubcategoryIds.every((subcategoryId) => selected.has(subcategoryId));
+
+      if (!looksLikeCategoryMarker) {
+        selectedSubcategoryIds.add(id);
+      }
+    });
+
+    const matchesCategorySelection = (subcategoryId: EntityId): boolean => {
+      if (selected.size === 0) {
+        return true;
+      }
+
+      const categoryId = subcategoryToCategoryIdMap.get(subcategoryId);
+      return (
+        selectedSubcategoryIds.has(subcategoryId) ||
+        (categoryId != null && selectedCategoryIdsByCoverage.has(categoryId))
+      );
+    };
 
     return users.filter((user) => {
       if (filters.gender !== 'any' && user.gender !== filters.gender) {
@@ -89,23 +126,17 @@ const selectFilteredUsers = createSelector(
       }
 
       const userSkills = skillsByUserId.get(user.id) ?? [];
-      const teachCategoryIds = getUserTeachCategoryIds(
-        skillsByUserId,
-        subcategoryToCategoryIdMap,
-        user.id
-      );
-      const learnCategoryIds = getUserLearnCategoryIds(user, subcategoryToCategoryIdMap);
+      const teachSubcategoryIds = getUserTeachSubcategoryIds(skillsByUserId, user.id);
+      const learnSubcategoryIds = user.skillInterests;
 
       if (filters.selectedCategoryIds.length > 0) {
         const categoryMatchByType =
           filters.skillType === 'teach'
-            ? hasIntersection(teachCategoryIds, filters.selectedCategoryIds)
+            ? teachSubcategoryIds.some((subcategoryId) => matchesCategorySelection(subcategoryId))
             : filters.skillType === 'learn'
-              ? hasIntersection(learnCategoryIds, filters.selectedCategoryIds)
-              : hasIntersection(
-                  [...teachCategoryIds, ...learnCategoryIds],
-                  filters.selectedCategoryIds
-                );
+              ? learnSubcategoryIds.some((subcategoryId) => matchesCategorySelection(subcategoryId))
+              : teachSubcategoryIds.some((subcategoryId) => matchesCategorySelection(subcategoryId)) ||
+                learnSubcategoryIds.some((subcategoryId) => matchesCategorySelection(subcategoryId));
 
         if (!categoryMatchByType) {
           return false;
@@ -134,28 +165,11 @@ const selectFilteredUsers = createSelector(
   }
 );
 
-const selectDistinctFilteredUsers = createSelector([selectFilteredUsers], (users) => {
-  const seen = new Set<string>();
-
-  return users.filter((user) => {
-    // Users in current mocks are heavily duplicated; keep one representative.
-    const signature = `${user.name}|${user.cityId}|${user.dateOfBirth}|${user.about}`;
-    if (seen.has(signature)) {
-      return false;
-    }
-
-    seen.add(signature);
-    return true;
-  });
-});
-
-export const selectDistinctFilteredUsersForExport = selectDistinctFilteredUsers;
-
 const getPopularityScore = (skillsByUserId: Map<EntityId, Skill[]>, userId: EntityId): number =>
   (skillsByUserId.get(userId) ?? []).reduce((sum, skill) => sum + skill.likes.length, 0);
 
 export const selectPopularUsers = createSelector(
-  [selectDistinctFilteredUsers, selectSkillsByUserId],
+  [selectFilteredUsers, selectSkillsByUserId],
   (users, skillsByUserId) =>
     [...users].sort((left, right) => {
       const scoreDiff =
@@ -174,7 +188,7 @@ export const selectPopularUsers = createSelector(
     })
 );
 
-export const selectNewUsers = createSelector([selectDistinctFilteredUsers], (users) =>
+export const selectNewUsers = createSelector([selectFilteredUsers], (users) =>
   [...users].sort((left, right) => {
     const dateDiff =
       new Date(right.registrationDate).getTime() - new Date(left.registrationDate).getTime();
@@ -188,7 +202,7 @@ export const selectNewUsers = createSelector([selectDistinctFilteredUsers], (use
 
 export const selectRecommendedUsers = createSelector(
   [
-    selectDistinctFilteredUsers,
+    selectFilteredUsers,
     selectUsers,
     selectSkillsByUserId,
     selectSubcategoryToCategoryIdMap,
@@ -292,7 +306,7 @@ export const selectUserWithDetails = (userId: EntityId) =>
   });
 
 export const selectMainPageFeedMode = createSelector(
-  [selectDistinctFilteredUsers],
+  [selectFilteredUsers],
   (filteredUsers): 'single' | 'sections' =>
     filteredUsers.length < MAIN_PAGE_PREVIEW_LIMIT * 3 ? 'single' : 'sections'
 );
