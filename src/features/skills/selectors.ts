@@ -1,18 +1,10 @@
 import { createSelector } from '@reduxjs/toolkit';
-
 import type { RootState } from '@/app/store';
 import type { EntityId } from '@/entities/base';
 import type { Category, Subcategory } from '@/entities/category/types';
 import type { Skill } from '@/entities/skill/types';
 import type { User } from '@/entities/user/types';
-
-import {
-  selectGender,
-  selectSearch,
-  selectSelectedCategoryIds,
-  selectSelectedCityIds,
-  selectSkillType,
-} from '@/features/filters/selectors';
+import { selectSearch, selectSelectedCategoryIds, selectGender, selectSelectedCityIds } from '@/features/filters/selectors';
 
 const selectSkills = (state: RootState): Skill[] => state.skills.items;
 const selectUsers = (state: RootState): User[] => state.users.items;
@@ -120,129 +112,127 @@ export const selectRecommendedSkills = createSelector(
 
 
 export const selectFilteredSkillIds = createSelector(
-  [
-    selectSkills,
-    selectUsers,
-    selectSearch,
-    selectSkillType,
-    selectGender,
-    selectSelectedCategoryIds,
-    selectSelectedCityIds,
-    selectSubcategories,
-  ],
-  (
-    skills,
-    users,
-    search,
-    skillType,
-    gender,
-    selectedCategoryIds,
-    selectedCityIds,
-    subcategories
-  ) => {
-    const query = search.trim().toLowerCase();
-    const selected = new Set(selectedCategoryIds);
-    const selectedCities = new Set(selectedCityIds);
-    const usersById = new Map(users.map((user) => [user.id, user]));
+  [selectSkills, selectUsers, selectSearch, selectGender, selectSelectedCityIds, selectSelectedCategoryIds, selectSubcategories],
+  (skills, users, search, gender, cityIds, selectedCategoryIds, subcategories) => {
 
-    // Быстрый доступ: subcategoryId -> categoryId
-    const subToCat = new Map(subcategories.map((s) => [s.id, s.categoryId]));
-    const categoryToSub = new Map<EntityId, EntityId[]>();
-    subcategories.forEach((subcategory) => {
-      const current = categoryToSub.get(subcategory.categoryId) ?? [];
-      current.push(subcategory.id);
-      categoryToSub.set(subcategory.categoryId, current);
-    });
+    console.log('🎯 ===== НАЧАЛО ФИЛЬТРАЦИИ =====');
+    console.log('1. Выбранные категории:', selectedCategoryIds);
+    
+    // Создаем карту подкатегорий
+    const subToCat = new Map(subcategories.map(s => [s.id, s.categoryId]));
+    console.log('🔍 subToCat.get(2):', subToCat.get(2));
+console.log('🔍 Все записи с id=2 в subcategories:', 
+  subcategories.filter(s => s.id === 2).map(s => ({ 
+    name: s.name, 
+    categoryId: s.categoryId 
+  }))
+);
 
-    // selectedCategoryIds хранит И categoryId, и subcategoryId, а их id пересекаются.
-    // Нормализуем выбор, чтобы избежать ложных совпадений между разными категориями.
-    const subcategoryIdsSet = new Set(subcategories.map((subcategory) => subcategory.id));
-    const selectedCategoryIdsByCoverage = new Set<EntityId>();
-    categoryToSub.forEach((subcategoryIds, categoryId) => {
-      const isCategorySelected =
-        subcategoryIds.length > 0 && subcategoryIds.every((subcategoryId) => selected.has(subcategoryId));
-      if (isCategorySelected) {
-        selectedCategoryIdsByCoverage.add(categoryId);
-      }
-    });
-    const selectedSubcategoryIds = new Set<EntityId>();
-    selected.forEach((id) => {
-      if (!subcategoryIdsSet.has(id)) {
-        return;
-      }
-
-      const categorySubcategoryIds = categoryToSub.get(id);
-      const looksLikeCategoryMarker =
-        categorySubcategoryIds != null &&
-        categorySubcategoryIds.length > 0 &&
-        categorySubcategoryIds.every((subcategoryId) => selected.has(subcategoryId));
-
-      if (!looksLikeCategoryMarker) {
-        selectedSubcategoryIds.add(id);
-      }
-    });
-
-    const matchesCategorySelection = (subcategoryId: EntityId): boolean => {
-      if (selected.size === 0) {
+    // Фильтруем пользователей
+    const filteredUserIds = users
+      .filter(user => {
+        if (gender !== 'any' && user.gender !== gender) return false;
+        if (cityIds.length > 0 && !cityIds.includes(user.cityId)) return false;
         return true;
-      }
+      })
+      .map(u => u.id);
+    
+    console.log('3. Отфильтровано пользователей:', filteredUserIds.length);
 
-      const categoryId = subToCat.get(subcategoryId);
-      return (
-        selectedSubcategoryIds.has(subcategoryId) ||
-        (categoryId != null && selectedCategoryIdsByCoverage.has(categoryId))
-      );
+    const query = search.trim().toLowerCase();
+    const selectedSet = new Set(selectedCategoryIds);
+
+    // Типизируем результат анализа
+    type SkillAnalysis = {
+      id: number;
+      name: string;
+      userId: number;
+      subcategoryId: number;
+      userOk: boolean;
+      searchOk: boolean;
+      categoryOk: boolean;
+      categoryReason: string;
+      passed: boolean;
     };
 
-    return skills
-      .filter((skill) => {
-        const user = usersById.get(skill.userId);
-        if (!user) {
-          return false;
-        }
+    // Анализируем каждый навык
+    const results: SkillAnalysis[] = skills.map(skill => {
+      const userOk = filteredUserIds.includes(skill.userId);
+      const searchOk = query.length === 0 || 
+        skill.name.toLowerCase().includes(query) || 
+        skill.description.toLowerCase().includes(query);
+      
+      let categoryOk = true;
+      let categoryReason = 'нет фильтра';
+      
+      if (selectedSet.size > 0) {
+        const catId = subToCat.get(skill.subcategoryId);
+        categoryOk = selectedSet.has(skill.subcategoryId) || (catId != null && selectedSet.has(catId));
+        categoryReason = `subId=${skill.subcategoryId}, catId=${catId}, ${categoryOk ? '✅' : '❌'}`;
+      }
 
-        // 1) Поиск
-        const matchesSearch =
-          query.length === 0 ||
-          skill.name.toLowerCase().includes(query) ||
-          skill.description.toLowerCase().includes(query);
+      return {
+        id: skill.id,
+        name: skill.name.substring(0, 20),
+        userId: skill.userId,
+        subcategoryId: skill.subcategoryId,
+        userOk,
+        searchOk,
+        categoryOk,
+        categoryReason,
+        passed: userOk && searchOk && categoryOk
+      };
+    });
 
-        if (!matchesSearch) {
-          return false;
-        }
+    // Группировка по категориям
+    const byCategory = new Map<number | string, SkillAnalysis[]>();
+    results.forEach(r => {
+      const catId = subToCat.get(r.subcategoryId) || 'unknown';
+      if (!byCategory.has(catId)) byCategory.set(catId, []);
+      byCategory.get(catId)!.push(r);
+    });
 
-        // 2) Пол автора
-        if (gender !== 'any' && user.gender !== gender) {
-          return false;
-        }
+    console.log('4. Результаты по категориям:');
+    for (let [catId, items] of byCategory.entries()) {
+      const passed = items.filter((i: SkillAnalysis) => i.passed).length;
+      console.log(`   Категория ${catId}: ${passed}/${items.length} прошло`);
+    }
 
-        // 3) Город автора
-        if (selectedCities.size > 0 && !selectedCities.has(user.cityId)) {
-          return false;
-        }
+    console.log('5. Первые 10 результатов подробно:');
+    results.slice(0, 10).forEach((r: SkillAnalysis) => {
+      console.log(`   Навык ${r.id}: ${r.name} | user=${r.userOk} | search=${r.searchOk} | cat=${r.categoryReason} | ${r.passed ? '✅' : '❌'}`);
+    });
 
-        // 4) Категории/подкатегории с учетом выбранного типа навыка
-        const matchesTeachCategories = matchesCategorySelection(skill.subcategoryId);
-        const matchesLearnCategories =
-          selected.size === 0 ||
-          user.skillInterests.some((subcategoryId) => matchesCategorySelection(subcategoryId));
-
-        if (skillType === 'learn') {
-          return user.skillInterests.length > 0 && matchesLearnCategories;
-        }
-
-        if (skillType === 'teach') {
-          return matchesTeachCategories;
-        }
-
-        // Режим "all": объединяем обе выдачи (teach + learn).
-        return matchesTeachCategories || (user.skillInterests.length > 0 && matchesLearnCategories);
-      })
-      .map((skill) => skill.id);
+    return results.filter(r => r.passed).map(r => r.id);
   }
 );
 
 export const selectFilteredSkillsCount = createSelector(
   [selectFilteredSkillIds],
   (ids) => ids.length
+);
+
+// Тип сортировки
+export type SortType = 'new' | 'popular' | 'default';
+
+// Селектор для отсортированных навыков
+export const selectSortedSkillIds = createSelector(
+  [selectFilteredSkillIds, (state: RootState, sortType: SortType) => sortType, selectSkills],
+  (filteredIds, sortType, allSkills) => {
+    if (sortType === 'default') return filteredIds;
+    
+    const skillsToSort = allSkills.filter(skill => filteredIds.includes(skill.id));
+    
+    const sorted = [...skillsToSort].sort((a, b) => {
+      if (sortType === 'new') {
+        return b.id - a.id; // По ID (чем больше ID, тем новее)
+      }
+      if (sortType === 'popular') {
+        return b.likes.length - a.likes.length; // По количеству лайков
+      }
+      return 0;
+    });
+    
+    return sorted.map(skill => skill.id);
+  }
 );

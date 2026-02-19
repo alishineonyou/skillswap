@@ -15,6 +15,9 @@ import {
   selectNewSkills,
   selectPopularSkills,
   selectRecommendedSkills,
+  selectFilteredSkillIds,
+  selectSortedSkillIds,
+  SortType
 } from '@/features/skills/selectors.ts';
 
 const USERS_SECTION_LIMIT = 3;
@@ -22,11 +25,14 @@ const RECOMMENDED_SECTION_LIMIT = 9;
 
 export const MainContent = () => {
   const [selectedSection, setSelectedSection] = useState<UsersSection | null>(null);
+  const [sortType, setSortType] = useState<SortType>('default');
   const mode = useSidebarMode();
 
   const users = useAppSelector((state) => state.users.items);
   const skills = useAppSelector((state) => state.skills.items);
-  const filteredSkillIds = useAppSelector(selectFilteredUsers).map((u) => u.id);
+  const filteredSkillIds = useAppSelector(selectFilteredSkillIds);
+  const sortedSkillIds = useAppSelector(state => selectSortedSkillIds(state, sortType));
+  
   const usersStatus = useAppSelector(selectUsersStatus);
   const usersError = useAppSelector(selectUsersError);
   const skillsStatus = useAppSelector(selectSkillsStatus);
@@ -68,14 +74,10 @@ export const MainContent = () => {
     setSelectedSection(null);
   };
 
-  /*useEffect(
-    () => () => {
-      dispatch(resetFilters());
-    },
-    [dispatch]
-  );
-  */
- 
+  const handleSortChange = () => {
+    setSortType(prev => prev === 'new' ? 'default' : 'new');
+  };
+
   useEffect(() => {
     if (mode === 'single') {
       setSelectedSection(null);
@@ -87,6 +89,9 @@ export const MainContent = () => {
     skills.length === 0 &&
     (usersStatus === 'loading' || skillsStatus === 'loading');
   const errorMessage = usersError ?? skillsError;
+
+  // Определяем, какие ID показывать (с учётом сортировки)
+  const displaySkillIds = sortType === 'default' ? filteredSkillIds : sortedSkillIds;
 
   return (
     <section className={styles.content}>
@@ -100,19 +105,17 @@ export const MainContent = () => {
             appearance="filtered"
             showAction
             className={styles.sectionHeader}
-            actionLabel="Сначала новые"
-            onActionClick={() => {
-              // TODO сортировку подключим позже, когда появится стейт сортировки
-            }}
+            actionLabel={sortType === 'new' ? 'Сначала старые' : 'Сначала новые'}
+            onActionClick={handleSortChange}
           />
 
-          {filteredSkillIds.length === 0 ? (  // ✅ Используем filteredSkillIds!
+          {displaySkillIds.length === 0 ? (  
             <EmptyState
               title="Ничего не найдено"
               description="Попробуйте изменить фильтры или поисковый запрос."
             />
           ) : (
-            <SectionGrid skillIds={filteredSkillIds} />  // ✅ Передаем filteredSkillIds!
+            <SectionGrid skillIds={displaySkillIds} />  
           )}
         </>
       ) : (
@@ -136,7 +139,6 @@ export const MainContent = () => {
                   <SectionGrid
                     skillIds={section.skillIds}
                     variant={isSelected ? 'full' : section.variant}
-                    // Для выбранной секции показываем всё, иначе - лимит
                     limit={isSelected ? undefined : section.limit}
                   />
                 </li>
