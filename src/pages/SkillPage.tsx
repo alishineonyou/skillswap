@@ -38,5 +38,4 @@ const SkillPage = () => {
     </div>
   );
 };
-
 export default SkillPage;
