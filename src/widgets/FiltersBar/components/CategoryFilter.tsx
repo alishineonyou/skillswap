@@ -33,6 +33,59 @@ export const CategoryFilter = () => {
     }
   }, [categories.length]);
 
+  // СБРАСЫВАЕМ РАСКРЫТЫЕ КАТЕГОРИИ, КОГДА НЕТ ВЫБРАННЫХ ID
+  useEffect(() => {
+    if (selectedIds.length === 0) {
+      setExpandedCategoryIds(new Set());
+    }
+  }, [selectedIds]);
+
+  // АВТОМАТИЧЕСКОЕ РАСКРЫТИЕ КАТЕГОРИЙ ПРИ ВЫБОРЕ ПОДКАТЕГОРИИ
+  useEffect(() => {
+    const categoriesToExpand = new Set<number>();
+    const categoriesWithSelection = new Set<number>();
+    
+    // Находим все категории, у которых есть выбранные подкатегории
+    selectedIds.forEach(id => {
+      const sub = subcategories.find(s => s.id === id);
+      if (sub) {
+        categoriesWithSelection.add(sub.categoryId);
+      }
+    });
+
+    // Раскрываем категории с выбранными подкатегориями
+    setExpandedCategoryIds(prev => {
+      const next = new Set(prev);
+      categoriesWithSelection.forEach(id => next.add(id));
+      return next;
+    });
+  }, [selectedIds, subcategories]);
+
+  // ЗАКРЫВАЕМ КАТЕГОРИИ, В КОТОРЫХ НИЧЕГО НЕ ВЫБРАНО
+  useEffect(() => {
+    // Находим все категории, у которых есть выбранные подкатегории
+    const categoriesWithSelection = new Set<number>();
+    
+    selectedIds.forEach(id => {
+      const sub = subcategories.find(s => s.id === id);
+      if (sub) {
+        categoriesWithSelection.add(sub.categoryId);
+      }
+    });
+
+    // Закрываем категории, в которых ничего не выбрано
+    setExpandedCategoryIds(prev => {
+      const next = new Set(prev);
+      // Удаляем все категории, которых нет в categoriesWithSelection
+      for (const catId of next) {
+        if (!categoriesWithSelection.has(catId)) {
+          next.delete(catId);
+        }
+      }
+      return next;
+    });
+  }, [selectedIds, subcategories]);
+
   const initialCategories = categories.slice(0, VISIBLE_CATEGORIES_COUNT);
   const extraCategories = categories.slice(VISIBLE_CATEGORIES_COUNT);
 
