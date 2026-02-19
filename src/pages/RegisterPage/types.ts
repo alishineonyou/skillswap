@@ -21,11 +21,11 @@ export interface StepThreeData {
     images: File[];
   };
 }
-export interface RegistraionStepsData extends StepOneData, StepTwoData, StepThreeData {}
+export interface RegistrationStepsData extends StepOneData, StepTwoData, StepThreeData {}
 
 export interface StepProps {
-  data: RegistraionStepsData;
-  onUpdate: (data: RegistraionStepsData) => void;
+  data: RegistrationStepsData;
+  onUpdate: (data: RegistrationStepsData) => void;
   onNext?: () => void;
   onBack?: () => void;
 }
