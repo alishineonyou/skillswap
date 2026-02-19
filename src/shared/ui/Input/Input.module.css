@@ -130,7 +130,7 @@
 }
 
 .helperSuccess {
-  color: var(--text-color, #253017);
+  color: var(--color-input-caret);
 }
 
 .inputIcon {
