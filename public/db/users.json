@@ -128,7 +128,7 @@
     "dateOfBirth": "1987-07-04",
     "gender": "female",
     "registrationDate": "2025-10-10",
-    "skillInterests": [36, 38, 51],
+    "skillInterests": [35, 36, 51],
     "passwordHash": "ПАРОЛЬ"
   },
   {

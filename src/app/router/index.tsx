@@ -2,10 +2,9 @@ import { Routes, Route } from 'react-router-dom';
 import { Layout } from '@/pages/Layout/Layout';
 import { AuthLayout } from '@/pages/Layout/AuthLayout';
 //import { PrivateRoute } from './PrivateRoute';
-
 import { MainPage } from '@/pages/MainPage/MainPage';
 import LoginPage from '@/pages/LoginPage';
-import RegisterPage from '@/pages/RegisterPage';
+//import { RegisterPage } from '@/pages/RegisterPage';
 import ProfilePage from '@/pages/ProfilePage';
 import SkillPage from '@/pages/SkillPage/SkillPage';
 import FavoritesPage from '@/pages/FavoritesPage';
@@ -35,11 +34,11 @@ export const AppRouter = () => {
         </AuthLayout>
       } />
       
-      <Route path="/register" element={   
+      {/*<Route path="/register" element={   
         <AuthLayout>
           <RegisterPage />
         </AuthLayout>
-      } />
+      } />  */}
 
       {/* Защищенные маршруты
          <Route path="/" element={<Layout />}>
