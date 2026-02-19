@@ -1,0 +1,50 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.title {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-family-heading);
+  font-size: var(--heading-h2-font-size);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: -0.01em;
+  color: var(--text-color);
+}
+
+.bars {
+  display: flex;
+  gap: 1rem;
+}
+
+.bar {
+  flex: 1;
+  height: 0.25rem;
+  width: 60px;
+  border-radius: 12px;
+  background-color: var(--color-button-muted);
+  overflow: hidden;
+  position: relative;
+}
+
+.barFill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  border-radius: 12px;
+  background-color: var(--color-accent);
+  transition: width 0.15s ease;
+}
+
+.barActive .barFill {
+  width: 100%;
+}
+
+.barFirst.barActive .barFill {
+  transition: none;
+}
