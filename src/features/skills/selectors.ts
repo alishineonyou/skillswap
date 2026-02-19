@@ -120,7 +120,13 @@ export const selectFilteredSkillIds = createSelector(
     
     // Создаем карту подкатегорий
     const subToCat = new Map(subcategories.map(s => [s.id, s.categoryId]));
-    console.log('2. Пример mapping:', Array.from(subToCat.entries()).slice(0, 5));
+    console.log('🔍 subToCat.get(2):', subToCat.get(2));
+console.log('🔍 Все записи с id=2 в subcategories:', 
+  subcategories.filter(s => s.id === 2).map(s => ({ 
+    name: s.name, 
+    categoryId: s.categoryId 
+  }))
+);
 
     // Фильтруем пользователей
     const filteredUserIds = users
