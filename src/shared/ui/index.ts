@@ -8,3 +8,5 @@ export { Radio } from './Radio/index';
 export { Headline } from './Headline/index';
 export { Link } from './Link/index';
 export { UserInfo } from './UserInfo/index';
+export { Select } from './Select/index';
+export type { SelectOption, SelectProps } from './Select/index';

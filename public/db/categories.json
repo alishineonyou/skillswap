@@ -4,77 +4,89 @@
       "id": 1,
       "name": "Бизнес и карьера",
       "color": "var(--color-tag-business)",
-      "icon": "briefcase"
+      "icon": "/src/assets/briefcase.svg"
     },
     {
       "id": 2,
       "name": "Творчество и искусство",
       "color": "var(--color-tag-art)",
-      "icon": "palette"
+      "icon": "/src/assets/palette.svg"
     },
     {
       "id": 3,
       "name": "Иностранные языки",
       "color": "var(--color-tag-language)",
-      "icon": "global"
+      "icon": "/src/assets/global.svg"
     },
     {
       "id": 4,
       "name": "Образование и развитие",
       "color": "var(--color-tag-education)",
-      "icon": "book"
-    },
-    {
-      "id": 6,
-      "name": "Дом и уют",
-      "color": "var(--color-tag-home)",
-      "icon": "home"
+      "icon": "/src/assets/book.svg"
     },
     {
       "id": 5,
       "name": "Здоровье и лайфстайл",
       "color": "var(--color-tag-health)",
-      "icon": "lifestyle"
+      "icon": "/src/assets/lifestyle.svg"
+    },
+    {
+      "id": 6,
+      "name": "Дом и уют",
+      "color": "var(--color-tag-home)",
+      "icon": "/src/assets/home.svg"
+    },
+    {
+      "id": 7,
+      "name": "IT и технологии",
+      "color": "var(--color-tag-tech)",
+      "icon": "/src/assets/idea.svg"
+    },
+    {
+      "id": 8,
+      "name": "Спорт и активный отдых",
+      "color": "var(--color-tag-sport)",
+      "icon": "/src/assets/sun.svg"
     }
   ],
   "subcategories": [
     {
-      "id": 1,
+      "id": 101,
       "name": "Управление командой",
       "categoryId": 1
     },
     {
-      "id": 2,
+      "id": 102,
       "name": "Маркетинг и реклама",
       "categoryId": 1
     },
     {
-      "id": 3,
+      "id": 103,
       "name": "Продажи и переговоры",
       "categoryId": 1
     },
     {
-      "id": 4,
+      "id": 104,
       "name": "Личный бренд",
       "categoryId": 1
     },
     {
-      "id": 5,
+      "id": 105,
       "name": "Резюме и собеседование",
       "categoryId": 1
     },
     {
-      "id": 6,
+      "id": 106,
       "name": "Тайм-менеджмент",
       "categoryId": 1
     },
     {
-      "id": 7,
+      "id": 107,
       "name": "Проектное управление",
       "categoryId": 1
     },
     {
-      "id": 8,
+      "id": 108,
       "name": "Предпринимательство",
       "categoryId": 1
     },
@@ -110,7 +122,7 @@
     },
     {
       "id": 15,
-      "name": "Подготовка к экзаменам (IELTS, TOEFL)",
+      "name": "Подготовка к экзаменам",
       "categoryId": 3
     },
     {
@@ -247,6 +259,86 @@
       "id": 42,
       "name": "Баланс жизни и работы",
       "categoryId": 5
+    },
+    {
+      "id": 43,
+      "name": "Веб-разработка",
+      "categoryId": 7
+    },
+    {
+      "id": 44,
+      "name": "Мобильная разработка",
+      "categoryId": 7
+    },
+    {
+      "id": 45,
+      "name": "Data Science",
+      "categoryId": 7
+    },
+    {
+      "id": 46,
+      "name": "Кибербезопасность",
+      "categoryId": 7
+    },
+    {
+      "id": 47,
+      "name": "DevOps",
+      "categoryId": 7
+    },
+    {
+      "id": 48,
+      "name": "UI/UX дизайн",
+      "categoryId": 7
+    },
+    {
+      "id": 49,
+      "name": "Тестирование (QA)",
+      "categoryId": 7
+    },
+    {
+      "id": 50,
+      "name": "1С",
+      "categoryId": 7
+    },
+    {
+      "id": 51,
+      "name": "Фитнес",
+      "categoryId": 8
+    },
+    {
+      "id": 52,
+      "name": "Бег и триатлон",
+      "categoryId": 8
+    },
+    {
+      "id": 53,
+      "name": "Командные виды спорта",
+      "categoryId": 8
+    },
+    {
+      "id": 54,
+      "name": "Боевые искусства",
+      "categoryId": 8
+    },
+    {
+      "id": 55,
+      "name": "Танцы",
+      "categoryId": 8
+    },
+    {
+      "id": 56,
+      "name": "Экстремальный спорт",
+      "categoryId": 8
+    },
+    {
+      "id": 57,
+      "name": "Плавание",
+      "categoryId": 8
+    },
+    {
+      "id": 58,
+      "name": "Зимние виды спорта",
+      "categoryId": 8
     }
   ]
 }

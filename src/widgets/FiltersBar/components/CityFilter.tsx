@@ -16,12 +16,10 @@ export const CityFilter = () => {
   const selectedCityIds = useAppSelector((state) => state.filters?.selectedCityIds ?? []);
   const [showAllCities, setShowAllCities] = useState(false);
 
-  // Инициализируем города при монтировании компонента
   useEffect(() => {
     dispatch(initializeCities());
   }, [dispatch]);
 
-  // Сбрасываем состояние "показать все", если городов стало меньше лимита
   useEffect(() => {
     if (cities.length <= VISIBLE_CITIES_COUNT) {
       setShowAllCities(false);
@@ -49,11 +47,12 @@ export const CityFilter = () => {
   );
 
   return (
-    <div className={styles.container}>
+    <div>
       <CheckboxGroup
         name="cities"
         label="Город"
         value={selectedCityIds.map(String)}
+        onChange={() => {}}
         orientation="vertical"
       >
         {initialCities.map(renderCityRow)}

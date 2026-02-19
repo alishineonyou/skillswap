@@ -52,7 +52,6 @@
 }
 
 .primary {
-  width: 284px;
   color: var(--text-color, #253017);
   background-color: var(--color-accent, #abd27a);
 }
@@ -68,7 +67,6 @@
 }
 
 .secondary {
-  width: 200px;
   color: var(--Text, #253017);
   background-color: var(--base-color, #fff);
   border: 1px solid var(--color-accent, #abd27a);
@@ -88,9 +86,8 @@
 }
 
 .tertiary {
-  width: 200px;
   color: var(--text-color, #253017);
-  background-color: transparent;
+  background-color: var(--base-color, #ffffff);
   border: 1px solid transparent;
 }
 

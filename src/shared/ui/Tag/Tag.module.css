@@ -31,6 +31,14 @@
   background-color: var(--color-tag-home);
 }
 
+.tag_tech {
+  background-color: var(--color-tag-tech);
+}
+
+.tag_sport {
+  background-color: var(--color-tag-sport);
+}
+
 .tag_health {
   background-color: var(--color-tag-health);
 }

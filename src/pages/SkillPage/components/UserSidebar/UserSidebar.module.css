@@ -1,0 +1,51 @@
+.root {
+  max-width: 20.25rem;
+  padding: 2rem;
+  background-color: #ffffff;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.userInfo {
+  flex-shrink: 0;
+}
+
+.userInfo .name {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--heading-h2-font-size);
+}
+
+.about {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+}
+
+.categories {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4375rem;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.section .categoryTitle {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-weight: bold;
+  font-size: var(--heading-h4-font-size);
+  letter-spacing: 0.09em;
+}
+
+.tags {
+  display: flex;
+  gap: 0.5rem;
+}

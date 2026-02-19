@@ -50,6 +50,10 @@
   gap: 8px;
 }
 
+.actions {
+  margin-top: auto;
+}
+
 @media (width <= 720px) {
   .card {
     width: 100%;

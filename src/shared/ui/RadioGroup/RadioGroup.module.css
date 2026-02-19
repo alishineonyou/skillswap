@@ -22,10 +22,12 @@
 }
 
 .legend {
-  margin-bottom: 1em;
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  color: var(--text-color);
+  margin-bottom: 0.9em;
+  font-family: var(--font-family-heading, 'Jost');
+  font-size: var(--heading-h3-font-size, 20px);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--heading-h3-line-height, 24px);
+  color: var(--text-color, #253017);
 }
 
 .required {
