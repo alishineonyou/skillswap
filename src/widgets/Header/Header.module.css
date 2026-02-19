@@ -49,6 +49,7 @@
   font-family: var(--font-family-base, Roboto, sans-serif);
   font-weight: var(--font-weight-regular, 400);
   font-size: var(--font-size-sm, 16px);
+  letter-spacing: 0.02em;
   cursor: pointer;
 }
 

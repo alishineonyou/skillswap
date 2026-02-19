@@ -1,8 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import { initializeCategories } from '@/features/categories/slice';
 import { selectCategoriesWithSubcategories } from '@/features/categories/selectors';
-import { setSkillTypeFilter, setCategoryFilters } from '@/features/filters/slice';
+import { 
+  setSkillTypeFilter, 
+  setCategoryFilters,
+} from '@/features/filters/slice';
 import type { EntityId } from '@/entities/base';
 import { MenuPanel } from './components/MenuPanel';
 import styles from './SkillsDropdownMenu.module.css';
@@ -15,6 +19,8 @@ export interface SkillsDropdownMenuProps {
 
 export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) => {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  const location = useLocation();
   const categories = useAppSelector(selectCategoriesWithSubcategories);
   
   const [isOpen, setIsOpen] = useState(false);
@@ -33,7 +39,7 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
     if (buttonRef.current) {
       const rect = buttonRef.current.getBoundingClientRect();
       setPosition({
-        top: rect.bottom + 8, // 8px отступ от кнопки
+        top: rect.bottom + 8,
         left: rect.left,
         width: rect.width,
       });
@@ -51,75 +57,15 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
     setIsOpen(false);
   };
 
-  // Обработчик клика по категории
-  const handleCategoryClick = (categoryId: EntityId) => {
-    // Применяем фильтр по категории (все подкатегории)
-    dispatch(setSkillTypeFilter('all')); // Сбрасываем на "Все"
-    dispatch(setCategoryFilters([categoryId]));
+  
+  const handleFilterSelect = (id: EntityId) => {
+    dispatch(setSkillTypeFilter('all'));
+    dispatch(setCategoryFilters([id]));
     handleClose();
+    if (location.pathname !== '/') {
+      navigate('/');
+    }
   };
-
-  // Обработчик клика по подкатегории
-  const handleSubcategoryClick = (subcategoryId: EntityId) => {
-    // Применяем фильтр по конкретной подкатегории
-    dispatch(setSkillTypeFilter('all')); // Сбрасываем на "Все"
-    dispatch(setCategoryFilters([subcategoryId]));
-    handleClose();
-  };
-
-  // Закрытие при клике вне и по Escape
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        menuRef.current && 
-        !menuRef.current.contains(event.target as Node) &&
-        buttonRef.current && 
-        !buttonRef.current.contains(event.target as Node)
-      ) {
-        handleClose();
-      }
-    };
-
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        handleClose();
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('keydown', handleEscape);
-
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleEscape);
-    };
-  }, [isOpen]);
-
-  // Обновление позиции при ресайзе
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleResize = () => {
-      updatePosition();
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [isOpen]);
-
-  // Обновление позиции при скролле
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleScroll = () => {
-      updatePosition();
-    };
-
-    window.addEventListener('scroll', handleScroll, true);
-    return () => window.removeEventListener('scroll', handleScroll, true);
-  }, [isOpen]);
 
   return (
     <>
@@ -146,8 +92,8 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
         categories={categories}
         isOpen={isOpen}
         position={position}
-        onCategoryClick={handleCategoryClick}
-        onSubcategoryClick={handleSubcategoryClick}
+        onCategoryClick={handleFilterSelect}        
+        onSubcategoryClick={handleFilterSelect}    
         onClose={handleClose}
       />
     </>

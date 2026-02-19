@@ -68,13 +68,14 @@ export const MainContent = () => {
     setSelectedSection(null);
   };
 
-  useEffect(
+  /*useEffect(
     () => () => {
       dispatch(resetFilters());
     },
     [dispatch]
   );
-  
+  */
+ 
   useEffect(() => {
     if (mode === 'single') {
       setSelectedSection(null);
