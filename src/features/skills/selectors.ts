@@ -1,12 +1,10 @@
 import { createSelector } from '@reduxjs/toolkit';
-
 import type { RootState } from '@/app/store';
 import type { EntityId } from '@/entities/base';
 import type { Category, Subcategory } from '@/entities/category/types';
 import type { Skill } from '@/entities/skill/types';
 import type { User } from '@/entities/user/types';
-
-import { selectSearch, selectSelectedCategoryIds } from '@/features/filters/selectors';
+import { selectSearch, selectSelectedCategoryIds, selectGender, selectSelectedCityIds } from '@/features/filters/selectors';
 
 const selectSkills = (state: RootState): Skill[] => state.skills.items;
 const selectUsers = (state: RootState): User[] => state.users.items;
@@ -114,35 +112,60 @@ export const selectRecommendedSkills = createSelector(
 
 
 export const selectFilteredSkillIds = createSelector(
-  [selectSkills, selectSearch, selectSelectedCategoryIds, selectSubcategories],
-  (skills, search, selectedCategoryIds, subcategories) => {
+  [selectSkills,  selectUsers, selectSearch,  selectGender, selectSelectedCityIds, selectSelectedCategoryIds, selectSubcategories],
+    (skills, users, search, gender, cityIds, selectedCategoryIds, subcategories) => {
+    // 🔍 ЛОГ ДЛЯ ОТЛАДКИ
+    if (selectedCategoryIds.includes(1)) {
+      console.log('🔍 Категория 1 выбрана!');
+      
+      // Все подкатегории для категории 1
+      const subIdsForCat1 = subcategories
+        .filter(sub => sub.categoryId === 1)
+        .map(sub => sub.id);
+      console.log('📋 Подкатегории для категории 1:', subIdsForCat1);
+      
+      // Навыки, которые ссылаются на эти подкатегории
+      const skillsInCat1 = skills.filter(skill => 
+        subIdsForCat1.includes(skill.subcategoryId)
+      );
+      console.log('💡 Навыки в категории 1:', skillsInCat1.map(s => ({ id: s.id, name: s.name, subcategoryId: s.subcategoryId })));
+      
+      // Навыки, которые ссылаются прямо на категорию 1 (проблемные)
+      const skillsWithCat1 = skills.filter(skill => skill.subcategoryId === 1);
+      console.log('⚠️ Навыки с subcategoryId = 1 (прямая ссылка на категорию):', skillsWithCat1.map(s => s.id));
+    }
+
+    // Фильтруем пользователей
+    const filteredUserIds = users
+      .filter(user => {
+        if (gender !== 'any' && user.gender !== gender) return false;
+        if (cityIds.length > 0 && !cityIds.includes(user.cityId)) return false;
+        return true;
+      })
+      .map(user => user.id);
+
+    const filteredUserIdsSet = new Set(filteredUserIds);
     const query = search.trim().toLowerCase();
     const selected = new Set(selectedCategoryIds);
-
-    // Быстрый доступ: subcategoryId -> categoryId
     const subToCat = new Map(subcategories.map((s) => [s.id, s.categoryId]));
 
-    return skills
-      .filter((skill) => {
-        // 1) Поиск
-        const matchesSearch =
-          query.length === 0 ||
-          skill.name.toLowerCase().includes(query) ||
-          skill.description.toLowerCase().includes(query);
+    const filtered = skills.filter((skill) => {
+      if (!filteredUserIdsSet.has(skill.userId)) return false;
 
-        if (!matchesSearch) return false;
+      const matchesSearch =
+        query.length === 0 ||
+        skill.name.toLowerCase().includes(query) ||
+        skill.description.toLowerCase().includes(query);
 
-        // 2) Категории/подкатегории
-        if (selected.size === 0) return true;
+      if (!matchesSearch) return false;
 
-        const categoryId = subToCat.get(skill.subcategoryId);
+      if (selected.size === 0) return true;
 
-        // true, если выбрали либо саму подкатегорию, либо её категорию
-        return (
-          selected.has(skill.subcategoryId) || (categoryId != null && selected.has(categoryId))
-        );
-      })
-      .map((skill) => skill.id);
+      const categoryId = subToCat.get(skill.subcategoryId);
+      return selected.has(skill.subcategoryId) || (categoryId != null && selected.has(categoryId));
+    });
+
+    return filtered.map((s) => s.id);
   }
 );
 

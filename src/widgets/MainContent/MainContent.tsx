@@ -1,7 +1,7 @@
 import styles from './MainContent.module.css';
 import { useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
-import { resetFilters } from '@/features/filters/slice';
+//import { resetFilters } from '@/features/filters/slice';
 import { selectSkillsError, selectSkillsStatus } from '@/features/skills/slice';
 import { selectUsersError, selectUsersStatus } from '@/features/users/slice';
 import { UsersSection } from '@/features/users/selectors';
@@ -20,7 +20,7 @@ const USERS_SECTION_LIMIT = 3;
 const RECOMMENDED_SECTION_LIMIT = 9;
 
 export const MainContent = () => {
-  const dispatch = useAppDispatch();
+  //const dispatch = useAppDispatch();
   const [selectedSection, setSelectedSection] = useState<UsersSection | null>(null);
   const mode = useSidebarMode();
 
@@ -106,13 +106,13 @@ export const MainContent = () => {
             }}
           />
 
-          {filteredSkillIds.length === 0 ? (  // ✅ Используем filteredSkillIds!
+          {filteredSkillIds.length === 0 ? (  
             <EmptyState
               title="Ничего не найдено"
               description="Попробуйте изменить фильтры или поисковый запрос."
             />
           ) : (
-            <SectionGrid skillIds={filteredSkillIds} />  // ✅ Передаем filteredSkillIds!
+            <SectionGrid skillIds={filteredSkillIds} />  
           )}
         </>
       ) : (
