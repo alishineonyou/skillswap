@@ -1,8 +1,6 @@
-// src/widgets/Header/Header.tsx
 import { Logo } from '@/shared/ui/Logo';
 import { Button } from '@/shared/ui/Button';
 import { SearchInput } from './components/SearchInput';
-// import { SkillDropMenu } from './components/SkillDropMenu';
 import { Link } from '@/shared/ui/Link';
 import { SkillsDropdownMenu } from './components/SkillsDropdownMenu'; 
 import styles from './Header.module.css';
@@ -26,18 +24,10 @@ export const Header = () => {
               О проекте
             </Link>
           </li>
-          <li>
-            <Link 
-            to="/skills" 
-            className={styles.navLink}>
-              Все навыки 
-            </Link>
-            <img 
-            src="/src/assets/chevron-down.svg" 
-            alt="Раскрыть список навыков" 
-            className={styles.chevronIcon}
-            />
+           <li>
+            <SkillsDropdownMenu />
           </li>
+
         </ul>
 
         <div className={styles.input}>
