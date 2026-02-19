@@ -1,91 +1,87 @@
 import { useState } from 'react';
+import { getSkillImageUrls } from '../../../shared/assets/skill-images';
 import styles from './SkillGallery.module.css';
 
 interface SkillGalleryProps {
-  images: string[]; // массив имён файлов изображений
+  images: string[]; // массив ключей изображений
 }
 
-const MAX_VISIBLE_THUMBNAILS = 3; // максимальное количество отображаемых миниатюр
+const MAX_VISIBLE_THUMBNAILS = 3;
 
 const SkillGallery: React.FC<SkillGalleryProps> = ({ images }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Если изображений нет, показываем заглушку
+  // Резолвим URL из ключей
+  const imageUrls = getSkillImageUrls(images);
+
   if (!images || images.length === 0) {
     return (
       <div className={styles.gallery}>
-        <div className={styles.mainImage}>
+        <div className={styles.mainImageContainer}>
           <img src="/images/placeholder.jpg" alt="Нет изображения" />
         </div>
       </div>
     );
   }
 
-  const currentImage = images[currentIndex];
-  
-  // Определяем, какие миниатюры показывать
   const getVisibleThumbnails = () => {
-    if (images.length <= MAX_VISIBLE_THUMBNAILS) {
-      return images;
+    if (imageUrls.length <= MAX_VISIBLE_THUMBNAILS) {
+      return imageUrls;
     }
-    
-    // Показываем первые MAX_VISIBLE_THUMBNAILS - 1 миниатюр и последнюю
-    const visibleCount = MAX_VISIBLE_THUMBNAILS - 1;
-    const lastIndex = images.length - 1;
-    
-    return images.slice(0, visibleCount).concat(images[lastIndex]);
+
+    // Берем первые (MAX_VISIBLE_THUMBNAILS - 1) изображений
+    const firstFew = imageUrls.slice(0, MAX_VISIBLE_THUMBNAILS - 1);
+
+    return [...firstFew, imageUrls[imageUrls.length - 1]];
   };
 
   const visibleThumbnails = getVisibleThumbnails();
-  const remainingCount = images.length - MAX_VISIBLE_THUMBNAILS;
+
+  // Количество скрытых изображений (без учета последнего)
+  const remainingCount = imageUrls.length - (MAX_VISIBLE_THUMBNAILS - 1) - 1;
 
   const handleThumbnailClick = (index: number) => {
     setCurrentIndex(index);
   };
 
-  //  оригинальный индекс для клика по миниатюре
-  const getOriginalIndex = (thumbnailIndex: number) => {
-    if (images.length <= MAX_VISIBLE_THUMBNAILS) {
+  const getOriginalIndex = (thumbnailIndex: number): number => {
+    if (imageUrls.length <= MAX_VISIBLE_THUMBNAILS) {
       return thumbnailIndex;
     }
-    
+
     // Если это последняя миниатюра (счет с 0)
     if (thumbnailIndex === MAX_VISIBLE_THUMBNAILS - 1) {
-      return images.length - 1;
+      return MAX_VISIBLE_THUMBNAILS - 1;
     }
-    
+
     return thumbnailIndex;
   };
 
   return (
     <div className={styles.gallery}>
-      {/* Основное изображение */}
       <div className={styles.mainImageContainer}>
         <img
-          src={`/images/skills/${currentImage}`}
+          src={imageUrls[currentIndex]}
           alt={`Изображение навыка ${currentIndex + 1}`}
           className={styles.mainImage}
         />
       </div>
 
-      {/* Вертикальный ряд миниатюр */}
       <div className={styles.thumbnails}>
-        {visibleThumbnails.map((image, index) => {
+        {visibleThumbnails.map((imageUrl, index) => {
           const originalIndex = getOriginalIndex(index);
-          const isLastWithRemaining = 
-            images.length > MAX_VISIBLE_THUMBNAILS && 
-            index === MAX_VISIBLE_THUMBNAILS - 1;
+          const isLastWithRemaining =
+            imageUrls.length > MAX_VISIBLE_THUMBNAILS && index === MAX_VISIBLE_THUMBNAILS - 1;
 
           return (
             <button
-              key={index}
+              key={`${originalIndex}-${index}`}
               className={`${styles.thumbnail} ${originalIndex === currentIndex ? styles.selected : ''}`}
               onClick={() => handleThumbnailClick(originalIndex)}
-              aria-label={`Выбрать изображение ${originalIndex + 1}`}
             >
               <div className={styles.thumbnailWrapper}>
-                <img 
-                  src={`/images/skills/${image}`} 
+                <img
+                  src={imageUrl}
                   alt={`Миниатюра ${originalIndex + 1}`}
                   className={styles.thumbnailImage}
                 />
