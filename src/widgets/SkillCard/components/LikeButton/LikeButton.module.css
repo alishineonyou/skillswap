@@ -42,6 +42,7 @@
 }
 
 .icon {
+  display: block;
   width: 24px;
   height: 24px;
   transition: transform 0.22s ease;
@@ -49,14 +50,18 @@
 
 .iconOutline {
   opacity: 1;
-  fill: var(--text-color, #253017);
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
   transition:
     opacity 0.2s ease,
-    fill 0.2s ease;
+    stroke 0.2s ease;
 }
 
 .iconOutlineActive {
   opacity: 0;
+  fill: none;
+  stroke-linejoin: round;
   transition: opacity 0.2s ease;
 }
 
@@ -125,6 +130,10 @@
 
 .animate::after {
   animation: like-wave 380ms ease-out;
+}
+
+.count {
+  font-size: var(--font-size-xs, 12px);
 }
 
 @keyframes like-pop {

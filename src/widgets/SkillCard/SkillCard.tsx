@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-
 import { useAppSelector } from '@/app/store/hooks';
 import type { EntityId } from '@/entities/base';
 import type { TagVariant } from '@/shared/ui/Tag';
@@ -16,7 +15,7 @@ export interface SkillCardProps {
   onClick?: (skillId: EntityId) => void;
 }
 
-const MAX_VISIBLE_WANT_TO_LEARN = 3;
+const MAX_VISIBLE_WANT_TO_LEARN = 2;
 
 const categoryToTagVariant = (categoryId: EntityId | null): TagVariant => {
   if (categoryId === 1) {
@@ -36,6 +35,12 @@ const categoryToTagVariant = (categoryId: EntityId | null): TagVariant => {
   }
   if (categoryId === 6) {
     return 'home';
+  }
+  if (categoryId === 7) {
+    return 'tech';
+  }
+  if (categoryId === 8) {
+    return 'sport';
   }
   return 'default';
 };
@@ -70,12 +75,14 @@ export const SkillCard = ({
     onClick?.(skillId);
   };
 
+  // Определяем вариант тега на основе категории
+  const tagVariant = categoryToTagVariant(skill.category?.id ?? null);
+
   return (
     <article className={rootClassName}>
       <div className={styles.like}>
         <LikeButton
           skillId={skillId}
-          count={skill.likes.length}
           size={variant === 'compact' ? 'sm' : 'md'}
         />
       </div>
@@ -93,8 +100,8 @@ export const SkillCard = ({
             Может научить:
           </Headline>
           <div className={styles.tags}>
-            <Tag variant={categoryToTagVariant(skill.category?.id ?? null)}>
-              {skill.subcategory?.name ?? skill.name}
+            <Tag variant={tagVariant}>
+              {skill.name} 
             </Tag>
           </div>
         </div>
@@ -114,7 +121,14 @@ export const SkillCard = ({
         </div>
       </div>
 
-      <Button type="button" variant="primary" size="medium" fullWidth onClick={handleOpenDetails}>
+      <Button
+        type="button"
+        variant="primary"
+        size="medium"
+        fullWidth
+        className={styles.actions}
+        onClick={handleOpenDetails}
+      >
         Подробнее
       </Button>
     </article>

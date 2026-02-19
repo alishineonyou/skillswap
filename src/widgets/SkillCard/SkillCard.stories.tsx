@@ -81,13 +81,16 @@ const mockSkills: Skill[] = [
 ];
 
 const createStoryStore = () => {
+  const usersState = {
+    items: mockUsers,
+    currentUserId: 2,
+    isLoading: false,
+    status: 'succeeded',
+    error: null,
+  } as RootState['users'];
+
   const preloadedState: RootState = {
-    users: {
-      items: mockUsers,
-      isLoading: false,
-      status: 'succeeded',
-      error: null,
-    },
+    users: usersState,
     skills: {
       items: mockSkills,
       isLoading: false,
