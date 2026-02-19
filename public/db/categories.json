@@ -4,49 +4,49 @@
       "id": 1,
       "name": "Бизнес и карьера",
       "color": "var(--color-tag-business)",
-      "icon": "briefcase"
+      "icon": "/src/assets/briefcase.svg"
     },
     {
       "id": 2,
       "name": "Творчество и искусство",
       "color": "var(--color-tag-art)",
-      "icon": "palette"
+      "icon": "/src/assets/palette.svg"
     },
     {
       "id": 3,
       "name": "Иностранные языки",
       "color": "var(--color-tag-language)",
-      "icon": "global"
+      "icon": "/src/assets/global.svg"
     },
     {
       "id": 4,
       "name": "Образование и развитие",
       "color": "var(--color-tag-education)",
-      "icon": "book"
+      "icon": "/src/assets/book.svg"
     },
     {
       "id": 5,
       "name": "Здоровье и лайфстайл",
       "color": "var(--color-tag-health)",
-      "icon": "lifestyle"
+      "icon": "/src/assets/lifestyle.svg"
     },
     {
       "id": 6,
       "name": "Дом и уют",
       "color": "var(--color-tag-home)",
-      "icon": "home"
+      "icon": "/src/assets/home.svg"
     },
     {
       "id": 7,
       "name": "IT и технологии",
       "color": "var(--color-tag-tech)",
-      "icon": "computer"
+      "icon": "/src/assets/idea.svg"
     },
     {
       "id": 8,
       "name": "Спорт и активный отдых",
       "color": "var(--color-tag-sport)",
-      "icon": "sport"
+      "icon": "/src/assets/sun.svg"
     }
   ],
   "subcategories": [

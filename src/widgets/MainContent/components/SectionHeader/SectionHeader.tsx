@@ -1,11 +1,11 @@
 import { Button, Headline } from '@/shared/ui';
 import { useAppSelector } from '@/app/store/hooks';
 import { selectHasAnyFilters } from '@/features/filters/selectors';
+import { selectFilteredSkillsCount } from '@/features/skills/selectors'; 
 import chevronRightIcon from '@/assets/chevron-right.svg';
 import chevronLeftIcon from '@/assets/chevron-left.svg';
 import sortIcon from '@/assets/sort.svg';
 import styles from './SectionHeader.module.css';
-import { selectDistinctFilteredUsersForExport } from '@/features/users/selectors.ts';
 
 export interface SectionHeaderProps {
   title: string;
@@ -31,10 +31,10 @@ export const SectionHeader = ({
   onBackClick,
 }: SectionHeaderProps) => {
   const hasFilters = useAppSelector(selectHasAnyFilters);
-  const filteredCount = useAppSelector(selectDistinctFilteredUsersForExport);
+  const filteredCount = useAppSelector(selectFilteredSkillsCount); // ✅ Теперь считает навыки!
 
   const displayTitle = hasFilters
-    ? `Подходящие предложения: ${filteredCount.length}`
+    ? `Подходящие предложения: ${filteredCount}`
     : title;
   const effectiveAppearance = hasFilters ? 'filtered' : appearance;
 

@@ -1,0 +1,170 @@
+/* src/widgets/Header/components/SkillsDropdownMenu/components/MenuPanel.module.css */
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.menuPanel {
+  position: absolute;
+  background: var(--base-color, #ffffff);
+  border: 1px solid #69735D;
+  border-radius: 12px;
+  z-index: 1000;
+  animation: fadeInScale 0.2s ease;
+  overflow-y: auto;
+}
+
+.container {
+  padding: 60px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.categoryRow {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Иконка */
+.iconButton {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.iconButton:hover {
+  transform: scale(1.1);
+}
+
+.iconButton:focus-visible {
+  outline: 2px solid var(--color-accent, #3b82f6);
+  outline-offset: 2px;
+}
+
+.categoryIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.categoryIconImage {
+  width: 24px;
+  height: 24px;
+}
+
+/* Контент справа */
+.contentColumn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.categoryButton {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--text-color, #000);
+  font-family: var(--font-family-heading, 'Jost');
+  font-weight: var(--font-weight-medium, 500);
+  font-size: var(--heading-h2-font-size, 24px);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.categoryButton:hover {
+  color: var(--color-accent, #abd27a);
+}
+
+.categoryButton:focus-visible {
+  outline: 2px solid var(--focus-color, #1a73e8);
+  outline-offset: 2px;
+}
+
+.categoryName {
+  display: block;
+}
+
+.subcategoryList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.subcategoryList li {
+  margin: 0;
+  padding: 0;
+}
+
+.subcategoryButton {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 4px 0;
+  background: none;
+  border: none;
+  color: var(--text-color, #000);
+  font-family: var(--font-family-base, 'Roboto');
+  font-size: var(--font-size-sm, 16px);
+  font-weight: var(--font-weight-regular, 400);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.subcategoryButton:hover {
+  color: var(--color-accent, #abd27a);
+  background-color: transparent;
+}
+
+.subcategoryButton:focus-visible {
+  outline: 2px solid var(--focus-color, #1a73e8);
+  outline-offset: 2px;
+}
+
+/* Скроллбар */
+.menuPanel::-webkit-scrollbar {
+  width: 8px;
+}
+
+.menuPanel::-webkit-scrollbar-track {
+  background: var(--bg-color, #f3f4f6);
+  border-radius: 4px;
+}
+
+.menuPanel::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+}
+
+.menuPanel::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
