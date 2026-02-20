@@ -133,7 +133,9 @@ export const MainContent = () => {
               description="Попробуйте изменить фильтры или поисковый запрос."
             />
           ) : (
-            <SectionGrid skillIds={displaySkillIds} />  
+            <SectionGrid skillIds={displaySkillIds}
+            infiniteScroll={true}
+            step={21}/>  
           )}
         </>
       ) : (
@@ -158,6 +160,8 @@ export const MainContent = () => {
                     skillIds={section.skillIds}
                     variant={isSelected ? 'full' : section.variant}
                     limit={isSelected ? undefined : section.limit}
+                    infiniteScroll={isSelected}
+                    step={21}
                   />
                 </li>
               );
