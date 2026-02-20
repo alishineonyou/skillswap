@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import React from 'react';
 import { Checkbox, Radio } from '@/shared/ui';
-import ChevronIcon from '@/assets/chevron-down.svg';
+import { ChevronDownIcon } from '@/shared/ui/icons/ChevronDownIcon';
 import styles from './Dropdown.module.css';
 
 // Описывает одну опцию в выпадающем списке
@@ -155,7 +155,10 @@ export const Dropdown: React.FC<DropdownProps> = ({
         aria-disabled={disabled}
       >
         {getDisplayText()}
-        <ChevronIcon aria-hidden="true"/> 
+        <ChevronDownIcon
+          className={clsx(styles.chevron, isOpen && styles.rotated)}
+          aria-hidden="true"
+        />
       </button>
 
       {isOpen && (
