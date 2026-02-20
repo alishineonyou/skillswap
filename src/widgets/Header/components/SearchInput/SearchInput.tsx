@@ -64,6 +64,7 @@ export const SearchInput = () => {
         }
         className={styles.searchInput}
         fullWidth={false}
+        hideHelper={true} 
       />
     </div>
   );
