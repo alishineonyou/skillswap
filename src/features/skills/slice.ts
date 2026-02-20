@@ -3,6 +3,7 @@ import type { AsyncStatus, EntityId } from '@/entities/base.ts';
 import skillsApi from '@/entities/skill/api';
 import type { CreateSkillDto, Skill, UpdateSkillDto } from '@/entities/skill/types';
 import { createUserWithSkill } from '@/features/users/thunks';
+import { storage } from '@/shared/lib/storage'; // ✅
 
 export interface SkillsState {
   items: Skill[];
@@ -33,16 +34,17 @@ const getNextId = (items: { id: EntityId }[]): EntityId =>
 
 export const initializeSkills = createAsyncThunk<Skill[], void>(
   'skills/initialize',
-  async () => skillsApi.getSkills(),
+  async () => {
+    const savedSkills = storage.loadSkills(); // ✅ загружаем из localStorage
+    if (savedSkills.length > 0) {
+      return savedSkills;
+    }
+    return skillsApi.getSkills();
+  },
   {
     condition: (_, { getState }) => {
       const state = (getState() as { skills: SkillsState }).skills;
-
-      if (state.isLoading) {
-        return false;
-      }
-
-      // Keep skills in memory after first successful fetch.
+      if (state.isLoading) return false;
       return state.status !== 'succeeded';
     },
   }
@@ -54,37 +56,37 @@ const skillsSlice = createSlice({
   reducers: {
     setSkills: (state, action: PayloadAction<Skill[]>) => {
       state.items = action.payload;
+      storage.saveSkills(action.payload); // ✅
     },
     createSkill: (state, action: PayloadAction<CreateSkillDto>) => {
-      state.items.push({
+      const newSkill = {
         id: getNextId(state.items),
         ...action.payload,
-      });
+      };
+      state.items.push(newSkill);
+      storage.saveSkills(state.items); // ✅
     },
     updateSkill: (state, action: PayloadAction<UpdateSkillPayload>) => {
       const skill = state.items.find((item) => item.id === action.payload.skillId);
-      if (!skill) {
-        return;
-      }
-
+      if (!skill) return;
       Object.assign(skill, action.payload.dto);
+      storage.saveSkills(state.items); // ✅
     },
     removeSkill: (state, action: PayloadAction<EntityId>) => {
       state.items = state.items.filter((item) => item.id !== action.payload);
+      storage.saveSkills(state.items); // ✅
     },
     toggleSkillLike: (state, action: PayloadAction<ToggleSkillLikePayload>) => {
       const skill = state.items.find((item) => item.id === action.payload.skillId);
-      if (!skill) {
-        return;
-      }
+      if (!skill) return;
 
       const alreadyLiked = skill.likes.includes(action.payload.userId);
       if (alreadyLiked) {
         skill.likes = skill.likes.filter((userId) => userId !== action.payload.userId);
-        return;
+      } else {
+        skill.likes.push(action.payload.userId);
       }
-
-      skill.likes.push(action.payload.userId);
+      storage.saveSkills(state.items); // ✅
     },
     setSkillsLoading: (state, action: PayloadAction<boolean>) => {
       state.isLoading = action.payload;
@@ -105,6 +107,7 @@ const skillsSlice = createSlice({
         state.items = action.payload;
         state.isLoading = false;
         state.status = 'succeeded';
+        storage.saveSkills(action.payload); // ✅
       })
       .addCase(initializeSkills.rejected, (state, action) => {
         state.isLoading = false;
@@ -113,6 +116,7 @@ const skillsSlice = createSlice({
       })
       .addCase(createUserWithSkill.fulfilled, (state, action) => {
         state.items.push(action.payload.skill);
+        storage.saveSkills(state.items); // ✅
       });
   },
   selectors: {
