@@ -1,4 +1,5 @@
 .content {
+  position: relative;
   display: grid;
   margin: 32px 52px 40px;
 }
@@ -19,11 +20,14 @@
 .description {
   margin: 0 0 28px;
   font-weight: var(--font-weight-regular, 400);
-  line-height: var( --body-line-height, 24px);
+  line-height: var(--body-line-height, 24px);
 }
 .icon {
-    display: flex;
-    gap: 16px;
-    margin: 0 0 24px;
-    justify-content: end;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: end;
+  gap: 16px;
+  margin: 0 0 24px;
 }
