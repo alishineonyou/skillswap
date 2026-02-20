@@ -1,13 +1,15 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import type { EntityId } from '@/entities/base';
+import { useAppSelector } from '@/app/store/hooks';
+import { selectSimilarSkills } from '@/features/skills/selectors';
 import { SkillCard } from '@/widgets/SkillCard';
 
 import styles from './SimilarSkills.module.css';
 
 export interface SimilarSkillsProps {
-  skills: { id: number }[];
+  skillId: EntityId;
   limit?: number;
 }
 
@@ -27,9 +29,12 @@ const VectorLeft = () => (
   </svg>
 );
 
-export const SimilarSkills = ({ skills, limit }: SimilarSkillsProps) => {
+export const SimilarSkills = ({ skillId, limit }: SimilarSkillsProps) => {
   const navigate = useNavigate();
-  const items = limit != null ? skills.slice(0, limit) : skills;
+
+  const selector = useMemo(() => selectSimilarSkills(skillId, limit ?? 4), [skillId, limit]);
+  const items = useAppSelector(selector);
+
   const maxOffset = Math.max(0, items.length - VISIBLE_COUNT);
   const [offset, setOffset] = useState(0);
 
@@ -37,8 +42,8 @@ export const SimilarSkills = ({ skills, limit }: SimilarSkillsProps) => {
     return null;
   }
 
-  const handleCardClick = (skillId: EntityId) => {
-    navigate(`/skill/${skillId}`);
+  const handleCardClick = (clickedSkillId: EntityId) => {
+    navigate(`/skill/${clickedSkillId}`);
   };
 
   const showLeftButton = offset > 0;
@@ -58,10 +63,7 @@ export const SimilarSkills = ({ skills, limit }: SimilarSkillsProps) => {
           <VectorLeft />
         </button>
         <div className={styles.gridViewport}>
-          <div
-            className={styles.gridTrack}
-            style={{ transform: `translateX(-${offset * 21.75}rem)` }}
-          >
+          <div className={styles.gridTrack} style={{ transform: `translateX(-${offset * 21.75}rem)` }}>
             {items.map((skill) => (
               <div key={skill.id} className={styles.gridCell}>
                 <SkillCard skillId={skill.id} onClick={handleCardClick} />

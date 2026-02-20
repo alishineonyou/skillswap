@@ -2,7 +2,7 @@ import { Modal } from '@/shared/ui/Modal/Modal';
 import NotificationIcon from '@/assets/notification.svg';
 import styles from './ExchangeModal.module.css'; // ← вернули
 
-type ExchangeModalProps = {
+export type ExchangeModalProps = {
   isOpen: boolean;
   onClose: () => void;
   onConfirm: () => void;

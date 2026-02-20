@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+
 import type { EntityId } from '@/entities/base';
 import { useAppSelector } from '@/app/store/hooks';
 import { selectSkillWithDetails } from '@/features/skills/selectors';
@@ -37,7 +38,7 @@ export const SkillInfo = ({ skillId, onExchangeClick }: SkillInfoProps) => {
           </Button>
         </div>
 
-        {/* здесь будет галерея / слот */}
+        {/* галерею подключит другой человек */}
       </div>
     </div>
   );

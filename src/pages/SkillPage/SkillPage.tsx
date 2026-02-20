@@ -8,10 +8,10 @@ import { useAppSelector } from '@/app/store/hooks';
 
 import { selectSkillWithDetails } from '@/features/skills/selectors';
 
-import { UserSidebar } from './components/UserSidebar/UserSidebar';
+import { UserSidebar } from './components/UserSidebar';
 import { SkillInfo } from './components/SkillInfo';
 import { SimilarSkills } from './components/SimilarSkills';
-import { ExchangeModal } from './components/ExchangeModal/ExchangeModal';
+import { ExchangeModal } from './components/ExchangeModal';
 
 import styles from './SkillPage.module.css';
 
@@ -28,16 +28,13 @@ const SkillPage = () => {
     Boolean((state.users as unknown as UsersAuthShape).currentUser)
   );
 
-  // skillId безопасно считаем всегда (без раннего return)
   const skillId: EntityId | null = useMemo(() => {
     const num = Number(id);
     return id && !Number.isNaN(num) ? (num as EntityId) : null;
   }, [id]);
 
-  // Все навыки (для вычисления похожих) — тоже всегда
   const allSkills = useAppSelector((state) => state.skills.items as Skill[]);
 
-  // Селектор текущего навыка — если skillId null, возвращаем "пустой" селектор
   const skillSelector = useMemo(() => {
     if (skillId == null) {
       return () => null;
@@ -55,7 +52,6 @@ const SkillPage = () => {
       .map((s) => ({ id: s.id }));
   }, [allSkills, skill]);
 
-  // Теперь ранний return можно делать — хуки уже вызваны
   if (skillId == null) {
     return <div>Некорректный id</div>;
   }
