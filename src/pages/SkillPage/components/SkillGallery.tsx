@@ -51,7 +51,7 @@ const SkillGallery: React.FC<SkillGalleryProps> = ({ images }) => {
 
     // Если это последняя миниатюра (счет с 0)
     if (thumbnailIndex === MAX_VISIBLE_THUMBNAILS - 1) {
-      return MAX_VISIBLE_THUMBNAILS - 1;
+      return imageUrls.length - 1; // ← ВОЗВРАЩАЕМ ПОСЛЕДНИЙ ИНДЕКС
     }
 
     return thumbnailIndex;
