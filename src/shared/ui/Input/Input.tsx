@@ -23,6 +23,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   endAdornment?: React.ReactNode;
   isLoading?: boolean;
   wrapperClassName?: string;
+  hideHelper?: boolean;
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
@@ -43,6 +44,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
     value,
     onChange,
     id,
+    hideHelper = false,
     ...rest
   } = props;
 
@@ -182,18 +184,20 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
         </div>
       </div>
 
-      <p
-        id={helper ? `${inputId}-helper` : undefined}
-        className={[
-          styles.inputHelper,
-          isError ? styles.helperError : '',
-          isSuccess ? styles.helperSuccess : '',
-        ]
-          .filter(Boolean)
-          .join(' ')}
-      >
-        {helper}
-      </p>
+      {!hideHelper && (
+        <p
+          id={helper ? `${inputId}-helper` : undefined}
+          className={[
+            styles.inputHelper,
+            isError ? styles.helperError : '',
+            isSuccess ? styles.helperSuccess : '',
+          ]
+            .filter(Boolean)
+            .join(' ')}
+        >
+          {helper}
+        </p>
+      )}
     </div>
   );
 });

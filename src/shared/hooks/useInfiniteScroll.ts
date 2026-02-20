@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 
 export const INITIAL_VISIBLE_ITEMS = 21; //пи первом рендере отображение 7 рядов по три карточки
 
 interface UseInfiniteScrollProps<T> {
   items: T[];
-  initialLimit?: number; //сколько показывать карточек
-  step?: number; //сколько подгружать за раз
+  initialLimit?: number;
+  step?: number;
 }
 
 export const useInfiniteScroll = <T>({
@@ -15,60 +15,47 @@ export const useInfiniteScroll = <T>({
 }: UseInfiniteScrollProps<T>) => {
   const [displayedItems, setDisplayedItems] = useState<T[]>([]);
   const [hasMore, setHasMore] = useState(true);
-  const [currentLimit, setCurrentLimit] = useState(initialLimit);
   const [isLoading, setIsLoading] = useState(false);
-
   const observerRef = useRef<IntersectionObserver | null>(null);
   const lastElementRef = useRef<HTMLDivElement | null>(null);
-  const containerRef = useRef<HTMLDivElement | null>(null);
 
+  // Инициализация - показываем первые initialLimit элементов
   useEffect(() => {
-    const initialItems = items.slice(0, initialLimit);
-    setDisplayedItems(initialItems);
-    setCurrentLimit(initialLimit);
+    setDisplayedItems(items.slice(0, initialLimit));
     setHasMore(items.length > initialLimit);
-    setIsLoading(false);
   }, [items, initialLimit]);
 
+  // Функция загрузки следующих элементов
   const loadMore = useCallback(() => {
-    if (!hasMore || isLoading) return;
+    if (isLoading || !hasMore) return;
+
     setIsLoading(true);
-    const nextLimit = Math.min(currentLimit + step, items.length);
-    const newItems = items.slice(currentLimit, nextLimit);
+    
+    // Имитируем задержку сети (можно убрать в реальном проекте)
+    setTimeout(() => {
+      setDisplayedItems(prev => {
+        const nextItems = items.slice(0, prev.length + step);
+        setHasMore(nextItems.length < items.length);
+        return nextItems;
+      });
+      setIsLoading(false);
+    }, 300);
+  }, [items, isLoading, hasMore, step]);
 
-    setDisplayedItems((prev) => [...prev, ...newItems]);
-    setCurrentLimit(nextLimit);
-    setIsLoading(false);
-
-    if (nextLimit >= items.length) {
-      setHasMore(false);
-    }
-  }, [currentLimit, hasMore, isLoading, items, step]);
-
+  // Настройка Intersection Observer
   useEffect(() => {
-    if (!hasMore || isLoading) return;
-    if (observerRef.current) {
-      observerRef.current.disconnect();
-    }
+    if (!lastElementRef.current || !hasMore) return;
 
     observerRef.current = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && hasMore && !isLoading) {
-            loadMore();
-          }
-        });
+        if (entries[0].isIntersecting && !isLoading) {
+          loadMore();
+        }
       },
-      {
-        root: containerRef.current,
-        rootMargin: '200px',
-        threshold: 0,
-      }
+      { threshold: 0.1, rootMargin: '100px' }
     );
 
-    if (lastElementRef.current) {
-      observerRef.current.observe(lastElementRef.current);
-    }
+    observerRef.current.observe(lastElementRef.current);
 
     return () => {
       if (observerRef.current) {
@@ -82,6 +69,5 @@ export const useInfiniteScroll = <T>({
     hasMore,
     isLoading,
     lastElementRef,
-    containerRef,
   };
 };
