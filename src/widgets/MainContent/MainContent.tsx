@@ -117,7 +117,7 @@ export const MainContent = () => {
           ) : (
             <SectionGrid skillIds={displaySkillIds}
             infiniteScroll={true}
-            step={20}/>  
+            step={21}/>  
           )}
         </>
       ) : (
@@ -143,7 +143,7 @@ export const MainContent = () => {
                     variant={isSelected ? 'full' : section.variant}
                     limit={isSelected ? undefined : section.limit}
                     infiniteScroll={isSelected}
-                    step={20}
+                    step={21}
                   />
                 </li>
               );

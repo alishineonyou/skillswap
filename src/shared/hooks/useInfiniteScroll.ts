@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+export const INITIAL_VISIBLE_ITEMS = 21; //пи первом рендере отображение 7 рядов по три карточки
+
 interface UseInfiniteScrollProps<T> {
   items: T[];
   initialLimit?: number; //сколько показывать карточек
@@ -8,8 +10,8 @@ interface UseInfiniteScrollProps<T> {
 
 export const useInfiniteScroll = <T>({
   items,
-  initialLimit = 21,
-  step = 20,
+  initialLimit = INITIAL_VISIBLE_ITEMS,
+  step = 21,
 }: UseInfiniteScrollProps<T>) => {
   const [displayedItems, setDisplayedItems] = useState<T[]>([]);
   const [hasMore, setHasMore] = useState(true);
@@ -25,15 +27,16 @@ export const useInfiniteScroll = <T>({
     setDisplayedItems(initialItems);
     setCurrentLimit(initialLimit);
     setHasMore(items.length > initialLimit);
+    setIsLoading(false);
   }, [items, initialLimit]);
 
   const loadMore = useCallback(() => {
     if (!hasMore || isLoading) return;
     setIsLoading(true);
-    const nextLimit = currentLimit + step;
+    const nextLimit = Math.min(currentLimit + step, items.length);
     const newItems = items.slice(currentLimit, nextLimit);
 
-    setDisplayedItems(prev => [...prev, ...newItems]);
+    setDisplayedItems((prev) => [...prev, ...newItems]);
     setCurrentLimit(nextLimit);
     setIsLoading(false);
 
