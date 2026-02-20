@@ -63,11 +63,12 @@ export const UserInfo = ({
     return city?.name ?? null;
   });
 
-  // Генерируем аватарку на основе email и пола
+  // Генерируем аватар: если есть сохранённый avatarSeed - используем его (выбор на регистрации)
   const avatarUrl = useAvatar({
     email: user?.email || `user-${userId}@example.com`,
     gender: user?.gender,
     size: SIZE_TO_PIXELS[size],
+    avatarSeed: user?.avatarSeed,
   });
 
   if (!user) return null;

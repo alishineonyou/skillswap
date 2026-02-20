@@ -11,6 +11,8 @@ export interface User {
   registrationDate: ISODateString;
   skillInterests: EntityId[];
   passwordHash: string;
+  /** Seed для генерации аватара (DiceBear); при выборе «Сгенерировать другой» на регистрации */
+  avatarSeed?: string | null;
 }
 
 export type UsersResponse = User[];

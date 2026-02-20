@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/tool
 import type { AsyncStatus, EntityId } from '@/entities/base.ts';
 import usersApi from '@/entities/user/api';
 import type { UpdateUserDto, User } from '@/entities/user/types';
+import { createUserWithSkill } from './thunks';
 
 export interface UsersState {
   items: User[];
@@ -81,6 +82,21 @@ const usersSlice = createSlice({
         state.isLoading = false;
         state.status = 'failed';
         state.error = action.error.message ?? 'Ошибка при загрузке пользователей';
+      })
+      .addCase(createUserWithSkill.pending, (state) => {
+        state.isLoading = true;
+        state.status = 'loading';
+        state.error = null;
+      })
+      .addCase(createUserWithSkill.fulfilled, (state, action) => {
+        state.items.push(action.payload.user);
+        state.isLoading = false;
+        state.status = 'succeeded';
+      })
+      .addCase(createUserWithSkill.rejected, (state, action) => {
+        state.isLoading = false;
+        state.status = 'failed';
+        state.error = action.payload ?? action.error.message ?? 'Ошибка регистрации';
       });
   },
   selectors: {
