@@ -1,4 +1,4 @@
-import type { AuthUser, StoredAuthUser } from './types';
+import type { AuthUser, StoredAuthUser } from '@/features/auth/types';
 
 export const USERS = 'USERS';
 export const SKILLS = 'SKILLS';
@@ -54,11 +54,10 @@ const safeParse = <T>(json: string | null, fallback: T): T => {
   }
 };
 
+// ========== USERS ==========
 export const saveUsers = (users: StoredAuthUser[]): void => {
   const storage = getStorage();
-  if (!storage) {
-    return;
-  }
+  if (!storage) return;
 
   try {
     storage.setItem(USERS, JSON.stringify(users));
@@ -69,9 +68,7 @@ export const saveUsers = (users: StoredAuthUser[]): void => {
 
 export const loadUsers = (): StoredAuthUser[] => {
   const storage = getStorage();
-  if (!storage) {
-    return [];
-  }
+  if (!storage) return [];
 
   try {
     const parsed = safeParse<unknown>(storage.getItem(USERS), []);
@@ -86,11 +83,34 @@ export const loadUsers = (): StoredAuthUser[] => {
   }
 };
 
+// ========== SKILLS ==========
+export const saveSkills = (skills: any[]): void => {
+  const storage = getStorage();
+  if (!storage) return;
+
+  try {
+    storage.setItem(SKILLS, JSON.stringify(skills));
+  } catch {
+    // noop
+  }
+};
+
+export const loadSkills = (): any[] => {
+  const storage = getStorage();
+  if (!storage) return [];
+
+  try {
+    const parsed = safeParse<unknown>(storage.getItem(SKILLS), []);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
+// ========== CURRENT USER ==========
 export const setCurrentUser = (user: AuthUser): void => {
   const storage = getStorage();
-  if (!storage) {
-    return;
-  }
+  if (!storage) return;
 
   try {
     storage.setItem(CURRENT_USER, JSON.stringify(user));
@@ -101,9 +121,7 @@ export const setCurrentUser = (user: AuthUser): void => {
 
 export const getCurrentUser = (): AuthUser | null => {
   const storage = getStorage();
-  if (!storage) {
-    return null;
-  }
+  if (!storage) return null;
 
   try {
     const parsed = safeParse<unknown>(storage.getItem(CURRENT_USER), null);
@@ -120,22 +138,20 @@ export const getCurrentUser = (): AuthUser | null => {
 
 export const clearCurrentUser = (): void => {
   const storage = getStorage();
-  if (!storage) {
-    return;
-  }
+  if (!storage) return;
 
   try {
     storage.removeItem(CURRENT_USER);
+    storage.removeItem(AUTH_TOKEN);
   } catch {
     // noop
   }
 };
 
+// ========== AUTH TOKEN ==========
 export const setToken = (token: string): void => {
   const storage = getStorage();
-  if (!storage) {
-    return;
-  }
+  if (!storage) return;
 
   try {
     storage.setItem(AUTH_TOKEN, token);
@@ -146,9 +162,7 @@ export const setToken = (token: string): void => {
 
 export const getToken = (): string | null => {
   const storage = getStorage();
-  if (!storage) {
-    return null;
-  }
+  if (!storage) return null;
 
   try {
     return storage.getItem(AUTH_TOKEN);
@@ -164,11 +178,10 @@ export const isAuthenticated = (): boolean => {
   return Boolean(user && token);
 };
 
+// ========== UTILS ==========
 export const clearAll = (): void => {
   const storage = getStorage();
-  if (!storage) {
-    return;
-  }
+  if (!storage) return;
 
   try {
     storage.removeItem(USERS);
@@ -178,4 +191,19 @@ export const clearAll = (): void => {
   } catch {
     // noop
   }
+};
+
+// ========== ЕДИНЫЙ ОБЪЕКТ ДЛЯ УДОБСТВА ==========
+export const storage = {
+  saveUsers,
+  loadUsers,
+  saveSkills,
+  loadSkills,
+  setCurrentUser,
+  getCurrentUser,
+  clearCurrentUser,
+  setToken,
+  getToken,
+  isAuthenticated,
+  clearAll,
 };

@@ -5,7 +5,7 @@ import { AuthLayout } from '@/pages/Layout/AuthLayout';
 import { MainPage } from '@/pages/MainPage/MainPage';
 import LoginPage from '@/pages/LoginPage';
 //import { RegisterPage } from '@/pages/RegisterPage';
-import ProfilePage from '@/pages/ProfilePage';
+//import ProfilePage from '@/pages/ProfilePage  и добавить в Routes <Route path="profile" element={<ProfilePage />} />';
 import SkillPage from '@/pages/SkillPage/SkillPage';
 import FavoritesPage from '@/pages/FavoritesPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
@@ -20,7 +20,6 @@ export const AppRouter = () => {
         <Route path="/" element={<Layout />}>
         <Route index element={<MainPage />} />
         <Route path="about" element={<AboutPage />} />
-        <Route path="profile" element={<ProfilePage />} />
         <Route path="skill/:id" element={<SkillPage />} />
         <Route path="favorites" element={<FavoritesPage />} />
         <Route path="*" element={<NotFoundPage />} />
