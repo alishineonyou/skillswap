@@ -1,25 +1,16 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
+import { initializeCategories } from '@/features/categories/slice';
 import { Input } from '@/shared/ui/Input';
 import { Button } from '@/shared/ui/Button';
 import { Select } from '@/shared/ui/Select';
 import type { SelectOption } from '@/shared/ui/Select';
-import { StepIndicator } from '@/pages/RegisterPage/components/StepIndicator/StepIndicator';
+import type { RegistrationData } from '@/pages/RegisterPage/types';
 import { ImageUpload } from './components/ImageUpload';
 import schoolBoardIcon from '@/assets/school-board.svg';
 import styles from './Step3Skill.module.css';
 
 const DESCRIPTION_MAX_LENGTH = 500;
-
-interface Category {
-  id: number;
-  name: string;
-}
-
-interface Subcategory {
-  id: number;
-  name: string;
-  categoryId: number;
-}
 
 interface TeachSkillData {
   name: string;
@@ -31,26 +22,22 @@ interface TeachSkillData {
 
 export interface Step3SkillProps {
   data: { teachSkill: TeachSkillData };
-  onUpdate: (update: { teachSkill: Partial<TeachSkillData> }) => void;
+  onUpdate: (data: Partial<RegistrationData>) => void;
   onNext: () => void;
   onBack: () => void;
 }
 
 export function Step3Skill({ data, onUpdate, onNext, onBack }: Step3SkillProps) {
   const { teachSkill } = data;
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [subcategories, setSubcategories] = useState<Subcategory[]>([]);
+  const dispatch = useAppDispatch();
+  const categories = useAppSelector((state) => state.categories.categories);
+  const subcategories = useAppSelector((state) => state.categories.subcategories);
+  const loadError = useAppSelector((state) => state.categories.error);
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    fetch('/db/categories.json')
-      .then((res) => res.json())
-      .then((json: { categories: Category[]; subcategories: Subcategory[] }) => {
-        setCategories(json.categories ?? []);
-        setSubcategories(json.subcategories ?? []);
-      })
-      .catch(() => {});
-  }, []);
+    dispatch(initializeCategories());
+  }, [dispatch]);
 
   const subcategoriesForCategory = subcategories.filter(
     (s) => s.categoryId === teachSkill.categoryId
@@ -137,9 +124,6 @@ export function Step3Skill({ data, onUpdate, onNext, onBack }: Step3SkillProps) 
 
   return (
     <div className={styles.root}>
-      <div className={styles.stepIndicatorWrap}>
-        <StepIndicator currentStep={3} />
-      </div>
       <div className={styles.columns}>
         <div className={styles.left}>
           <form className={styles.form} onSubmit={handleSubmit} noValidate>
@@ -150,8 +134,13 @@ export function Step3Skill({ data, onUpdate, onNext, onBack }: Step3SkillProps) 
             onChange={handleNameChange}
             error={nameError ?? false}
           />
-
+          
           <div className={styles.formBody}>
+          {loadError && (
+            <p className={styles.loadError} role="alert">
+              {loadError}
+            </p>
+          )}
           <Select
             label="Категория навыка"
             placeholder="Выберите категорию навыка"
