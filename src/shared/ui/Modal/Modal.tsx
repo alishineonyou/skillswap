@@ -46,6 +46,9 @@ export interface ModalProps {
   
   /** Дополнительные классы */
   className?: string;
+
+  /** Скрывать системную кнопку */
+  hideButton?: boolean;  // ← ДОБАВЛЕНО
 }
 
 export const Modal = ({
@@ -62,6 +65,7 @@ export const Modal = ({
   closeOnEscape = true,
   closeOnOverlayClick = true,
   className,
+  hideButton,                 // ← ДОБАВЛЕНО
 }: ModalProps) => {
   const modalRef = useRef<HTMLDivElement>(null);
   const previouslyFocusedElement = useRef<HTMLElement | null>(null);
@@ -181,15 +185,18 @@ export const Modal = ({
         {children}
         
       
-        <Button
-          variant={buttonVariant}
-          fullWidth={buttonFullWidth}
-          onClick={onButtonClick || onClose}
-          className={styles.button}
-          autoFocus
-        >
-          {buttonText}
-        </Button>
+        {!hideButton && (           /* ← ДОБАВЛЕНО УСЛОВИЕ */
+          <Button
+            variant={buttonVariant}
+            fullWidth={buttonFullWidth}
+            onClick={onButtonClick || onClose}
+            className={styles.button}
+            autoFocus
+          >
+            {buttonText}
+          </Button>
+        )}
+
       </div>
     </div>,
     document.body
