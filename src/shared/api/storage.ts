@@ -37,3 +37,53 @@ export async function uploadSkillImages(files: File[]): Promise<string[]> {
   const urls = await Promise.all(files.map((file) => uploadSkillImage(file)));
   return urls;
 }
+
+/** Валидация изображений перед загрузкой: только image/*. */
+function validateImageFiles(files: File[]): void {
+  const invalid = files.find((f) => !f.type.startsWith('image/'));
+  if (invalid) {
+    throw new Error(`Недопустимый тип файла: ${invalid.name}. Разрешены только изображения.`);
+  }
+}
+
+/**
+ * Загрузка изображений в Supabase Storage с откатом при ошибке:
+ * при провале удаляет уже загруженные файлы.
+ */
+export async function uploadSkillImagesWithRollback(files: File[]): Promise<string[]> {
+  if (files.length === 0) return [];
+  validateImageFiles(files);
+
+  const supabase = getClient();
+  const urls: string[] = [];
+  const paths: string[] = [];
+
+  for (const file of files) {
+    const ext = file.name.split('.').pop() ?? 'jpg';
+    const path = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+
+    const { error } = await supabase.storage.from(BUCKET_SKILL_IMAGES).upload(path, file, {
+      cacheControl: '3600',
+      upsert: false,
+    });
+
+    if (error) {
+      if (paths.length > 0) {
+        await supabase.storage.from(BUCKET_SKILL_IMAGES).remove(paths);
+      }
+      throw new Error(`Не удалось загрузить изображения: ${error.message}`);
+    }
+
+    paths.push(path);
+    const { data } = supabase.storage.from(BUCKET_SKILL_IMAGES).getPublicUrl(path);
+    urls.push(data.publicUrl);
+  }
+
+  return urls;
+}
+
+export const storageService = {
+  uploadSkillImage,
+  uploadSkillImages,
+  uploadSkillImagesWithRollback,
+};

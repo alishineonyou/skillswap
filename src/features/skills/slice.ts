@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/tool
 import type { AsyncStatus, EntityId } from '@/entities/base.ts';
 import skillsApi from '@/entities/skill/api';
 import type { CreateSkillDto, Skill, UpdateSkillDto } from '@/entities/skill/types';
+import { createUserWithSkill } from '@/features/users/thunks';
 
 export interface SkillsState {
   items: Skill[];
@@ -109,6 +110,9 @@ const skillsSlice = createSlice({
         state.isLoading = false;
         state.status = 'failed';
         state.error = action.error.message ?? 'Failed to load skills';
+      })
+      .addCase(createUserWithSkill.fulfilled, (state, action) => {
+        state.items.push(action.payload.skill);
       });
   },
   selectors: {

@@ -8,6 +8,8 @@ export interface UseAvatarProps {
   email: string;
   gender?: Gender;
   size?: number;
+  /** Сохранённый seed с регистрации — если есть, используется для стабильного аватара */
+  avatarSeed?: string | null;
 }
 
 // Функция для преобразования email в seed (без изменений)
@@ -25,10 +27,11 @@ export const useAvatar = ({
   email,
   gender = 'other',
   size = 56,
+  avatarSeed,
 }: UseAvatarProps) => {
   const avatarUrl = useMemo(() => {
     try {
-      const seed = emailToSeed(email);
+      const seed = avatarSeed ?? emailToSeed(email);
 
       // Базовые настройки для всех
       const baseOptions: Record<string, any> = {
@@ -75,7 +78,7 @@ export const useAvatar = ({
       const initials = email.charAt(0).toUpperCase();
       return `https://ui-avatars.com/api/?name=${initials}&background=random&size=${size}`;
     }
-  }, [email, gender, size]);
+  }, [email, gender, size, avatarSeed]);
 
   return avatarUrl;
 };
