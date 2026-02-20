@@ -1,151 +1,173 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { AsyncStatus, EntityId } from '@/entities/base.ts';
-import skillsApi from '@/entities/skill/api';
-import type { CreateSkillDto, Skill, UpdateSkillDto } from '@/entities/skill/types';
-import { createUserWithSkill } from '@/features/users/thunks';
-import { storage } from '@/shared/lib/storage'; 
+import usersApi from '@/entities/user/api';
+import type { UpdateUserDto, User } from '@/entities/user/types';
+import type { StoredAuthUser } from '@/features/auth/types';
+import type { Gender } from '@/entities/base';
+import { createUserWithSkill } from './thunks';
+import { storage } from '@/shared/lib/storage';
 
-export interface SkillsState {
-  items: Skill[];
+export interface UsersState {
+  items: User[];
   isLoading: boolean;
   status: AsyncStatus;
   error: string | null;
 }
 
-interface UpdateSkillPayload {
-  skillId: EntityId;
-  dto: UpdateSkillDto;
-}
-
-interface ToggleSkillLikePayload {
-  skillId: EntityId;
+interface UpdateUserPayload {
   userId: EntityId;
+  dto: UpdateUserDto;
 }
 
-const initialState: SkillsState = {
+const initialState: UsersState = {
   items: [],
   isLoading: false,
   status: 'idle',
   error: null,
 };
 
-const getNextId = (items: { id: EntityId }[]): EntityId =>
-  items.length ? Math.max(...items.map((item) => item.id)) + 1 : 1;
+// Конвертация StoredAuthUser → User
+const convertStoredToUser = (stored: StoredAuthUser): User => ({
+  id: stored.id,
+  name: stored.name,
+  email: stored.email,
+  about: typeof stored.about === 'string' ? stored.about : '',
+  cityId: typeof stored.cityId === 'number' ? stored.cityId : 0,
+  dateOfBirth: typeof stored.dateOfBirth === 'string' ? stored.dateOfBirth : '',
+  gender: (stored.gender as Gender) || 'other',
+  registrationDate: typeof stored.registrationDate === 'string' 
+    ? stored.registrationDate 
+    : new Date().toISOString().split('T')[0],
+  skillInterests: Array.isArray(stored.skillInterests) ? stored.skillInterests : [],
+  passwordHash: stored.passwordHash,
+  avatarSeed: typeof stored.avatarSeed === 'string' ? stored.avatarSeed : null,
+});
 
-export const initializeSkills = createAsyncThunk<Skill[], void>(
-  'skills/initialize',
+// Конвертация User → StoredAuthUser
+const convertUserToStored = (user: User): StoredAuthUser => ({
+  id: user.id,
+  email: user.email,
+  name: user.name,
+  passwordHash: user.passwordHash,
+  avatar: null,  
+  avatarSeed: user.avatarSeed,
+  cityId: user.cityId,
+  gender: user.gender,
+  dateOfBirth: user.dateOfBirth,
+  about: user.about,
+  skillInterests: user.skillInterests,
+  registrationDate: user.registrationDate,
+});
+
+export const initializeUsers = createAsyncThunk<User[], void>(
+  'users/initialize',
   async () => {
-    const savedSkills = storage.loadSkills(); 
-    if (savedSkills.length > 0) {
-      return savedSkills;
+    const savedUsers = storage.loadUsers(); // StoredAuthUser[]
+    
+    if (savedUsers.length > 0) {
+      return savedUsers.map(convertStoredToUser); // → User[]
     }
-    return skillsApi.getSkills();
+    
+    return usersApi.getUsers(); // User[]
   },
   {
     condition: (_, { getState }) => {
-      const state = (getState() as { skills: SkillsState }).skills;
+      const state = (getState() as { users: UsersState }).users;
       if (state.isLoading) return false;
       return state.status !== 'succeeded';
     },
   }
 );
 
-const skillsSlice = createSlice({
-  name: 'skills',
+const usersSlice = createSlice({
+  name: 'users',
   initialState,
   reducers: {
-    setSkills: (state, action: PayloadAction<Skill[]>) => {
+    setUsers: (state, action: PayloadAction<User[]>) => {
       state.items = action.payload;
-      storage.saveSkills(action.payload); 
+      storage.saveUsers(action.payload.map(convertUserToStored));
     },
-    createSkill: (state, action: PayloadAction<CreateSkillDto>) => {
-      const newSkill = {
-        id: getNextId(state.items),
-        ...action.payload,
-      };
-      state.items.push(newSkill);
-      storage.saveSkills(state.items); 
+    addUser: (state, action: PayloadAction<User>) => {
+      state.items.push(action.payload);
+      storage.saveUsers(state.items.map(convertUserToStored));
     },
-    updateSkill: (state, action: PayloadAction<UpdateSkillPayload>) => {
-      const skill = state.items.find((item) => item.id === action.payload.skillId);
-      if (!skill) return;
-      Object.assign(skill, action.payload.dto);
-      storage.saveSkills(state.items); 
+    updateUser: (state, action: PayloadAction<UpdateUserPayload>) => {
+      const user = state.items.find((item) => item.id === action.payload.userId);
+      if (!user) return;
+      Object.assign(user, action.payload.dto);
+      storage.saveUsers(state.items.map(convertUserToStored));
     },
-    removeSkill: (state, action: PayloadAction<EntityId>) => {
+    removeUser: (state, action: PayloadAction<EntityId>) => {
       state.items = state.items.filter((item) => item.id !== action.payload);
-      storage.saveSkills(state.items); 
+      storage.saveUsers(state.items.map(convertUserToStored));
     },
-    toggleSkillLike: (state, action: PayloadAction<ToggleSkillLikePayload>) => {
-      const skill = state.items.find((item) => item.id === action.payload.skillId);
-      if (!skill) return;
-
-      const alreadyLiked = skill.likes.includes(action.payload.userId);
-      if (alreadyLiked) {
-        skill.likes = skill.likes.filter((userId) => userId !== action.payload.userId);
-      } else {
-        skill.likes.push(action.payload.userId);
-      }
-      storage.saveSkills(state.items); 
-    },
-    setSkillsLoading: (state, action: PayloadAction<boolean>) => {
+    setUsersLoading: (state, action: PayloadAction<boolean>) => {
       state.isLoading = action.payload;
       state.status = action.payload ? 'loading' : state.status;
     },
-    setSkillsError: (state, action: PayloadAction<string | null>) => {
+    setUsersError: (state, action: PayloadAction<string | null>) => {
       state.error = action.payload;
     },
   },
   extraReducers: (builder) => {
     builder
-      .addCase(initializeSkills.pending, (state) => {
+      .addCase(initializeUsers.pending, (state) => {
         state.isLoading = true;
         state.status = 'loading';
         state.error = null;
       })
-      .addCase(initializeSkills.fulfilled, (state, action) => {
+      .addCase(initializeUsers.fulfilled, (state, action) => {
         state.items = action.payload;
         state.isLoading = false;
         state.status = 'succeeded';
-        storage.saveSkills(action.payload); 
+        storage.saveUsers(action.payload.map(convertUserToStored));
       })
-      .addCase(initializeSkills.rejected, (state, action) => {
+      .addCase(initializeUsers.rejected, (state, action) => {
         state.isLoading = false;
         state.status = 'failed';
-        state.error = action.error.message ?? 'Failed to load skills';
+        state.error = action.error.message ?? 'Ошибка при загрузке пользователей';
+      })
+      .addCase(createUserWithSkill.pending, (state) => {
+        state.isLoading = true;
+        state.status = 'loading';
+        state.error = null;
       })
       .addCase(createUserWithSkill.fulfilled, (state, action) => {
-        state.items.push(action.payload.skill);
-        storage.saveSkills(state.items); 
+        state.items.push(action.payload.user);
+        state.isLoading = false;
+        state.status = 'succeeded';
+        storage.saveUsers(state.items.map(convertUserToStored));
+      })
+      .addCase(createUserWithSkill.rejected, (state, action) => {
+        state.isLoading = false;
+        state.status = 'failed';
+        state.error = action.payload ?? action.error.message ?? 'Ошибка регистрации';
       });
   },
   selectors: {
-    selectAllSkills: (state) => state.items,
-    selectSkillById: (state, skillId: EntityId) => state.items.find((skill) => skill.id === skillId),
-    selectSkillsByUserId: (state, userId: EntityId) => state.items.filter((skill) => skill.userId === userId),
-    selectSkillsLoading: (state) => state.isLoading,
-    selectSkillsStatus: (state) => state.status,
-    selectSkillsError: (state) => state.error,
+    selectAllUsers: (state) => state.items,
+    selectUserById: (state, userId: EntityId) => state.items.find((user) => user.id === userId),
+    selectUsersLoading: (state) => state.isLoading,
+    selectUsersStatus: (state) => state.status,
+    selectUsersError: (state) => state.error,
   },
 });
 
 export const {
-  setSkills,
-  createSkill,
-  updateSkill,
-  removeSkill,
-  toggleSkillLike,
-  setSkillsLoading,
-  setSkillsError,
-} = skillsSlice.actions;
+  setUsers,
+  addUser,
+  updateUser,
+  removeUser,
+  setUsersLoading,
+  setUsersError,
+} = usersSlice.actions;
 
 export const {
-  selectAllSkills,
-  selectSkillById,
-  selectSkillsByUserId,
-  selectSkillsLoading,
-  selectSkillsStatus,
-  selectSkillsError,
-} = skillsSlice.selectors;
+  selectAllUsers,
+  selectUserById,
+  selectUsersLoading,
+  selectUsersStatus,
+  selectUsersError,
+} = usersSlice.selectors;
 
-export const skillsReducer = skillsSlice.reducer;
+export const usersReducer = usersSlice.reducer;

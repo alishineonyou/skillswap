@@ -129,18 +129,8 @@ export const selectFilteredSkillIds = createSelector(
   [selectSkills, selectUsers, selectSearch, selectGender, selectSelectedCityIds, selectSelectedCategoryIds, selectSubcategories],
   (skills, users, search, gender, cityIds, selectedCategoryIds, subcategories) => {
 
-    console.log('🎯 ===== НАЧАЛО ФИЛЬТРАЦИИ =====');
-    console.log('1. Выбранные категории:', selectedCategoryIds);
-    
     // Создаем карту подкатегорий
     const subToCat = new Map(subcategories.map(s => [s.id, s.categoryId]));
-    console.log('🔍 subToCat.get(2):', subToCat.get(2));
-console.log('🔍 Все записи с id=2 в subcategories:', 
-  subcategories.filter(s => s.id === 2).map(s => ({ 
-    name: s.name, 
-    categoryId: s.categoryId 
-  }))
-);
 
     // Фильтруем пользователей
     const filteredUserIds = users
@@ -150,74 +140,29 @@ console.log('🔍 Все записи с id=2 в subcategories:',
         return true;
       })
       .map(u => u.id);
-    
-    console.log('3. Отфильтровано пользователей:', filteredUserIds.length);
 
     const query = search.trim().toLowerCase();
     const selectedSet = new Set(selectedCategoryIds);
 
-    // Типизируем результат анализа
-    type SkillAnalysis = {
-      id: number;
-      name: string;
-      userId: number;
-      subcategoryId: number;
-      userOk: boolean;
-      searchOk: boolean;
-      categoryOk: boolean;
-      categoryReason: string;
-      passed: boolean;
-    };
+    return skills
+      .filter(skill => {
+        // Проверка пользователя
+        if (!filteredUserIds.includes(skill.userId)) return false;
 
-    // Анализируем каждый навык
-    const results: SkillAnalysis[] = skills.map(skill => {
-      const userOk = filteredUserIds.includes(skill.userId);
-      const searchOk = query.length === 0 || 
-        skill.name.toLowerCase().includes(query) || 
-        skill.description.toLowerCase().includes(query);
-      
-      let categoryOk = true;
-      let categoryReason = 'нет фильтра';
-      
-      if (selectedSet.size > 0) {
+        // Поиск
+        const matchesSearch = query.length === 0 || 
+          skill.name.toLowerCase().includes(query) || 
+          skill.description.toLowerCase().includes(query);
+        
+        if (!matchesSearch) return false;
+
+        // Категории
+        if (selectedSet.size === 0) return true;
+
         const catId = subToCat.get(skill.subcategoryId);
-        categoryOk = selectedSet.has(skill.subcategoryId) || (catId != null && selectedSet.has(catId));
-        categoryReason = `subId=${skill.subcategoryId}, catId=${catId}, ${categoryOk ? '✅' : '❌'}`;
-      }
-
-      return {
-        id: skill.id,
-        name: skill.name.substring(0, 20),
-        userId: skill.userId,
-        subcategoryId: skill.subcategoryId,
-        userOk,
-        searchOk,
-        categoryOk,
-        categoryReason,
-        passed: userOk && searchOk && categoryOk
-      };
-    });
-
-    // Группировка по категориям
-    const byCategory = new Map<number | string, SkillAnalysis[]>();
-    results.forEach(r => {
-      const catId = subToCat.get(r.subcategoryId) || 'unknown';
-      if (!byCategory.has(catId)) byCategory.set(catId, []);
-      byCategory.get(catId)!.push(r);
-    });
-
-    console.log('4. Результаты по категориям:');
-    for (let [catId, items] of byCategory.entries()) {
-      const passed = items.filter((i: SkillAnalysis) => i.passed).length;
-      console.log(`   Категория ${catId}: ${passed}/${items.length} прошло`);
-    }
-
-    console.log('5. Первые 10 результатов подробно:');
-    results.slice(0, 10).forEach((r: SkillAnalysis) => {
-      console.log(`   Навык ${r.id}: ${r.name} | user=${r.userOk} | search=${r.searchOk} | cat=${r.categoryReason} | ${r.passed ? '✅' : '❌'}`);
-    });
-
-    return results.filter(r => r.passed).map(r => r.id);
+        return selectedSet.has(skill.subcategoryId) || (catId != null && selectedSet.has(catId));
+      })
+      .map(skill => skill.id);
   }
 );
 
@@ -239,10 +184,10 @@ export const selectSortedSkillIds = createSelector(
     
     const sorted = [...skillsToSort].sort((a, b) => {
       if (sortType === 'new') {
-        return b.id - a.id; // По ID (чем больше ID, тем новее)
+        return b.id - a.id;
       }
       if (sortType === 'popular') {
-        return b.likes.length - a.likes.length; // По количеству лайков
+        return b.likes.length - a.likes.length;
       }
       return 0;
     });
