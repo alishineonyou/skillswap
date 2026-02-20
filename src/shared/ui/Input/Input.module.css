@@ -117,7 +117,7 @@
 }
 
 .inputHelper {
-  min-height: 16px;
+  min-height: 13px;
   font-family: var(--font-family-base, 'Roboto', sans-serif);
   font-size: var(--font-size-xs, 12px);
   font-weight: var(--font-weight-regular, 400);
