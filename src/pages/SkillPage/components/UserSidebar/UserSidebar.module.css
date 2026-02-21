@@ -20,9 +20,9 @@
 
 .about {
   margin: 0;
-  font-family: var(--font-family-body);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-regular);
+  font-family: var(--font-family-base, 'Roboto');
+  font-size: var(--font-size-sm, 16px);
+  font-weight: var(--font-weight-regular, 400);
 }
 
 .categories {
@@ -39,13 +39,13 @@
 
 .section .categoryTitle {
   margin: 0;
-  font-family: var(--font-family-body);
-  font-size: var(--heading-h4-font-size);
-  font-weight: bold;
-  letter-spacing: 0.09em;
+  font-family: var(--font-family-base, 'Roboto');
+  font-size: var(--heading-h4-font-size, 16px);
+  font-weight: var(--font-weight-medium, 500);
 }
 
 .tags {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
