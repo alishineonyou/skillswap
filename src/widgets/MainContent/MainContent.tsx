@@ -12,6 +12,8 @@ import { SectionHeader } from '@widgets/MainContent/components/SectionHeader';
 import { useSidebarMode } from '@widgets/MainContent/hooks/useSidebarMode';
 import { EmptyState } from '@widgets/MainContent/components/EmptyState';
 import {
+  selectAllNewSkills,      
+  selectAllPopularSkills,
   selectNewSkills,
   selectPopularSkills,
   selectRecommendedSkills,
@@ -19,9 +21,8 @@ import {
   selectSortedSkillIds,
   SortType
 } from '@/features/skills/selectors.ts';
-import { selectSkillType } from '@/features/filters/selectors'; // ← ДОБАВИТЬ!
+import { selectSkillType } from '@/features/filters/selectors'; 
 
-const USERS_SECTION_LIMIT = 3;
 const RECOMMENDED_SECTION_LIMIT = 9;
 
 export const MainContent = () => {
@@ -31,35 +32,37 @@ export const MainContent = () => {
 
   const users = useAppSelector((state) => state.users.items);
   const skills = useAppSelector((state) => state.skills.items);
-  const skillType = useAppSelector(selectSkillType); // ← ДОБАВИТЬ!
+  const skillType = useAppSelector(selectSkillType); 
   
   const filteredSkillIds = useAppSelector(selectFilteredSkillIds);
   const sortedSkillIds = useAppSelector(state => selectSortedSkillIds(state, sortType));
-  const filteredUsers = useAppSelector(selectFilteredUsers); // ← ДОБАВИТЬ!
+  const filteredUsers = useAppSelector(selectFilteredUsers); 
   
   const usersStatus = useAppSelector(selectUsersStatus);
   const usersError = useAppSelector(selectUsersError);
   const skillsStatus = useAppSelector(selectSkillsStatus);
   const skillsError = useAppSelector(selectSkillsError);
 
-  const popularSkills = useAppSelector(selectPopularSkills).map((s) => s.id);
-  const newSkills = useAppSelector(selectNewSkills).map((s) => s.id);
+  const allPopularSkills = useAppSelector(selectAllPopularSkills).map((s) => s.id);
+  const previewPopularSkills = useAppSelector(selectPopularSkills).map((s) => s.id);
+  
+  const allNewSkills = useAppSelector(selectAllNewSkills).map((s) => s.id);
+  const previewNewSkills = useAppSelector(selectNewSkills).map((s) => s.id);
+  
   const recommendedSkills = useAppSelector(selectRecommendedSkills).map((s) => s.id);
   
   const sections = [
     {
       key: 'popular' as const,
       title: 'Популярное',
-      skillIds: popularSkills,
-      variant: 'preview' as const,
-      limit: USERS_SECTION_LIMIT,
+      skillIds: selectedSection === 'popular' ? allPopularSkills : previewPopularSkills,
+      variant: 'preview' as const
     },
     {
       key: 'new' as const,
       title: 'Новое',
-      skillIds: newSkills,
-      variant: 'preview' as const,
-      limit: USERS_SECTION_LIMIT,
+      skillIds: selectedSection === 'new' ? allNewSkills : previewNewSkills,
+      variant: 'preview' as const
     },
     {
       key: 'recommended' as const,
@@ -97,16 +100,10 @@ export const MainContent = () => {
   // Логика выбора в зависимости от режима
   const displaySkillIds = useMemo(() => {
     if (skillType === 'learn') {
-      // Для режима "Хочу научиться" — показываем навыки пользователей,
-      // которые прошли фильтрацию по интересам
       return filteredUsers
-        .map(user => {
-          // Находим первый навык пользователя (чем он может научить)
-          return skills.find(skill => skill.userId === user.id)?.id;
-        })
+        .map(user => skills.find(skill => skill.userId === user.id)?.id)
         .filter((id): id is number => id !== undefined);
     } else {
-      // Для режимов "teach" и "all" — используем стандартную фильтрацию навыков
       return sortType === 'default' ? filteredSkillIds : sortedSkillIds;
     }
   }, [skillType, filteredUsers, skills, filteredSkillIds, sortedSkillIds, sortType]);
@@ -134,8 +131,9 @@ export const MainContent = () => {
             />
           ) : (
             <SectionGrid skillIds={displaySkillIds}
-            infiniteScroll={true}
-            step={21}/>  
+              infiniteScroll={true}
+              step={21}
+            />  
           )}
         </>
       ) : (
