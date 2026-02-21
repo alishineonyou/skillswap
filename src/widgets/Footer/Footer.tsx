@@ -1,6 +1,8 @@
 import { Logo } from '@shared/ui/Logo';
 import styles from './Footer.module.css';
 import { Link } from '@shared/ui/Link';
+import { useAppDispatch } from '@/app/store/hooks';
+import { openSkillsMenu } from '@/features/ui/slice';
 
 interface FooterProps {
   copyrightText?: string; 
@@ -39,6 +41,13 @@ export const Footer = ({
   copyrightText = `Skillswap – ${new Date().getFullYear()}`,
   showLogo = true,
 }: FooterProps) => {
+  const dispatch = useAppDispatch();
+
+  const handleSkillsClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    dispatch(openSkillsMenu());
+  };
+
   return (
     <footer className={styles.footer} role="contentinfo">
       <div className={styles.container}>
@@ -59,7 +68,16 @@ export const Footer = ({
             <ul key={colIndex} className={styles.column}>
               {column.items.map((item) => (
                 <li key={item.to}>
-                  {item.external ? (
+                  {item.label === 'Все навыки' ? (
+                    <a
+                      href="/"
+                      onClick={handleSkillsClick}
+                      className={styles.navLink}
+                      aria-label={item.label}
+                    >
+                      {item.label}
+                    </a>
+                  ) : item.external ? (
                     <a
                       href={item.to}
                       className={styles.navLink}

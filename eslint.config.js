@@ -63,6 +63,7 @@ export default [
         {
           argsIgnorePattern: '^_',
           varsIgnorePattern: '^_',
+          ignoreExports: true
         },
       ],
       '@typescript-eslint/no-explicit-any': 'warn',
