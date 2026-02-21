@@ -12,6 +12,9 @@ export interface SimilarSkillsProps {
 }
 
 const VISIBLE_COUNT = 4;
+const CARD_WIDTH = 20.25;
+const GAP = 1.5;
+const TOTAL_WIDTH = CARD_WIDTH + GAP;
 
 export const SimilarSkills = ({ skills, limit }: SimilarSkillsProps) => {
   const navigate = useNavigate();
@@ -51,7 +54,7 @@ export const SimilarSkills = ({ skills, limit }: SimilarSkillsProps) => {
         <div className={styles.gridViewport}>
           <div
             className={styles.gridTrack}
-            style={{ transform: `translateX(-${offset * 21.75}rem)` }}
+            style={{ transform: `translateX(-${offset * TOTAL_WIDTH}rem)` }}
           >
             {items.map((skill) => (
               <div key={skill.id} className={styles.gridCell}>

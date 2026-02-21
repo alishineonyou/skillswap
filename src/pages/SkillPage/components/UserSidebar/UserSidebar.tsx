@@ -15,6 +15,8 @@ const categoryToTagVariant = (categoryId: EntityId | null): TagVariant => {
   if (categoryId === 4) return 'education';
   if (categoryId === 5) return 'health';
   if (categoryId === 6) return 'home';
+  if (categoryId === 7) return 'tech';
+  if (categoryId === 8) return 'sport';
   return 'default';
 };
 
@@ -38,6 +40,13 @@ export const UserSidebar = ({ skillId, className }: UserSidebarProps) => {
   }
 
   const rootClassName = [styles.root, className].filter(Boolean).join(' ');
+
+  console.log('UserSidebar data:', {
+  skillName: data.name,
+  categoryId: data.category?.id,
+  categoryName: data.category?.name,
+  subcategoryName: data.subcategory?.name
+});
 
   return (
     <div className={rootClassName}>

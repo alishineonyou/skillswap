@@ -1,11 +1,10 @@
 .root {
   display: flex;
   flex-direction: column;
-  gap: 1.7rem; /* 32px */
 }
 
 .title {
-  margin: 0;
+  margin: 0 0 1.7rem 0; 
   font-family: var(--font-family-heading);
   font-size: var(--heading-h2-font-size);
   font-weight: var(--font-weight-medium);
@@ -64,7 +63,7 @@
 }
 
 .navButtonRight {
-  right: -14rem;
+  right: -1rem;
 }
 
 .navIcon {
