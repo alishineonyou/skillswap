@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import type { EntityId } from '@/entities/base';
@@ -15,6 +15,10 @@ import { ExchangeModal } from './components/ExchangeModal';
 import styles from './SkillPage.module.css';
 
 export const SkillPage = () => {
+   useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []); 
+
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const location = useLocation();
