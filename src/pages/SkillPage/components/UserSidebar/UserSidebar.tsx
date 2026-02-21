@@ -41,13 +41,6 @@ export const UserSidebar = ({ skillId, className }: UserSidebarProps) => {
 
   const rootClassName = [styles.root, className].filter(Boolean).join(' ');
 
-  console.log('UserSidebar data:', {
-  skillName: data.name,
-  categoryId: data.category?.id,
-  categoryName: data.category?.name,
-  subcategoryName: data.subcategory?.name
-});
-
   return (
     <div className={rootClassName}>
       <UserInfo

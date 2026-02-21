@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { getSkillImageUrls } from '@/shared/assets/skill-images';
 import styles from './SkillGallery.module.css';
 
 interface SkillGalleryProps {
@@ -12,7 +11,7 @@ const SkillGallery = ({ images }: SkillGalleryProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   // Резолвим URL из ключей
-  const imageUrls = getSkillImageUrls(images);
+  const imageUrls = images;
 
   if (!images || images.length === 0) {
     return (
