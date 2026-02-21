@@ -1,6 +1,8 @@
-import styles from './MainContent.module.css';
 import { useEffect, useState, useMemo } from 'react';
 import { useAppSelector } from '@/app/store/hooks';
+import { useNavigate } from 'react-router-dom';
+import type { EntityId } from '@/entities/base';
+import styles from './MainContent.module.css';
 import { selectSkillsError, selectSkillsStatus } from '@/features/skills/slice';
 import { selectUsersError, selectUsersStatus } from '@/features/users/slice';
 import {
@@ -26,6 +28,10 @@ import { selectSkillType } from '@/features/filters/selectors';
 const RECOMMENDED_SECTION_LIMIT = 9;
 
 export const MainContent = () => {
+  const navigate = useNavigate();
+  const handleSkillClick = (skillId: EntityId) => {
+    navigate(`/skill/${skillId}`);
+  };
   const [selectedSection, setSelectedSection] = useState<UsersSection | null>(null);
   const [sortType, setSortType] = useState<SortType>('default');
   const mode = useSidebarMode();
@@ -130,7 +136,9 @@ export const MainContent = () => {
               description="Попробуйте изменить фильтры или поисковый запрос."
             />
           ) : (
-            <SectionGrid skillIds={displaySkillIds}
+            <SectionGrid 
+              skillIds={displaySkillIds}
+              onSkillClick={handleSkillClick}
               infiniteScroll={true}
               step={21}
             />  
@@ -156,6 +164,7 @@ export const MainContent = () => {
                   />
                   <SectionGrid
                     skillIds={section.skillIds}
+                    onSkillClick={handleSkillClick}
                     variant={isSelected ? 'full' : section.variant}
                     limit={isSelected ? undefined : section.limit}
                     infiniteScroll={isSelected}
