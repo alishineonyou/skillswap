@@ -26,11 +26,11 @@
 }
 
 .clean {
+  display: flex;
+  gap: 4px;
   font-family: var(--font-family-base, 'Roboto');
   font-size: var(--font-size-sm, 16px);
   font-weight: var(--font-weight-regular);
   color: var(--color-input-caret, #508826);
   letter-spacing: 0.32px;
-  display: flex;
-  gap: 4px;
 }

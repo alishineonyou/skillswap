@@ -6,7 +6,7 @@ import { MainPage } from '@/pages/MainPage/MainPage';
 import LoginPage from '@/pages/LoginPage';
 //import { RegisterPage } from '@/pages/RegisterPage';
 //import ProfilePage from '@/pages/ProfilePage  и добавить в Routes <Route path="profile" element={<ProfilePage />} />';
-import SkillPage from '@/pages/SkillPage/SkillPage';
+import { SkillPage } from '@/pages/SkillPage/SkillPage';
 import FavoritesPage from '@/pages/FavoritesPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { ServerErrorPage } from '@/pages/ServerErrorPage';

@@ -7,8 +7,8 @@
 .mainImageContainer {
   width: 324px;
   height: 324px;
-  border-radius: 12px;
   overflow: hidden;
+  border-radius: 12px;
 }
 
 .mainImage {
@@ -22,22 +22,22 @@
   flex-direction: column;
   gap: 24px;
   width: 80px;
-  overflow-y: auto;
   max-height: 400px;
+  overflow-y: auto;
   scrollbar-width: thin;
 }
 
 .thumbnail {
+  position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  border: 2px solid transparent;
-  border-radius: 12px;
   padding: 0;
+  overflow: hidden;
   cursor: pointer;
   background: none;
-  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 12px;
   transition: border-color 0.2s ease;
-  position: relative;
 }
 
 .thumbnailWrapper {
@@ -55,39 +55,39 @@
 }
 
 .thumbnailImage {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
 }
 
 .remainingOverlay {
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  font-weight: bold;
+  width: 100%;
+  height: 100%;
   font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background: rgb(0 0 0 / 50%);
   backdrop-filter: blur(2px);
 }
 
 .remainingCount {
-  background: rgba(0, 0, 0, 0.7);
   padding: 4px 8px;
-  border-radius: 12px;
   font-size: 14px;
+  background: rgb(0 0 0 / 70%);
+  border-radius: 12px;
 }
 
 .noImages {
   padding: 24px;
+  color: var(--text-color, #253017);
   text-align: center;
   background-color: var(--bg-color, #f9faf7);
   border-radius: 12px;
-  color: var(--text-color, #253017);
 }

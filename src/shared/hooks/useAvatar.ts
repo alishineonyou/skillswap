@@ -12,7 +12,7 @@ export interface UseAvatarProps {
   avatarSeed?: string | null;
 }
 
-// Функция для преобразования email в seed (без изменений)
+// Функция для преобразования email в seed 
 const emailToSeed = (email: string): string => {
   const localPart = email.split('@')[0];
   let hash = 0;
@@ -38,7 +38,6 @@ export const useAvatar = ({
         seed,
         size,
         radius: 50,
-        // Общие цвета кожи и фона из ваших примеров
         skinColor: ['f2d3b1', 'ecad80'],
         backgroundColor: ['ffdfbf', 'b6e3f4'],
       };
@@ -74,7 +73,6 @@ export const useAvatar = ({
       return avatar.toDataUri();
     } catch (error) {
       console.error('Error generating avatar:', error);
-      // Fallback на инициалы
       const initials = email.charAt(0).toUpperCase();
       return `https://ui-avatars.com/api/?name=${initials}&background=random&size=${size}`;
     }

@@ -94,7 +94,7 @@ export const MainContent = () => {
     (usersStatus === 'loading' || skillsStatus === 'loading');
   const errorMessage = usersError ?? skillsError;
 
-  // ✅ ЛОГИКА ВЫБОРА ID В ЗАВИСИМОСТИ ОТ РЕЖИМА
+  // Логика выбора в зависимости от режима
   const displaySkillIds = useMemo(() => {
     if (skillType === 'learn') {
       // Для режима "Хочу научиться" — показываем навыки пользователей,

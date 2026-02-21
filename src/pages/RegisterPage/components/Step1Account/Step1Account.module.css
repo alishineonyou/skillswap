@@ -15,31 +15,31 @@
   gap: 0.75rem;
   justify-content: center;
   font-family: var(--font-family-body);
-  font-weight: var(--font-weight-regular);
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
   border-color: var(--color-input-border);
 }
 
 .divider {
   display: flex;
-  align-items: center;
   gap: 0.25rem;
+  align-items: center;
 }
 
 .divider::before,
 .divider::after {
-  content: '';
   flex: 1;
   height: 1px;
+  content: '';
   background-color: var(--color-button-muted);
 }
 
 .dividerText {
   font-family: var(--font-family-body);
-  font-weight: var(--font-weight-regular);
   font-size: var(--font-size-sm);
-  letter-spacing: 0.1em;
+  font-weight: var(--font-weight-regular);
   color: var(--text-color);
+  letter-spacing: 0.1em;
 }
 
 .fields {
