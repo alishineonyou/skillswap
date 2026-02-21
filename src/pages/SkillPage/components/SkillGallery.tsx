@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { getSkillImageUrls } from '../../../shared/assets/skill-images';
+import { getSkillImageUrls } from '@/shared/assets/skill-images';
 import styles from './SkillGallery.module.css';
 
 interface SkillGalleryProps {
@@ -8,7 +8,7 @@ interface SkillGalleryProps {
 
 const MAX_VISIBLE_THUMBNAILS = 3;
 
-const SkillGallery: React.FC<SkillGalleryProps> = ({ images }) => {
+const SkillGallery = ({ images }: SkillGalleryProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   // Резолвим URL из ключей

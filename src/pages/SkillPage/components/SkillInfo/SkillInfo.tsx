@@ -5,6 +5,7 @@ import { useAppSelector } from '@/app/store/hooks';
 import { selectSkillWithDetails } from '@/features/skills/selectors';
 import { Button, Headline } from '@/shared/ui';
 import { ActionButtons } from '../ActionButtons/ActionButtons';
+import SkillGallery from '../SkillGallery';
 
 import style from './SkillInfo.module.css';
 
@@ -29,16 +30,25 @@ export const SkillInfo = ({ skillId, onExchangeClick }: SkillInfoProps) => {
 
       <div className={style.body}>
         <div className={style.info}>
-          <Headline level={1}>{skill.name}</Headline>
-          <p className={style.category}>{category}</p>
-          <p className={style.description}>{skill.description}</p>
+          <div className={style.text}>
+            <Headline level={1}>{skill.name}</Headline>
+            <p className={style.category}>{category}</p>
+            <p className={style.description}>{skill.description}</p>
+          </div>
 
-          <Button variant="primary" size="large" onClick={onExchangeClick}>
+          <Button
+            variant="primary"
+            size="large"
+            className={style.exchangeButton}
+            onClick={onExchangeClick}
+          >
             Предложить обмен
           </Button>
         </div>
 
-        {/* галерею подключит другой человек */}
+        <div className={style.right}>
+          <SkillGallery images={skill.images ?? []} />
+        </div>
       </div>
     </div>
   );

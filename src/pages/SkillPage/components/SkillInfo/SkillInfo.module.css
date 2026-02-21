@@ -5,16 +5,23 @@
   gap: 24px;
   margin: 32px 52px 40px;
 }
+
 .body {
   display: grid;
-  grid-template-columns: 399px 360px;
-  gap: 32px;
-  align-items: start;
+  grid-template-columns: 1fr 440px;
+  gap: 77px;
+  align-items: stretch;
 }
 
 .info {
-  display: grid;
+  display: flex;
   flex-direction: column;
+  min-height: 100%;
+}
+
+.exchangeButton {
+  width: 100%;
+  margin-top: auto;
 }
 
 .header {
@@ -35,6 +42,7 @@
   font-weight: var(--font-weight-regular, 400);
   line-height: var(--body-line-height, 24px);
 }
+
 .icon {
   position: absolute;
   top: 16px;
