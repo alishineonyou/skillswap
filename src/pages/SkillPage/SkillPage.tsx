@@ -17,7 +17,7 @@ import styles from './SkillPage.module.css';
 
 type UsersAuthShape = { currentUser?: unknown };
 
-const SkillPage = () => {
+export const SkillPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const location = useLocation();
@@ -92,4 +92,3 @@ const SkillPage = () => {
   );
 };
 
-export default SkillPage;
