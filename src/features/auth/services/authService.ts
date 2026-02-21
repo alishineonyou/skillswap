@@ -8,7 +8,7 @@ import {
   saveUsers,
   setCurrentUser,
   setToken,
-} from '../storage';
+} from '@/shared/lib/storage';
 import type { AuthResponse, AuthUser, LoginCredentials, StoredAuthUser } from '../types';
 
 export const SALT_ROUNDS = 10;
