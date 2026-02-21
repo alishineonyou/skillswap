@@ -7,6 +7,7 @@ import {
   setSkillTypeFilter, 
   setCategoryFilters,
 } from '@/features/filters/slice';
+import { openSkillsMenu, closeSkillsMenu } from '@/features/ui/slice'; 
 import type { EntityId } from '@/entities/base';
 import { MenuPanel } from './components/MenuPanel';
 import styles from './SkillsDropdownMenu.module.css';
@@ -23,6 +24,9 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
   const location = useLocation();
   const categories = useAppSelector(selectCategoriesWithSubcategories);
   
+  // ✅ Состояние из Redux для программного открытия
+  const shouldOpenFromRedux = useAppSelector(state => state.ui?.isSkillsMenuOpen);
+  
   const [isOpen, setIsOpen] = useState(false);
   const [position, setPosition] = useState<{ top: number; left: number; width: number } | null>(null);
   
@@ -33,6 +37,20 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
   useEffect(() => {
     dispatch(initializeCategories());
   }, [dispatch]);
+
+  // ✅ Обработка программного открытия из футера
+  useEffect(() => {
+    if (shouldOpenFromRedux) {
+      // Прокрутка наверх
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      // Открываем меню
+      handleOpen();
+      
+      // Сбрасываем флаг
+      dispatch(closeSkillsMenu());
+    }
+  }, [shouldOpenFromRedux, dispatch]);
 
   // Обновление позиции меню
   const updatePosition = () => {
