@@ -2,6 +2,7 @@
   display: grid;
   margin: 32px 52px 40px;
 }
+
 .info {
   display: grid;
   align-items: center;
@@ -21,9 +22,10 @@
   font-weight: var(--font-weight-regular, 400);
   line-height: var( --body-line-height, 24px);
 }
+
 .icon {
     display: flex;
     gap: 16px;
-    margin: 0 0 24px;
     justify-content: end;
+    margin: 0 0 24px;
 }

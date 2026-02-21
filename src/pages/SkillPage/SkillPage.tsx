@@ -2,7 +2,7 @@ import { useParams } from 'react-router-dom';
 import SkillGallery from './components/SkillGallery';
 import skillsData from '../../../public/db/skills.json'; // исправить! Города загружаются через API-слой и Redux thunk
 
-const SkillPage = () => {
+export const SkillPage = () => {
   const { id } = useParams<{ id: string }>();
   const skillId = Number(id);
 
@@ -38,4 +38,4 @@ const SkillPage = () => {
     </div>
   );
 };
-export default SkillPage;
+

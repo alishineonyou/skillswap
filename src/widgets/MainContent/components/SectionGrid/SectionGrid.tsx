@@ -8,9 +8,7 @@ export interface SectionGridProps {
   limit?: number;
   variant?: 'preview' | 'full';
   className?: string;
-  /** Включить бесконечный скролл (только для variant='full') */
   infiniteScroll?: boolean;
-  /** Сколько загружать за раз (по умолчанию 21) */
   step?: number;
 }
 
@@ -22,14 +20,15 @@ export const SectionGrid = ({
   infiniteScroll = false,
   step = 21,
 }: SectionGridProps) => {
-  // 1. Бесконечный скролл (наивысший приоритет)
-  if (infiniteScroll) {
-    const { displayedItems, hasMore, isLoading, lastElementRef } = useInfiniteScroll({
+  
+  const { displayedItems, hasMore, isLoading, lastElementRef } = useInfiniteScroll({
       items: skillIds,
       initialLimit: INITIAL_VISIBLE_ITEMS,
       step,
     });
 
+  // 1. Бесконечный скролл (наивысший приоритет)
+  if (infiniteScroll) {
     return (
       <div className={`${styles.root} ${className ?? ''}`.trim()}>
         {displayedItems.map((skillId) => (

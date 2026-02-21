@@ -51,7 +51,7 @@
 .iconOutline {
   opacity: 1;
   fill: none;
-  stroke: currentColor;
+  stroke: currentcolor;
   stroke-linejoin: round;
   transition:
     opacity 0.2s ease,

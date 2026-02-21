@@ -92,12 +92,10 @@ export const selectAllNewSkills = createSelector([selectSkills], (skills) =>
 );
 
 /** Популярные навыки (секция, топ-3) */
-export const selectPopularSkills = createSelector([selectAllPopularSkills], (skills) =>
-  skills
-);
+export const selectPopularSkills = createSelector([selectAllPopularSkills], (skills) => skills.slice(0, 3));
 
 /** Новые навыки (секция, топ-3) */
-export const selectNewSkills = createSelector([selectAllNewSkills], (skills) => skills);
+export const selectNewSkills = createSelector([selectAllNewSkills], (skills) => skills.slice(0, 3));
 
 /** Рекомендованные навыки (секция, топ-3) */
 export const selectRecommendedSkills = createSelector(
@@ -176,7 +174,7 @@ export type SortType = 'new' | 'popular' | 'default';
 
 // Селектор для отсортированных навыков
 export const selectSortedSkillIds = createSelector(
-  [selectFilteredSkillIds, (state: RootState, sortType: SortType) => sortType, selectSkills],
+  [selectFilteredSkillIds, (_state: RootState, sortType: SortType) => sortType, selectSkills],
   (filteredIds, sortType, allSkills) => {
     if (sortType === 'default') return filteredIds;
     

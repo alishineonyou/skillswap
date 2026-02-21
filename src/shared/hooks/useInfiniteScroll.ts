@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 
-export const INITIAL_VISIBLE_ITEMS = 21; //пи первом рендере отображение 7 рядов по три карточки
+export const INITIAL_VISIBLE_ITEMS = 21; //при первом рендере отображение 7 рядов по три карточки
 
 interface UseInfiniteScrollProps<T> {
   items: T[];

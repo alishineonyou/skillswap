@@ -1,15 +1,15 @@
 .dropdownButton {
   display: flex;
-  align-items: center;
   gap: 4px;
-  background: none;
-  border: none;
-  color: var(--text-color, #000);
+  align-items: center;
   font-family: var(--font-family-base, 'Roboto');
   font-size: var(--font-size-sm, 16px);
   font-weight: var(--font-weight-regular, 400);
+  color: var(--text-color, #000);
   letter-spacing: 0.02em; 
   cursor: pointer;
+  background: none;
+  border: none;
 }
 
 .dropdownButton:hover {

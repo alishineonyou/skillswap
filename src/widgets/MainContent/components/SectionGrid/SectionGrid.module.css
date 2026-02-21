@@ -7,16 +7,17 @@
 .empty {
   color: var(--text-color);
 }
+
 .trigger {
-  grid-column: 1 / -1;
   display: flex;
-  justify-content: center;
+  grid-column: 1 / -1;
   align-items: center;
+  justify-content: center;
 }
 
 .loader {
   font-family: var(--font-family-heading);
-  font-weight: var(--font-weight-medium);
   font-size: var(--heading-h1-font-size);
+  font-weight: var(--font-weight-medium);
   letter-spacing: -0.01em;
 }

@@ -6,28 +6,28 @@
   position: absolute;
   width: 0;
   height: 0;
-  opacity: 0;
   pointer-events: none;
+  opacity: 0;
 }
 
 .addAreaFull {
-  width: 100%;
-  padding: 1.25rem;
-  border: 1px dashed var(--color-input-border);
-  border-radius: var(--border-modal-radius);
-  background: transparent;
   display: flex;
   flex-direction: column;
+  gap: 0.875rem;
   align-items: center;
   justify-content: center;
-  gap: 0.875rem;
-  cursor: pointer;
+  width: 100%;
+  padding: 1.25rem;
   letter-spacing: 0.1em;
+  cursor: pointer;
+  background: transparent;
+  border: 1px dashed var(--color-input-border);
+  border-radius: var(--border-modal-radius);
 }
 
 .addAreaFull:hover {
-  border-color: var(--color-accent, #abd27a);
   background: var(--base-color, #fff);
+  border-color: var(--color-accent, #abd27a);
 }
 
 .addAreaFull:active,
@@ -37,21 +37,21 @@
 }
 
 .addCaption {
+  font-family: var(--font-family-body);
   font-size: var(--font-size-sm);
   color: var(--color-caption);
-  font-family: var(--font-family-body);
 }
 
 .addRow {
   display: flex;
-  align-items: center;
   gap: 0.5rem;
+  align-items: center;
 }
 
 .addIcon {
+  display: block;
   width: var(--icon-size, 2.5rem);
   height: var(--icon-size, 2.5rem);
-  display: block;
 }
 
 .addAreaFull .addIcon {
@@ -60,78 +60,79 @@
 }
 
 .addText {
+  font-family: var(--font-family-body, 'Roboto', sans-serif);
   font-size: var(--font-size-sm);
   color: var(--color-input-caret);
-  font-family: var(--font-family-body, 'Roboto', sans-serif);
 }
 
 .previewGrid {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 0.75rem;
+  justify-content: center;
   width: 100%;
 }
 
 .previewItem {
   position: relative;
+  flex-shrink: 0;
   width: 4.29rem;
   aspect-ratio: 1;
-  flex-shrink: 0;
-  border-radius: 0.75rem;
   overflow: hidden;
   background: var(--color-bg-secondary, #f3f4f6);
+  border-radius: 0.75rem;
 }
 
 .previewImg {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
 }
 
 .removeBtn {
   position: absolute;
   top: 0.25rem;
   right: 0.25rem;
-  width: 1.5rem;
-  height: 1.5rem;
-  border: none;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.6);
-  color: #fff;
-  font-size: 1.125rem;
-  line-height: 1;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
   padding: 0;
+  font-size: 1.125rem;
+  line-height: 1;
+  color: #fff;
+  cursor: pointer;
+  background: rgb(0 0 0 / 60%);
+  border: none;
+  border-radius: 50%;
   transition: background 0.2s;
 }
 
 .removeBtn:hover {
-  background: rgba(0, 0, 0, 0.8);
+  background: rgb(0 0 0 / 80%);
 }
 
 .addArea {
   --icon-size: 2rem;
-  width: 4.29rem;
-  aspect-ratio: 1;
-  flex-shrink: 0;
-  border: 1px dashed var(--color-input-border, #e4e8df);
-  border-radius: 0.75rem;
-  background: var(--color-bg-secondary, #f9fafb);
+
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
+  width: 4.29rem;
+  aspect-ratio: 1;
   cursor: pointer;
+  background: var(--color-bg-secondary, #f9fafb);
+  border: 1px dashed var(--color-input-border, #e4e8df);
+  border-radius: 0.75rem;
   transition: border-color 0.2s, background-color 0.2s;
 }
 
 .addArea:hover {
-  border-color: var(--color-accent, #abd27a);
   background: var(--base-color, #fff);
+  border-color: var(--color-accent, #abd27a);
 }
 
 .addArea:active,
@@ -142,8 +143,8 @@
 
 .error {
   margin-top: 0.5rem;
+  font-family: var(--font-family-body, 'Roboto', sans-serif);
   font-size: var(--font-size-xs, 0.75rem);
   color: var(--color-error, #bf3920);
-  font-family: var(--font-family-body, 'Roboto', sans-serif);
 }
 

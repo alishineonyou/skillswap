@@ -8,31 +8,37 @@ interface FooterProps {
   copyrightText?: string; 
   showLogo?: boolean;     
 }
+interface NavItem {
+  id: string;           
+  label: string;
+  to: string;
+  external?: boolean;
+}
 
 // Данные для колонок ссылок
 const navColumns: { 
   title: string; 
-  items: { label: string; to: string; external?: boolean }[];
+  items: NavItem[];
 }[] = [
   {
     title: '1 колонка',
     items: [
-      { label: 'О проекте', to: '/about' },
-      { label: 'Все навыки', to: '/skills' },
+      { id: 'about', label: 'О проекте', to: '/about' },
+      { id: 'all-skills', label: 'Все навыки', to: '/skills' },
     ],
   },
   {
     title: '2 колонка',
     items: [
-      { label: 'Контакты', to: '/contacts' },
-      { label: 'Блог', to: '/blog' },
+      { id: 'contacts', label: 'Контакты', to: '/' },
+      { id: 'blog', label: 'Блог', to: '/' },
     ],
   },
   {
     title: '3 колонка',
     items: [
-      { label: 'Политика конфиденциальности', to: '/', external: true },
-      { label: 'Пользовательское соглашение', to: '/', external: true },
+      { id: 'privacy', label: 'Политика конфиденциальности', to: '/'},
+      { id: 'terms', label: 'Пользовательское соглашение', to: '/'},
     ],
   },
 ];
@@ -67,7 +73,7 @@ export const Footer = ({
           {navColumns.map((column, colIndex) => (
             <ul key={colIndex} className={styles.column}>
               {column.items.map((item) => (
-                <li key={item.to}>
+                <li key={item.id}>
                   {item.label === 'Все навыки' ? (
                     <a
                       href="/"
