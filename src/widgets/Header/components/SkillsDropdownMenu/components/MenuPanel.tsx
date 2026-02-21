@@ -1,4 +1,3 @@
-// src/widgets/Header/components/SkillsDropdownMenu/components/MenuPanel.tsx
 import { forwardRef } from 'react';
 import { createPortal } from 'react-dom';
 import type { EntityId } from '@/entities/base';
@@ -42,7 +41,7 @@ export const MenuPanel = forwardRef<HTMLDivElement, MenuPanelProps>(({
   position,
   onCategoryClick,
   onSubcategoryClick,
-  onClose,
+  onClose: _onClose,
   className = '',
 }, ref) => {
   if (!isOpen || !position) return null;

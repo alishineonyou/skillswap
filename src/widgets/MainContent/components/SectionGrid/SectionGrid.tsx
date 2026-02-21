@@ -1,5 +1,6 @@
 import type { EntityId } from '@/entities/base';
 import { SkillCard } from '@/widgets/SkillCard';
+import { useInfiniteScroll, INITIAL_VISIBLE_ITEMS } from '@/shared/hooks/useInfiniteScroll';
 import styles from './SectionGrid.module.css';
 
 export interface SectionGridProps {
@@ -7,6 +8,8 @@ export interface SectionGridProps {
   limit?: number;
   variant?: 'preview' | 'full';
   className?: string;
+  infiniteScroll?: boolean;
+  step?: number;
 }
 
 export const SectionGrid = ({
@@ -14,16 +17,49 @@ export const SectionGrid = ({
   limit,
   variant = 'full',
   className,
+  infiniteScroll = false,
+  step = 21,
 }: SectionGridProps) => {
+  
+  const { displayedItems, hasMore, isLoading, lastElementRef } = useInfiniteScroll({
+      items: skillIds,
+      initialLimit: INITIAL_VISIBLE_ITEMS,
+      step,
+    });
 
-  const idsToRender =
-    variant === 'preview' && limit != null
-      ? skillIds.slice(0, limit)
-      : skillIds;
+  // 1. Бесконечный скролл (наивысший приоритет)
+  if (infiniteScroll) {
+    return (
+      <div className={`${styles.root} ${className ?? ''}`.trim()}>
+        {displayedItems.map((skillId) => (
+          <SkillCard key={skillId} skillId={skillId} />
+        ))}
+        {hasMore && (
+          <div ref={lastElementRef} className={styles.trigger}>
+            {isLoading && <div className={styles.loader}>Загрузка...</div>}
+          </div>
+        )}
+      </div>
+    );
+  }
 
+  // 2. Preview режим (для главной страницы)
+  if (variant === 'preview') {
+    const idsToRender = limit != null ? skillIds.slice(0, limit) : skillIds;
+    
+    return (
+      <div className={`${styles.root} ${className ?? ''}`.trim()}>
+        {idsToRender.map((skillId) => (
+          <SkillCard key={skillId} skillId={skillId} />
+        ))}
+      </div>
+    );
+  }
+
+  // 3. Обычный режим (full)
   return (
     <div className={`${styles.root} ${className ?? ''}`.trim()}>
-      {idsToRender.map((skillId) => (
+      {skillIds.map((skillId) => (
         <SkillCard key={skillId} skillId={skillId} />
       ))}
     </div>

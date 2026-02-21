@@ -1,15 +1,15 @@
 /** ------- МОДАЛКА ------- */
 .modal {
-  padding: 42px 60px 70px 60px;
   max-width: 1024px;
+  padding: 42px 60px 70px;
 }
 
 .content {
   display: flex;
   gap: 44px;
+  align-items: flex-end;
   width: 100%;
   max-width: 904px;
-  align-items: flex-end;
 }
 
 .modal :global(#modal-title) {
@@ -17,44 +17,44 @@
 }
 
 .modal :global(#modal-description) {
+  margin-bottom: 40px;
   font-family: var(--font-family-base);
   font-size: var(--font-size-xs);
   color: var(--text-color);
   letter-spacing: 0.03em;
-  margin-bottom: 40px;
 }
 
 /** ------- ЛЕВАЯ КОЛОНКА ------- */
 .textBlock {
-  flex: 1;
   display: flex;
+  flex: 1;
   flex-direction: column;
-  text-align: left;
   min-height: 324px;
+  text-align: left;
 }
 
 .title {
+  font-family: var(--font-family-heading);
   font-size: var(--heading-h1-font-size);
   font-weight: var(--font-weight-medium);
-  font-family: var(--font-family-heading);
   line-height: var(--heading-h1-line-height);
   letter-spacing: -0.01em;
 }
 
 .category {
+  margin-bottom: 18px;
   font-family: var(--font-family-base);
   font-size: var(--font-size-xs);
   line-height: 20px;
-  letter-spacing: 0.03em;
-  margin-bottom: 18px;
   color: var(--color-input-border, #69735D);
+  letter-spacing: 0.03em;
 }
 
 .skillDescription {
   font-family: var(--font-family-base);
   font-size: var(--font-size-sm);
-  letter-spacing: 0.03em;
   font-weight: var(--font-weight-regular);
+  letter-spacing: 0.03em;
 }
 
 /** ------- КНОПКИ ------- */
@@ -71,11 +71,11 @@
 
 .editButton {
   display: inline-flex;
-  align-items: center;
-  letter-spacing: 0.03em;
-  padding: 0 24px;
-  height: 48px;
   gap: 8px;
+  align-items: center;
+  height: 48px;
+  padding: 0 24px;
+  letter-spacing: 0.03em;
 }
 
 .editIcon {
@@ -120,8 +120,8 @@
   position: relative;
   width: 92px;
   height: 92px;
-  border-radius: 12px;
   overflow: hidden;
+  border-radius: 12px;
 }
 
 /* Само изображение - только blur */
@@ -134,10 +134,10 @@
 
 /* Белый overlay 50% равномерный */
 .moreWrapper::after {
-  content: "";
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.5);
+  content: "";
+  background: rgb(255 255 255 / 50%);
   border-radius: inherit;
 }
 
@@ -146,10 +146,10 @@
   position: absolute;
   inset: 0;
   display: flex;
-  justify-content: center;
   align-items: center;
-  font-weight: var(--font-weight-regular);
+  justify-content: center;
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
   color: var(--text-color);
   pointer-events: none;
 }

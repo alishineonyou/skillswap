@@ -42,7 +42,6 @@ export const CategoryFilter = () => {
 
   // АВТОМАТИЧЕСКОЕ РАСКРЫТИЕ КАТЕГОРИЙ ПРИ ВЫБОРЕ ПОДКАТЕГОРИИ
   useEffect(() => {
-    const categoriesToExpand = new Set<number>();
     const categoriesWithSelection = new Set<number>();
     
     // Находим все категории, у которых есть выбранные подкатегории

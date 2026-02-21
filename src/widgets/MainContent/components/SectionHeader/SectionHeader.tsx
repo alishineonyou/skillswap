@@ -31,7 +31,7 @@ export const SectionHeader = ({
   onBackClick,
 }: SectionHeaderProps) => {
   const hasFilters = useAppSelector(selectHasAnyFilters);
-  const filteredCount = useAppSelector(selectFilteredSkillsCount); // ✅ Теперь считает навыки!
+  const filteredCount = useAppSelector(selectFilteredSkillsCount); 
 
   const displayTitle = hasFilters
     ? `Подходящие предложения: ${filteredCount}`

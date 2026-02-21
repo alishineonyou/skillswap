@@ -1,1 +1,1 @@
-export { default } from './SkillPage';
+export { SkillPage } from './SkillPage';

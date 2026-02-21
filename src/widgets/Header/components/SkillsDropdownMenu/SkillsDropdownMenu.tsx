@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import { initializeCategories } from '@/features/categories/slice';
@@ -7,6 +7,7 @@ import {
   setSkillTypeFilter, 
   setCategoryFilters,
 } from '@/features/filters/slice';
+import { closeSkillsMenu } from '@/features/ui/slice'; 
 import type { EntityId } from '@/entities/base';
 import { MenuPanel } from './components/MenuPanel';
 import styles from './SkillsDropdownMenu.module.css';
@@ -22,6 +23,9 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
   const navigate = useNavigate();
   const location = useLocation();
   const categories = useAppSelector(selectCategoriesWithSubcategories);
+  
+  // Состояние из Redux для программного открытия
+  const shouldOpenFromRedux = useAppSelector(state => state.ui?.isSkillsMenuOpen);
   
   const [isOpen, setIsOpen] = useState(false);
   const [position, setPosition] = useState<{ top: number; left: number; width: number } | null>(null);
@@ -104,10 +108,24 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
   }, [isOpen]);
 
   // Открытие меню
-  const handleOpen = () => {
-    updatePosition();
-    setIsOpen(true);
-  };
+  const handleOpen = useCallback(() => {
+  updatePosition();
+  setIsOpen(true);
+}, []);
+
+  // Обработка программного открытия из футера
+  useEffect(() => {
+    if (shouldOpenFromRedux) {
+      // Прокрутка наверх
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      // Открываем меню
+      handleOpen();
+      
+      // Сбрасываем флаг
+      dispatch(closeSkillsMenu());
+    }
+  }, [shouldOpenFromRedux, dispatch, handleOpen]);
 
   // Закрытие меню
   const handleClose = () => {

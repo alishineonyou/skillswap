@@ -1,36 +1,44 @@
 import { Logo } from '@shared/ui/Logo';
 import styles from './Footer.module.css';
 import { Link } from '@shared/ui/Link';
+import { useAppDispatch } from '@/app/store/hooks';
+import { openSkillsMenu } from '@/features/ui/slice';
 
 interface FooterProps {
   copyrightText?: string; 
   showLogo?: boolean;     
 }
+interface NavItem {
+  id: string;           
+  label: string;
+  to: string;
+  external?: boolean;
+}
 
 // Данные для колонок ссылок
 const navColumns: { 
   title: string; 
-  items: { label: string; to: string; external?: boolean }[];
+  items: NavItem[];
 }[] = [
   {
     title: '1 колонка',
     items: [
-      { label: 'О проекте', to: '/about' },
-      { label: 'Все навыки', to: '/skills' },
+      { id: 'about', label: 'О проекте', to: '/about' },
+      { id: 'all-skills', label: 'Все навыки', to: '/skills' },
     ],
   },
   {
     title: '2 колонка',
     items: [
-      { label: 'Контакты', to: '/contacts' },
-      { label: 'Блог', to: '/blog' },
+      { id: 'contacts', label: 'Контакты', to: '/' },
+      { id: 'blog', label: 'Блог', to: '/' },
     ],
   },
   {
     title: '3 колонка',
     items: [
-      { label: 'Политика конфиденциальности', to: '/', external: true },
-      { label: 'Пользовательское соглашение', to: '/', external: true },
+      { id: 'privacy', label: 'Политика конфиденциальности', to: '/'},
+      { id: 'terms', label: 'Пользовательское соглашение', to: '/'},
     ],
   },
 ];
@@ -39,6 +47,13 @@ export const Footer = ({
   copyrightText = `Skillswap – ${new Date().getFullYear()}`,
   showLogo = true,
 }: FooterProps) => {
+  const dispatch = useAppDispatch();
+
+  const handleSkillsClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    dispatch(openSkillsMenu());
+  };
+
   return (
     <footer className={styles.footer} role="contentinfo">
       <div className={styles.container}>
@@ -58,8 +73,17 @@ export const Footer = ({
           {navColumns.map((column, colIndex) => (
             <ul key={colIndex} className={styles.column}>
               {column.items.map((item) => (
-                <li key={item.to}>
-                  {item.external ? (
+                <li key={item.id}>
+                  {item.label === 'Все навыки' ? (
+                    <a
+                      href="/"
+                      onClick={handleSkillsClick}
+                      className={styles.navLink}
+                      aria-label={item.label}
+                    >
+                      {item.label}
+                    </a>
+                  ) : item.external ? (
                     <a
                       href={item.to}
                       className={styles.navLink}

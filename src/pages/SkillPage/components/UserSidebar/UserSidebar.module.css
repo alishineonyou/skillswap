@@ -1,11 +1,11 @@
 .root {
-  max-width: 20.25rem;
-  padding: 2rem;
-  background-color: #ffffff;
-  border-radius: 12px;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  max-width: 20.25rem;
+  padding: 2rem;
+  background-color: #fff;
+  border-radius: 12px;
 }
 
 .userInfo {
@@ -14,8 +14,8 @@
 
 .userInfo .name {
   font-family: var(--font-family-heading);
-  font-weight: var(--font-weight-medium);
   font-size: var(--heading-h2-font-size);
+  font-weight: var(--font-weight-medium);
 }
 
 .about {
@@ -40,8 +40,8 @@
 .section .categoryTitle {
   margin: 0;
   font-family: var(--font-family-body);
-  font-weight: bold;
   font-size: var(--heading-h4-font-size);
+  font-weight: bold;
   letter-spacing: 0.09em;
 }
 

@@ -21,7 +21,6 @@ function FiltersBar() {
           Фильтры {hasActiveFilters && <span>({selectedFiltersCount})</span>}
         </h2>
         
-        {/* ✅ Кнопка показывается только если есть активные фильтры */}
         {hasActiveFilters && (
           <Button
             className={styles.clean}
