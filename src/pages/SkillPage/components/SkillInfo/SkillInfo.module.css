@@ -35,10 +35,13 @@
   font-weight: var(--font-weight-regular, 400);
   line-height: var(--caption-line-height, 16px);
   color: var(--color-input-border, #69735d);
+  font-family: var(--font-family-base, 'Roboto');
+  letter-spacing: 0.03em;
 }
 
 .description {
   margin: 0 0 28px;
+  font-family: var(--font-family-base, 'Roboto');
   font-weight: var(--font-weight-regular, 400);
   line-height: var(--body-line-height, 24px);
 }
