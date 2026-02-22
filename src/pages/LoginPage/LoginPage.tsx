@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from './LoginPage.module.css';
 import illustration from './assets/login-illustration.svg';
@@ -15,7 +15,8 @@ export const LoginPage = () => {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false); // Состояние для показа пароля
+  const [showPassword, setShowPassword] = useState(false);
+  const [isPasswordFocused, setIsPasswordFocused] = useState(false); // Для отслеживания фокуса
 
   const [errors, setErrors] = useState<{
     email?: string;
@@ -29,7 +30,7 @@ export const LoginPage = () => {
     }
   }, [isAuthenticated, navigate]);
 
-  const validate = () => {
+  const validate = useCallback(() => {
     const newErrors: typeof errors = {};
 
     if (!email.trim()) {
@@ -46,9 +47,13 @@ export const LoginPage = () => {
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
-  };
+  }, [email, password]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleBlur = useCallback(() => {
+    validate();
+  }, [validate]);
+
+  const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!validate()) return;
@@ -58,7 +63,7 @@ export const LoginPage = () => {
     if (success) {
       navigate('/profile');
     }
-  };
+  }, [email, password, login, navigate, validate]);
 
   const handleGoogleLogin = () => {
     // TODO: Реализовать вход через Google
@@ -72,6 +77,15 @@ export const LoginPage = () => {
 
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
+  };
+
+  const handlePasswordFocus = () => {
+    setIsPasswordFocused(true);
+  };
+
+  const handlePasswordBlur = () => {
+    setIsPasswordFocused(false);
+    handleBlur();
   };
 
   return (
@@ -104,7 +118,7 @@ export const LoginPage = () => {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              onBlur={validate}
+              onBlur={handleBlur}
               placeholder="Введите email"
             />
             {errors.email && <span className={styles.error}>{errors.email}</span>}
@@ -117,8 +131,9 @@ export const LoginPage = () => {
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                onBlur={validate}
-                placeholder="Придумайте надежный пароль"
+                onFocus={handlePasswordFocus}
+                onBlur={handlePasswordBlur}
+                placeholder="Введите пароль"  // Исправлено
               />
               <button
                 type="button"
@@ -134,7 +149,10 @@ export const LoginPage = () => {
                 />
               </button>
             </div>
-            <div className={styles.hint}>Пароль должен содержать не менее 8 знаков</div>
+            {/* Показываем подсказку только когда поле в фокусе */}
+            {isPasswordFocused && (
+              <div className={styles.hint}>Пароль должен содержать не менее 8 знаков</div>
+            )}
             {errors.password && <span className={styles.error}>{errors.password}</span>}
           </div>
 
