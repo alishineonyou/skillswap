@@ -3,6 +3,18 @@ export interface LoginCredentials {
   password: string;
 }
 
+export interface RegisterData {
+  email: string;
+  password: string;
+  name: string;
+  about?: string;
+  cityId?: number;
+  gender?: 'male' | 'female' | 'other';
+  dateOfBirth?: string;
+  skillInterests: number[];
+  avatarSeed?: string | null;
+}
+
 export interface AuthUser {
   id: number;
   email: string;
@@ -23,4 +35,11 @@ export interface AuthState {
 
 export type StoredAuthUser = AuthUser & {
   passwordHash: string;
-} & Record<string, unknown>;
+  about?: string;
+  cityId?: number;
+  gender?: string;
+  dateOfBirth?: string;
+  registrationDate?: string;
+  skillInterests?: number[];
+  avatarSeed?: string | null;
+};
