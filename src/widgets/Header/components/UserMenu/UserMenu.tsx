@@ -22,7 +22,7 @@ export const UserMenu = ({ user }: UserMenuProps) => {
   const avatarUrl = useAvatar({
     email: user?.email || '',
     gender: user?.gender,
-    size: 32
+    size: 48
   });
 
   // Закрытие по клику вне меню
@@ -78,8 +78,8 @@ export const UserMenu = ({ user }: UserMenuProps) => {
         <img 
           src="/src/assets/notification.svg" 
           alt="" 
-          width={20} 
-          height={20}
+          width={24} 
+          height={24}
           className={styles.icon}
         />
       </button>
@@ -92,10 +92,10 @@ export const UserMenu = ({ user }: UserMenuProps) => {
         title="Избранное"
       >
         <img 
-          src="/src/assets/heart.svg" 
+          src="/src/assets/like.svg" 
           alt="" 
-          width={20} 
-          height={20}
+          width={24} 
+          height={24}
           className={styles.icon}
         />
       </button>
@@ -110,21 +110,17 @@ export const UserMenu = ({ user }: UserMenuProps) => {
           aria-haspopup="true"
           title="Меню пользователя"
         >
+          
+          <span className={styles.userName}>{getUserName()}</span>
+
           <img
             src={avatarUrl}
             alt={`Аватар ${getUserName()}`}
             className={styles.avatar}
-            width={32}
-            height={32}
+            width={48}
+            height={48}
           />
-          <span className={styles.userName}>{getUserName()}</span>
-          <img 
-            src="/src/assets/chevron-down.svg" 
-            alt="" 
-            width={16} 
-            height={16}
-            className={`${styles.chevron} ${isDropdownOpen ? styles.chevronUp : ''}`}
-          />
+    
         </button>
 
         {/* Выпадающее меню */}
@@ -133,34 +129,6 @@ export const UserMenu = ({ user }: UserMenuProps) => {
         )}
       </div>
 
-      {/* Модальное окно уведомлений (заглушка) */}
-      {isNotificationsOpen && (
-        <div 
-          className={styles.notificationsModal}
-          role="dialog"
-          aria-label="Окно уведомлений"
-        >
-          <div className={styles.notificationsHeader}>
-            <h3>Уведомления</h3>
-            <button 
-              className={styles.closeButton}
-              onClick={() => setIsNotificationsOpen(false)}
-              aria-label="Закрыть окно уведомлений"
-              title="Закрыть"
-            >
-              <img 
-                src="/src/assets/cross.svg" 
-                alt="" 
-                width={16} 
-                height={16}
-              />
-            </button>
-          </div>
-          <div className={styles.notificationsContent}>
-            <p>У вас пока нет уведомлений</p>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

@@ -66,14 +66,7 @@ export const UserDropdown = ({ onClose }: UserDropdownProps) => {
         tabIndex={0}
         title="Перейти в личный кабинет"
       >
-        <img 
-          src="/src/assets/home.svg" 
-          alt="" 
-          width={18} 
-          height={18}
-          className={styles.icon}
-        />
-        <span>Личный кабинет</span>
+      Личный кабинет
       </button>
       
       {/* Пункт "Выйти" */}
@@ -84,14 +77,14 @@ export const UserDropdown = ({ onClose }: UserDropdownProps) => {
         tabIndex={0}
         title="Выйти из аккаунта"
       >
-        <img 
+        <span>Выйти из аккаунта</span>
+         <img 
           src="/src/assets/logout.svg" 
           alt="" 
-          width={18} 
-          height={18}
+          width={24} 
+          height={24}
           className={styles.icon}
         />
-        <span>Выйти</span>
       </button>
     </div>
   );
