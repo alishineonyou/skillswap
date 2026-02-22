@@ -3,11 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import styles from './LoginPage.module.css';
 import illustration from './assets/login-illustration.svg';
 import { useAuth } from '@/features/auth/hooks/useAuth';
+import { Button } from '@/shared/ui/Button';
+import { Input } from '@/shared/ui/Input';
 
 import googleIcon from '../../assets/Google.svg';
 import appleIcon from '../../assets/Apple.svg';
-import eyeOpenIcon from '../../assets/eye.svg'; 
-import eyeClosedIcon from '../../assets/eye-slash.svg'; 
 
 export const LoginPage = () => {
   const navigate = useNavigate();
@@ -16,7 +16,13 @@ export const LoginPage = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [isPasswordFocused, setIsPasswordFocused] = useState(false); // Для отслеживания фокуса
+  const [isPasswordFocused, setIsPasswordFocused] = useState(false);
+  
+  // Отдельно для touched полей
+  const [touched, setTouched] = useState({
+    email: false,
+    password: false,
+  });
 
   const [errors, setErrors] = useState<{
     email?: string;
@@ -30,62 +36,71 @@ export const LoginPage = () => {
     }
   }, [isAuthenticated, navigate]);
 
-  const validate = useCallback(() => {
-    const newErrors: typeof errors = {};
-
-    if (!email.trim()) {
-      newErrors.email = 'Email обязателен';
-    } else if (!/^\S+@\S+\.\S+$/.test(email)) {
-      newErrors.email = 'Некорректный email';
+  // Функция валидации поля
+  const validateField = useCallback((field: 'email' | 'password', value: string) => {
+    if (field === 'email') {
+      if (!value.trim()) {
+        return 'Email обязателен';
+      }
+      if (!/^\S+@\S+\.\S+$/.test(value)) {
+        return 'Некорректный email';
+      }
     }
-
-    if (!password.trim()) {
-      newErrors.password = 'Пароль обязателен';
-    } else if (password.length < 8) {
-      newErrors.password = 'Минимум 8 символов';
+    
+    if (field === 'password') {
+      if (!value.trim()) {
+        return 'Пароль обязателен';
+      }
+      if (value.length < 8) {
+        return 'Минимум 8 символов';
+      }
     }
+    
+    return undefined;
+  }, []);
 
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  }, [email, password]);
+  // Валидация всех полей (для отправки)
+  const validateAll = useCallback(() => {
+    const emailError = validateField('email', email);
+    const passwordError = validateField('password', password);
+    
+    setErrors({
+      email: emailError,
+      password: passwordError,
+    });
 
-  const handleBlur = useCallback(() => {
-    validate();
-  }, [validate]);
+    return !emailError && !passwordError;
+  }, [email, password, validateField]);
+
+  // Обработка потери фокуса
+  const handleBlur = useCallback((field: 'email' | 'password') => {
+    setTouched(prev => ({ ...prev, [field]: true }));
+    
+    const fieldError = validateField(field, field === 'email' ? email : password);
+    setErrors(prev => ({ ...prev, [field]: fieldError }));
+  }, [email, password, validateField]);
 
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!validate()) return;
+    // Помечаем все поля как touched
+    setTouched({ email: true, password: true });
+    
+    if (!validateAll()) return;
 
     const success = await login({ email, password });
 
     if (success) {
       navigate('/profile');
     }
-  }, [email, password, login, navigate, validate]);
+  }, [email, password, login, navigate, validateAll]);
 
   const handleGoogleLogin = () => {
-    // TODO: Реализовать вход через Google
     console.log('Google login');
   };
 
   const handleAppleLogin = () => {
-    // TODO: Реализовать вход через Apple
     console.log('Apple login');
-  };
-
-  const togglePasswordVisibility = () => {
-    setShowPassword(!showPassword);
-  };
-
-  const handlePasswordFocus = () => {
-    setIsPasswordFocused(true);
-  };
-
-  const handlePasswordBlur = () => {
-    setIsPasswordFocused(false);
-    handleBlur();
   };
 
   return (
@@ -94,15 +109,25 @@ export const LoginPage = () => {
       <div className={styles.left}>
         {/* Кнопки входа через соцсети */}
         <div className={styles.socialButtons}>
-          <button type="button" className={styles.socialButton} onClick={handleGoogleLogin}>
-            <img src={googleIcon} alt="Google" />
-            <span>Продолжить с Google</span>
-          </button>
+          <Button
+            variant="secondary"
+            size="medium"
+            fullWidth
+            onClick={handleGoogleLogin}
+            startIcon={<img src={googleIcon} alt="" />}
+          >
+            Продолжить с Google
+          </Button>
 
-          <button type="button" className={styles.socialButton} onClick={handleAppleLogin}>
-            <img src={appleIcon} alt="Apple" />
-            <span>Продолжить с Apple</span>
-          </button>
+          <Button
+            variant="secondary"
+            size="medium"
+            fullWidth
+            onClick={handleAppleLogin}
+            startIcon={<img src={appleIcon} alt="" />}
+          >
+            Продолжить с Apple
+          </Button>
         </div>
 
         {/* Разделитель */}
@@ -112,55 +137,58 @@ export const LoginPage = () => {
 
         {/* Форма входа по email */}
         <form onSubmit={handleSubmit} noValidate>
-          <div className={styles.field}>
-            <label>Email</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              onBlur={handleBlur}
-              placeholder="Введите email"
-            />
-            {errors.email && <span className={styles.error}>{errors.email}</span>}
-          </div>
+          <Input
+            type="email"
+            label="Email"
+            placeholder="Введите email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            onBlur={() => handleBlur('email')}
+            error={touched.email ? errors.email : false}
+            fullWidth
+          />
 
-          <div className={styles.field}>
-            <label>Пароль</label>
-            <div className={styles.passwordWrapper}>
-              <input
-                type={showPassword ? 'text' : 'password'}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                onFocus={handlePasswordFocus}
-                onBlur={handlePasswordBlur}
-                placeholder="Введите пароль"  // Исправлено
-              />
+          <Input
+            type={showPassword ? 'text' : 'password'}
+            label="Пароль"
+            placeholder="Введите пароль"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            onFocus={() => setIsPasswordFocused(true)}
+            onBlur={() => {
+              setIsPasswordFocused(false);
+              handleBlur('password');
+            }}
+            error={touched.password ? errors.password : false}
+            helperText={
+              isPasswordFocused && !errors.password
+                ? "Пароль должен содержать не менее 8 знаков"
+                : undefined
+            }
+            fullWidth
+            endAdornment={
               <button
                 type="button"
-                className={styles.eye}
-                onClick={togglePasswordVisibility}
-                tabIndex={-1}
+                onClick={() => setShowPassword(!showPassword)}
+                style={{ background: 'none', border: 'none', cursor: 'pointer' }}
                 aria-label={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
               >
-                <img
-                  src={showPassword ? eyeOpenIcon : eyeClosedIcon}
-                  alt={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
-                  className={styles.eyeIcon}
-                />
               </button>
-            </div>
-            {/* Показываем подсказку только когда поле в фокусе */}
-            {isPasswordFocused && (
-              <div className={styles.hint}>Пароль должен содержать не менее 8 знаков</div>
-            )}
-            {errors.password && <span className={styles.error}>{errors.password}</span>}
-          </div>
+            }
+          />
 
           {error && <div className={styles.authError}>Неверный email или пароль</div>}
 
-          <button type="submit" className={styles.primaryButton} disabled={isLoading}>
+          <Button
+            type="submit"
+            variant="primary"
+            size="large"
+            fullWidth
+            disabled={isLoading}
+            className={styles.submitButton}
+          >
             {isLoading ? 'Входим...' : 'Далее'}
-          </button>
+          </Button>
         </form>
       </div>
 
