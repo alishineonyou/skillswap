@@ -10,6 +10,7 @@ export interface SectionGridProps {
   className?: string;
   infiniteScroll?: boolean;
   step?: number;
+  onSkillClick?: (skillId: EntityId) => void; 
 }
 
 export const SectionGrid = ({
@@ -19,6 +20,7 @@ export const SectionGrid = ({
   className,
   infiniteScroll = false,
   step = 21,
+  onSkillClick,
 }: SectionGridProps) => {
   
   const { displayedItems, hasMore, isLoading, lastElementRef } = useInfiniteScroll({
@@ -32,7 +34,10 @@ export const SectionGrid = ({
     return (
       <div className={`${styles.root} ${className ?? ''}`.trim()}>
         {displayedItems.map((skillId) => (
-          <SkillCard key={skillId} skillId={skillId} />
+          <SkillCard 
+          key={skillId} 
+          skillId={skillId}
+          onClick={onSkillClick} />
         ))}
         {hasMore && (
           <div ref={lastElementRef} className={styles.trigger}>
@@ -50,7 +55,10 @@ export const SectionGrid = ({
     return (
       <div className={`${styles.root} ${className ?? ''}`.trim()}>
         {idsToRender.map((skillId) => (
-          <SkillCard key={skillId} skillId={skillId} />
+          <SkillCard 
+          key={skillId} 
+          skillId={skillId}
+          onClick={onSkillClick} />
         ))}
       </div>
     );
@@ -60,7 +68,10 @@ export const SectionGrid = ({
   return (
     <div className={`${styles.root} ${className ?? ''}`.trim()}>
       {skillIds.map((skillId) => (
-        <SkillCard key={skillId} skillId={skillId} />
+        <SkillCard 
+        key={skillId} 
+        skillId={skillId} 
+        onClick={onSkillClick} />
       ))}
     </div>
   );

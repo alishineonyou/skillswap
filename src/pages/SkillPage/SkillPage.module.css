@@ -1,3 +1,26 @@
-.skill-page {
- width:100%;
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 344px 1fr;
+  gap: 24px;
+}
+
+.sidebar {
+  min-width: 0;
+}
+
+.main {
+  min-width: 0;
+  background-color: var(--base-color, #fff) ;
+}
+
+.similar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }

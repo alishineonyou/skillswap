@@ -310,3 +310,9 @@ export const selectMainPageFeedMode = createSelector(
   (filteredUsers): 'single' | 'sections' =>
     filteredUsers.length < MAIN_PAGE_PREVIEW_LIMIT * 3 ? 'single' : 'sections'
 );
+
+export const selectCurrentUser = (state: RootState) =>
+  state.users.currentUser;
+
+export const selectIsAuthenticated = (state: RootState) =>
+  Boolean(state.users.currentUser);

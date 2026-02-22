@@ -15,6 +15,8 @@ const categoryToTagVariant = (categoryId: EntityId | null): TagVariant => {
   if (categoryId === 4) return 'education';
   if (categoryId === 5) return 'health';
   if (categoryId === 6) return 'home';
+  if (categoryId === 7) return 'tech';
+  if (categoryId === 8) return 'sport';
   return 'default';
 };
 

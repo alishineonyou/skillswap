@@ -193,3 +193,32 @@ export const selectSortedSkillIds = createSelector(
     return sorted.map(skill => skill.id);
   }
 );
+
+/**
+ * Похожие навыки из той же категории без лимита
+ */
+export const selectSimilarSkills = (skillId: EntityId) =>
+  createSelector(
+    [selectSkills, selectSkillById(skillId), selectSubcategories], 
+    (skills, skill, subcategories) => {
+      if (!skill) return [];
+      
+      // Находим категорию текущего навыка
+      const currentSubcategory = subcategories.find(s => s.id === skill.subcategoryId);
+      if (!currentSubcategory) return [];
+      
+      const currentCategoryId = currentSubcategory.categoryId;
+      
+      // Находим все подкатегории этой категории
+      const categorySubcategoryIds = subcategories
+        .filter(s => s.categoryId === currentCategoryId)
+        .map(s => s.id);
+      
+      // Фильтруем навыки по этим подкатегориям
+      return skills
+        .filter(s => 
+          categorySubcategoryIds.includes(s.subcategoryId) && 
+          s.id !== skill.id
+        );
+    }
+  );
