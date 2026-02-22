@@ -16,7 +16,13 @@ export const LoginPage = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [isPasswordFocused, setIsPasswordFocused] = useState(false); // ← ДОБАВЛЕНО
+  const [isPasswordFocused, setIsPasswordFocused] = useState(false);
+  
+  // Отдельно для touched полей
+  const [touched, setTouched] = useState({
+    email: false,
+    password: false,
+  });
 
   const [errors, setErrors] = useState<{
     email?: string;
@@ -30,36 +36,64 @@ export const LoginPage = () => {
     }
   }, [isAuthenticated, navigate]);
 
-  const validate = useCallback(() => {
-    const newErrors: typeof errors = {};
-
-    if (!email.trim()) {
-      newErrors.email = 'Email обязателен';
-    } else if (!/^\S+@\S+\.\S+$/.test(email)) {
-      newErrors.email = 'Некорректный email';
+  // Функция валидации поля
+  const validateField = useCallback((field: 'email' | 'password', value: string) => {
+    if (field === 'email') {
+      if (!value.trim()) {
+        return 'Email обязателен';
+      }
+      if (!/^\S+@\S+\.\S+$/.test(value)) {
+        return 'Некорректный email';
+      }
     }
-
-    if (!password.trim()) {
-      newErrors.password = 'Пароль обязателен';
-    } else if (password.length < 8) {
-      newErrors.password = 'Минимум 8 символов';
+    
+    if (field === 'password') {
+      if (!value.trim()) {
+        return 'Пароль обязателен';
+      }
+      if (value.length < 8) {
+        return 'Минимум 8 символов';
+      }
     }
+    
+    return undefined;
+  }, []);
 
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  }, [email, password]);
+  // Валидация всех полей (для отправки)
+  const validateAll = useCallback(() => {
+    const emailError = validateField('email', email);
+    const passwordError = validateField('password', password);
+    
+    setErrors({
+      email: emailError,
+      password: passwordError,
+    });
+
+    return !emailError && !passwordError;
+  }, [email, password, validateField]);
+
+  // Обработка потери фокуса
+  const handleBlur = useCallback((field: 'email' | 'password') => {
+    setTouched(prev => ({ ...prev, [field]: true }));
+    
+    const fieldError = validateField(field, field === 'email' ? email : password);
+    setErrors(prev => ({ ...prev, [field]: fieldError }));
+  }, [email, password, validateField]);
 
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!validate()) return;
+    // Помечаем все поля как touched
+    setTouched({ email: true, password: true });
+    
+    if (!validateAll()) return;
 
     const success = await login({ email, password });
 
     if (success) {
       navigate('/profile');
     }
-  }, [email, password, login, navigate, validate]);
+  }, [email, password, login, navigate, validateAll]);
 
   const handleGoogleLogin = () => {
     console.log('Google login');
@@ -109,8 +143,8 @@ export const LoginPage = () => {
             placeholder="Введите email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            onBlur={validate}
-            error={errors.email}
+            onBlur={() => handleBlur('email')}
+            error={touched.email ? errors.email : false}
             fullWidth
           />
 
@@ -120,11 +154,14 @@ export const LoginPage = () => {
             placeholder="Введите пароль"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            onBlur={validate}
-            onFocus={() => setIsPasswordFocused(true)}      // ← ДОБАВЛЕНО
-            error={errors.password}
+            onFocus={() => setIsPasswordFocused(true)}
+            onBlur={() => {
+              setIsPasswordFocused(false);
+              handleBlur('password');
+            }}
+            error={touched.password ? errors.password : false}
             helperText={
-              isPasswordFocused && !errors.password          // ← ПОКАЗЫВАЕМ ТОЛЬКО В ФОКУСЕ
+              isPasswordFocused && !errors.password
                 ? "Пароль должен содержать не менее 8 знаков"
                 : undefined
             }
@@ -143,14 +180,14 @@ export const LoginPage = () => {
           {error && <div className={styles.authError}>Неверный email или пароль</div>}
 
           <Button
-            className={styles.submitButton} 
             type="submit"
             variant="primary"
             size="large"
             fullWidth
             disabled={isLoading}
+            className={styles.submitButton}
           >
-            {isLoading ? 'Входим...' : 'Войти'}
+            {isLoading ? 'Входим...' : 'Далее'}
           </Button>
         </form>
       </div>
