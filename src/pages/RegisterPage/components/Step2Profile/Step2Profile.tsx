@@ -71,15 +71,11 @@ export const Step2Profile = ({ data, onUpdate, onNext, onBack }: StepProps) => {
   };
 
   const handleGenderChange = (value: string) => {
-    if (value === 'male' || value === 'female' || value === 'other') {
-      onUpdate({ gender: value });
-    } else {
-      onUpdate({ gender: undefined });
-    }
+    onUpdate({ gender: value as 'male' | 'female' | 'other' | undefined });
   };
 
   const handleCityChange = (cityId: string) => {
-    onUpdate({ cityId: Number(cityId) || undefined });
+    onUpdate({ cityId: cityId ? Number(cityId) : undefined });
   };
 
   const handleCategoryChange = (categoryIds: string[]) => {
