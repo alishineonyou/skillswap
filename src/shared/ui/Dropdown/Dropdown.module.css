@@ -70,6 +70,9 @@
 .option {
   padding: 4px 0px 4px 12px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Расстояние между текстом и чекбоксом */
 }
 
 /* Стили для чекбоксов внутри опций */
