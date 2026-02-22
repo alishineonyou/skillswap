@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { ChevronDownIcon } from '@/shared/ui/icons/ChevronDownIcon';
 
 import styles from './Select.module.css';
 
@@ -83,15 +84,17 @@ export const Select = ({
     [options, selectedValue]
   );
 
-  const isUnknownControlledValue =
-    isControlled && selectedValue !== EMPTY_VALUE && !selectedOption;
+  const isUnknownControlledValue = isControlled && selectedValue !== EMPTY_VALUE && !selectedOption;
 
   useEffect(() => {
     if (isControlled) {
       return;
     }
 
-    if (internalValue !== EMPTY_VALUE && !options.some((option) => option.value === internalValue)) {
+    if (
+      internalValue !== EMPTY_VALUE &&
+      !options.some((option) => option.value === internalValue)
+    ) {
       setInternalValue(EMPTY_VALUE);
     }
   }, [isControlled, internalValue, options]);
@@ -132,7 +135,9 @@ export const Select = ({
       return;
     }
 
-    const selectedIndex = selectedOption ? options.findIndex((option) => option.value === selectedOption.value) : -1;
+    const selectedIndex = selectedOption
+      ? options.findIndex((option) => option.value === selectedOption.value)
+      : -1;
     const startIndex = selectedIndex >= 0 ? selectedIndex : getFirstEnabledOptionIndex(options);
 
     setActiveIndex(startIndex);
@@ -227,18 +232,16 @@ export const Select = ({
     .filter(Boolean)
     .join(' ');
 
-  const rootClasses = [
-    styles.root,
-    isOpen ? styles.rootOpen : '',
-    className ?? '',
-  ]
+  const rootClasses = [styles.root, isOpen ? styles.rootOpen : '', className ?? '']
     .filter(Boolean)
     .join(' ');
   const sizeClass = styles[`size_${size}`];
 
   return (
     <div ref={rootRef} className={[rootClasses, sizeClass].filter(Boolean).join(' ')}>
-      {name ? <input type="hidden" name={name} value={selectedOption?.value ?? EMPTY_VALUE} /> : null}
+      {name ? (
+        <input type="hidden" name={name} value={selectedOption?.value ?? EMPTY_VALUE} />
+      ) : null}
 
       {label ? (
         <label className={styles.label} htmlFor={selectId}>
@@ -255,7 +258,9 @@ export const Select = ({
           aria-haspopup="listbox"
           aria-controls={listboxId}
           aria-expanded={isOpen}
-          aria-activedescendant={isOpen && activeIndex >= 0 ? `${selectId}-option-${activeIndex}` : undefined}
+          aria-activedescendant={
+            isOpen && activeIndex >= 0 ? `${selectId}-option-${activeIndex}` : undefined
+          }
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
           aria-disabled={disabled}
@@ -273,8 +278,11 @@ export const Select = ({
           >
             {triggerLabel}
           </span>
-          <span className={[styles.chevron, isOpen ? styles.chevronOpen : ''].filter(Boolean).join(' ')} aria-hidden="true">
-            ▾
+          <span
+            className={[styles.chevron, isOpen ? styles.chevronOpen : ''].filter(Boolean).join(' ')}
+            aria-hidden="true"
+          >
+            <ChevronDownIcon className={styles.chevronIcon} />
           </span>
         </button>
 

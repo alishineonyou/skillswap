@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useAvatar } from '@/shared/hooks/useAvatar';
 import { Button } from '@/shared/ui';
+import galleryAddIcon from '@/assets/gallery-add.svg';
 import refreshIcon from '@/assets/refresh.svg';
 import styles from './AvatarUpload.module.css';
 
@@ -13,6 +14,10 @@ export interface AvatarUploadProps {
   onChange: (seed: string | null) => void;
   /** Текущий seed (опционально) */
   value?: string | null;
+  /** Режим отображения компонента */
+  variant?: 'default' | 'iconOnly';
+  /** Размер превью аватара (в px) */
+  avatarSize?: number;
 }
 
 export const AvatarUpload = ({
@@ -20,32 +25,53 @@ export const AvatarUpload = ({
   gender = 'other',
   onChange,
   value,
+  variant = 'default',
+  avatarSize,
 }: AvatarUploadProps) => {
   const [refreshKey, setRefreshKey] = useState(0);
+  const previewSize = avatarSize ?? (variant === 'iconOnly' ? 244 : 120);
 
   // Генерируем DiceBear аватар на основе email, пола и ключа обновления
   const avatarUrl = useAvatar({
     email: value || `${email}-${refreshKey}`, // Используем value если есть
     gender,
-    size: 200,
+    size: previewSize,
   });
 
   // Генерация нового аватара
   const handleRefresh = () => {
-    setRefreshKey(prev => prev + 1);
+    setRefreshKey((prev) => prev + 1);
     // Сохраняем seed для возможности регенерации
     onChange(`avatar-${email}-${Date.now()}`);
   };
 
+  if (variant === 'iconOnly') {
+    return (
+      <div className={[styles.container, styles.containerIconOnly].join(' ')}>
+        <div
+          className={styles.iconOnlyAvatarPreview}
+          style={{ width: previewSize, height: previewSize }}
+        >
+          <img src={avatarUrl} alt="Avatar preview" className={styles.avatar} />
+
+          <button
+            type="button"
+            className={styles.iconOnlyActionButton}
+            aria-label="Сменить аватар"
+            onClick={handleRefresh}
+          >
+            <img src={galleryAddIcon} alt="" className={styles.iconOnlyActionIcon} />
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.container}>
       <div className={styles.avatarWrapper}>
-        <div className={styles.avatarPreview}>
-          <img
-            src={avatarUrl}
-            alt="Avatar preview"
-            className={styles.avatar}
-          />
+        <div className={styles.avatarPreview} style={{ width: previewSize, height: previewSize }}>
+          <img src={avatarUrl} alt="Avatar preview" className={styles.avatar} />
         </div>
 
         <div className={styles.actions}>

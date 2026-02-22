@@ -41,6 +41,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
     className,
     wrapperClassName,
     type = 'text',
+    readOnly = false,
     value,
     onChange,
     id,
@@ -56,7 +57,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
   const isError = Boolean(error);
   const isSuccess = !isError && success;
 
-  const helper = typeof error === 'string' ? error : helperText ?? '';
+  const helper = typeof error === 'string' ? error : (helperText ?? '');
 
   const isPassword = type === 'password';
   const actualType = isPassword && showPassword ? 'text' : type;
@@ -121,6 +122,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
           ref={ref}
           type={actualType}
           disabled={disabled}
+          readOnly={readOnly}
           value={value}
           onChange={onChange}
           className={styles.inputField}
