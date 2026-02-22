@@ -26,16 +26,21 @@ export const useAuth = (): UseAuthReturn => {
     setError(null);
 
     try {
-      const response = await AuthService.login(credentials);
-      setUser(response.user);
-      return true;
+      const user = await AuthService.login(credentials); // ✅ без .user!
+      
+      if (user) {
+        setUser(user);
+        return true;
+      } else {
+        setError('Неверный email или пароль');
+        return false;
+      }
     } catch (unknownError) {
       if (unknownError instanceof Error) {
         setError(unknownError.message);
       } else {
         setError('Не удалось выполнить вход');
       }
-
       return false;
     } finally {
       setIsLoading(false);
@@ -48,7 +53,7 @@ export const useAuth = (): UseAuthReturn => {
     navigate('/');
   }, [navigate]);
 
-  const checkAuth = useCallback((): boolean => AuthService.isAuthenticated(), []);
+  const isAuthenticated = useCallback((): boolean => AuthService.isAuthenticated(), []);
 
   return {
     user,
@@ -56,6 +61,6 @@ export const useAuth = (): UseAuthReturn => {
     error,
     login,
     logout,
-    isAuthenticated: checkAuth,
+    isAuthenticated,
   };
 };

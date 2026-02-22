@@ -1,7 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 import { Layout } from '@/pages/Layout/Layout';
 import { AuthLayout } from '@/pages/Layout/AuthLayout';
-//import { PrivateRoute } from './PrivateRoute';
+import { PrivateRoute } from './PrivateRoute';
 import { MainPage } from '@/pages/MainPage/MainPage';
 import { LoginPage } from '@/pages/LoginPage/LoginPage';
 
@@ -21,7 +21,26 @@ export const AppRouter = () => {
         <Route index element={<MainPage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="skill/:id" element={<SkillPage />} />
-        <Route path="favorites" element={<FavoritesPage />} />
+
+        {/* Защищённый profile */}
+        {/*
+        <Route path="profile" element={
+          <PrivateRoute>
+            <ProfilePage />
+          </PrivateRoute>
+        } />
+        */}
+
+        {/* Защищённый favorites */}
+        <Route
+          path="favorites"
+          element={
+            <PrivateRoute>
+              <FavoritesPage />
+            </PrivateRoute>
+          }
+        />
+
         <Route path="*" element={<NotFoundPage />} />
         <Route path="server-error" element={<ServerErrorPage />} />
       </Route>
@@ -36,26 +55,11 @@ export const AppRouter = () => {
         }
       />
 
-      {/*<Route path="/register" element={   
+      {/*<Route path="/register" element={
         <AuthLayout>
           <RegisterPage />
         </AuthLayout>
-      } />  */}
-
-      {/* Защищенные маршруты
-         <Route path="/" element={<Layout />}>
-        <Route path="profile" element={
-          <PrivateRoute>
-            <ProfilePage />
-          </PrivateRoute>
-        } />
-        <Route path="favorites" element={
-          <PrivateRoute>
-            <FavoritesPage />
-          </PrivateRoute>
-        } />
-      </Route>
-      */}
+      } /> */}
     </Routes>
   );
 };

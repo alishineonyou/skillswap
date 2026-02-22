@@ -1,19 +1,24 @@
-import { Navigate, useLocation } from 'react-router-dom';
+import React from 'react';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { AuthService } from '@/features/auth';
 
-interface PrivateRouteProps {
-  children: React.ReactNode;
-}
+type PrivateRouteProps = {
+  children?: React.ReactNode;
+};
 
 export const PrivateRoute = ({ children }: PrivateRouteProps) => {
-  
-   const location = useLocation();
-   const isAuthenticated = AuthService.isAuthenticated();
+  const location = useLocation();
+  const isAuthenticated = AuthService.isAuthenticated();
 
   if (!isAuthenticated) {
-    // Запоминаем, куда хотел попасть пользователь
-    return <Navigate to="/login" state={{ from: location }} replace />;
+    return (
+      <Navigate
+        to="/login"
+        replace
+        state={{ from: location.pathname + location.search }}
+      />
+    );
   }
-  
-  return <>{children}</>;
+
+  return children ? <>{children}</> : <Outlet />;
 };

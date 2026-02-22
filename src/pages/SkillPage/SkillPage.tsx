@@ -1,41 +1,91 @@
-import { useParams } from 'react-router-dom';
-import SkillGallery from './components/SkillGallery';
-import skillsData from '../../../public/db/skills.json'; // исправить! Города загружаются через API-слой и Redux thunk
+import { useMemo, useState, useEffect } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
+
+import type { EntityId } from '@/entities/base';
+import { useAppSelector } from '@/app/store/hooks';
+
+import { selectSkillWithDetails, selectSimilarSkills } from '@/features/skills/selectors';
+import { selectIsAuthenticated } from '@/features/users/selectors';
+
+import { UserSidebar } from './components/UserSidebar';
+import { SkillInfo } from './components/SkillInfo';
+import { SimilarSkills } from './components/SimilarSkills';
+import { ExchangeModal } from './components/ExchangeModal';
+
+import styles from './SkillPage.module.css';
 
 export const SkillPage = () => {
+   useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []); 
+
   const { id } = useParams<{ id: string }>();
-  const skillId = Number(id);
+  const navigate = useNavigate();
+  const location = useLocation();
 
-  // Находим навык по id
-  const skill = skillsData.find((s) => s.id === skillId);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-  if (!skill) {
-    return (
-      <div>
-        <h1>Навык не найден</h1>
-        <a href="/">← На главную</a>
-      </div>
-    );
+  const isAuthenticated = useAppSelector(selectIsAuthenticated);
+
+  const skillId: EntityId | null = useMemo(() => {
+    const num = Number(id);
+    return id && !Number.isNaN(num) ? (num as EntityId) : null;
+  }, [id]);
+
+  // 
+  const skillSelector = useMemo(
+    () => (skillId ? selectSkillWithDetails(skillId) : null),
+    [skillId]
+  );
+
+  const similarSelector = useMemo(
+  () => (skillId ? selectSimilarSkills(skillId) : null),  // без limit
+  [skillId]
+);
+  // 
+  const skill = useAppSelector(skillSelector ?? (() => null));
+  const similarSkills = useAppSelector(similarSelector ?? (() => []));
+
+  if (skillId == null) {
+    return <div>Некорректный id</div>;
   }
 
+  if (!skill) {
+    return <div>Навык не найден</div>;
+  }
+
+  const handleExchange = () => {
+    if (!isAuthenticated) {
+      navigate('/login', { state: { from: location.pathname } });
+      return;
+    }
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => setIsModalOpen(false);
+
+  const handleConfirm = () => {
+    setIsModalOpen(false);
+    navigate('/');
+  };
+
   return (
-    <div className="skill-page">
-      {/* Левая колонка с информацией о пользователе (будет добавлена позже) */}
-      {/* <UserSidebar userId={skill.userId} /> */}
+    <div className={styles.page}>
+      <section className={styles.card}>
+        <aside className={styles.sidebar}>
+          <UserSidebar skillId={skillId} />
+        </aside>
 
-      {/* Центральная часть с галереей и описанием */}
-      <div className="skill-content">
-        <SkillGallery images={skill.images} />
+        <main className={styles.main}>
+          <SkillInfo skillId={skillId} onExchangeClick={handleExchange} />
+        </main>
+      </section>
 
-        {/* Правая колонка с информацией о навыке (будет добавлена позже) */}
-        {/* <SkillInfo skill={skill} /> */}
-      </div>
+      <section className={styles.similar}>
+        <SimilarSkills skills={similarSkills} />
+      </section>
 
-      {/* Блок похожих навыков (будет добавлен позже) */}
-      {/* <SimilarSkills categoryId={skill.subcategoryId} /> */}
-
-      <a href="/">← На главную</a>
+      <ExchangeModal isOpen={isModalOpen} onClose={handleCloseModal} onConfirm={handleConfirm} />
     </div>
   );
 };
-

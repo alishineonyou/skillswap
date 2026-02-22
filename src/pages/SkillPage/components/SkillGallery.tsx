@@ -1,18 +1,45 @@
 import { useState } from 'react';
-import { getSkillImageUrls } from '../../../shared/assets/skill-images';
+import ImageGallery from 'react-image-gallery';
+import 'react-image-gallery/styles/image-gallery.css';
 import styles from './SkillGallery.module.css';
+import LeftIcon from '@/assets/chevron-left.svg';
+import RightIcon from '@/assets/chevron-right.svg';
 
 interface SkillGalleryProps {
-  images: string[]; // массив ключей изображений
+  images: string[];
 }
 
-const MAX_VISIBLE_THUMBNAILS = 3;
+const getThumbnailUrl = (url: string): string => {
+  if (url.includes('dummyimage.com')) {
+    return url.replace('400x400', '100x75');
+  }
+  return url;
+};
 
-const SkillGallery: React.FC<SkillGalleryProps> = ({ images }) => {
+// Кастомная левая стрелка — библиотека передаёт просто функцию onClick
+const CustomLeftNav = (onClick: () => void) => (
+  <button 
+    className={styles.customArrowLeft} 
+    onClick={onClick}
+    aria-label="Предыдущее изображение"
+  >
+    <img src={LeftIcon} alt="" width={16} height={16} />
+  </button>
+);
+
+// Кастомная правая стрелка
+const CustomRightNav = (onClick: () => void) => (
+  <button 
+    className={styles.customArrowRight} 
+    onClick={onClick}
+    aria-label="Следующее изображение"
+  >
+    <img src={RightIcon} alt="" width={16} height={16} />
+  </button>
+);
+
+const SkillGallery = ({ images }: SkillGalleryProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
-
-  // Резолвим URL из ключей
-  const imageUrls = getSkillImageUrls(images);
 
   if (!images || images.length === 0) {
     return (
@@ -24,77 +51,29 @@ const SkillGallery: React.FC<SkillGalleryProps> = ({ images }) => {
     );
   }
 
-  const getVisibleThumbnails = () => {
-    if (imageUrls.length <= MAX_VISIBLE_THUMBNAILS) {
-      return imageUrls;
-    }
-
-    // Берем первые (MAX_VISIBLE_THUMBNAILS - 1) изображений
-    const firstFew = imageUrls.slice(0, MAX_VISIBLE_THUMBNAILS - 1);
-
-    return [...firstFew, imageUrls[imageUrls.length - 1]];
-  };
-
-  const visibleThumbnails = getVisibleThumbnails();
-
-  // Количество скрытых изображений (без учета последнего)
-  const remainingCount = imageUrls.length - (MAX_VISIBLE_THUMBNAILS - 1) - 1;
-
-  const handleThumbnailClick = (index: number) => {
-    setCurrentIndex(index);
-  };
-
-  const getOriginalIndex = (thumbnailIndex: number): number => {
-    if (imageUrls.length <= MAX_VISIBLE_THUMBNAILS) {
-      return thumbnailIndex;
-    }
-
-    // Если это последняя миниатюра (счет с 0)
-    if (thumbnailIndex === MAX_VISIBLE_THUMBNAILS - 1) {
-      return imageUrls.length - 1; // ← ВОЗВРАЩАЕМ ПОСЛЕДНИЙ ИНДЕКС
-    }
-
-    return thumbnailIndex;
-  };
+  const galleryItems = images.map((url) => ({
+    original: url,
+    thumbnail: getThumbnailUrl(url),
+    originalAlt: `Изображение навыка`,
+    thumbnailAlt: `Миниатюра`,
+  }));
 
   return (
     <div className={styles.gallery}>
-      <div className={styles.mainImageContainer}>
-        <img
-          src={imageUrls[currentIndex]}
-          alt={`Изображение навыка ${currentIndex + 1}`}
-          className={styles.mainImage}
-        />
-      </div>
-
-      <div className={styles.thumbnails}>
-        {visibleThumbnails.map((imageUrl, index) => {
-          const originalIndex = getOriginalIndex(index);
-          const isLastWithRemaining =
-            imageUrls.length > MAX_VISIBLE_THUMBNAILS && index === MAX_VISIBLE_THUMBNAILS - 1;
-
-          return (
-            <button
-              key={`${originalIndex}-${index}`}
-              className={`${styles.thumbnail} ${originalIndex === currentIndex ? styles.selected : ''}`}
-              onClick={() => handleThumbnailClick(originalIndex)}
-            >
-              <div className={styles.thumbnailWrapper}>
-                <img
-                  src={imageUrl}
-                  alt={`Миниатюра ${originalIndex + 1}`}
-                  className={styles.thumbnailImage}
-                />
-                {isLastWithRemaining && (
-                  <div className={styles.remainingOverlay}>
-                    <span className={styles.remainingCount}>+{remainingCount}</span>
-                  </div>
-                )}
-              </div>
-            </button>
-          );
-        })}
-      </div>
+      <ImageGallery
+        items={galleryItems}
+        startIndex={currentIndex}
+        onSlide={setCurrentIndex}
+        showPlayButton={false}
+        showFullscreenButton={true}
+        showThumbnails={true}
+        thumbnailPosition="right"
+        showNav={true}
+        showBullets={false}
+        renderLeftNav={CustomLeftNav}
+        renderRightNav={CustomRightNav}
+        additionalClass={styles.customGallery}
+      />
     </div>
   );
 };

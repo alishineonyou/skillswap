@@ -1,12 +1,31 @@
 .content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.body {
   display: grid;
-  margin: 32px 52px 40px;
+  grid-template-columns: 1fr 440px;
+  gap: 77px;
+  align-items: stretch;
 }
 
 .info {
-  display: grid;
-  align-items: center;
-  width: 399px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.exchangeButton {
+  width: 100%;
+  margin-top: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: flex-end;
 }
 
 .category {
@@ -15,17 +34,24 @@
   font-weight: var(--font-weight-regular, 400);
   line-height: var(--caption-line-height, 16px);
   color: var(--color-input-border, #69735d);
+  font-family: var(--font-family-base, 'Roboto');
+  letter-spacing: 0.03em;
 }
 
 .description {
   margin: 0 0 28px;
+  font-family: var(--font-family-base, 'Roboto');
   font-weight: var(--font-weight-regular, 400);
-  line-height: var( --body-line-height, 24px);
+  line-height: var(--body-line-height, 24px);
 }
 
 .icon {
-    display: flex;
-    gap: 16px;
-    justify-content: end;
-    margin: 0 0 24px;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: end;
+  gap: 16px;
+  margin: 0 0 24px;
 }
+

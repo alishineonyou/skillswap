@@ -1,0 +1,92 @@
+.userMenu {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  font-family: Roboto, sans-serif;
+}
+
+/* Иконка галочки (избранное) */
+.iconButton {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  font-size: 18px;
+  color: #253017;
+}
+
+.iconButton:hover {
+  background-color: rgba(171, 210, 122, 0.1);
+}
+
+.iconButton:focus-visible {
+  outline: 2px solid #ABD27A;
+  outline-offset: 2px;
+}
+
+.checkmark {
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* Блок с именем и аватаром */
+.userInfo {
+  position: relative;
+}
+
+.userButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  font-family: Roboto, sans-serif;
+  font-size: 16px;
+  color: #253017;
+}
+
+.userButton:hover {
+  background-color: rgba(171, 210, 122, 0.1);
+}
+
+.userButton:focus-visible {
+  outline: 2px solid #ABD27A;
+  outline-offset: 2px;
+}
+
+/* Аватар */
+.avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  width: 32px;
+  height: 32px;
+  background-color: #f0f0f0;
+}
+
+/* Имя пользователя */
+.userName {
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* Анимация появления */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
