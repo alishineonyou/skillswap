@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react';
-import { useNavigate} from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import styles from './LoginPage.module.css';
 import illustration from './assets/login-illustration.svg';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 
 import googleIcon from '../../assets/Google.svg';
 import appleIcon from '../../assets/Apple.svg';
-import eyeOpenIcon from '../../assets/eye.svg';    // Добавьте иконку открытого глаза
-import eyeClosedIcon from '../../assets/eye-slash.svg'; // Добавьте иконку закрытого глаза
+import eyeOpenIcon from '../../assets/eye.svg'; 
+import eyeClosedIcon from '../../assets/eye-slash.svg'; 
 
 export const LoginPage = () => {
   const navigate = useNavigate();
@@ -80,20 +80,12 @@ export const LoginPage = () => {
       <div className={styles.left}>
         {/* Кнопки входа через соцсети */}
         <div className={styles.socialButtons}>
-          <button 
-            type="button" 
-            className={styles.socialButton}
-            onClick={handleGoogleLogin}
-          >
+          <button type="button" className={styles.socialButton} onClick={handleGoogleLogin}>
             <img src={googleIcon} alt="Google" />
             <span>Продолжить с Google</span>
           </button>
-          
-          <button 
-            type="button" 
-            className={styles.socialButton}
-            onClick={handleAppleLogin}
-          >
+
+          <button type="button" className={styles.socialButton} onClick={handleAppleLogin}>
             <img src={appleIcon} alt="Apple" />
             <span>Продолжить с Apple</span>
           </button>
@@ -115,54 +107,40 @@ export const LoginPage = () => {
               onBlur={validate}
               placeholder="Введите email"
             />
-            {errors.email && (
-              <span className={styles.error}>{errors.email}</span>
-            )}
+            {errors.email && <span className={styles.error}>{errors.email}</span>}
           </div>
 
           <div className={styles.field}>
             <label>Пароль</label>
             <div className={styles.passwordWrapper}>
               <input
-                type={showPassword ? "text" : "password"}
+                type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 onBlur={validate}
                 placeholder="Придумайте надежный пароль"
               />
-              <button 
+              <button
                 type="button"
                 className={styles.eye}
                 onClick={togglePasswordVisibility}
                 tabIndex={-1}
-                aria-label={showPassword ? "Скрыть пароль" : "Показать пароль"}
+                aria-label={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
               >
-                <img 
-                  src={showPassword ? eyeOpenIcon : eyeClosedIcon} 
-                  alt={showPassword ? "Скрыть пароль" : "Показать пароль"}
+                <img
+                  src={showPassword ? eyeOpenIcon : eyeClosedIcon}
+                  alt={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
                   className={styles.eyeIcon}
                 />
               </button>
             </div>
-            <div className={styles.hint}>
-              Пароль должен содержать не менее 8 знаков
-            </div>
-            {errors.password && (
-              <span className={styles.error}>{errors.password}</span>
-            )}
+            <div className={styles.hint}>Пароль должен содержать не менее 8 знаков</div>
+            {errors.password && <span className={styles.error}>{errors.password}</span>}
           </div>
 
-          {error && (
-            <div className={styles.authError}>
-              Неверный email или пароль
-            </div>
-          )}
+          {error && <div className={styles.authError}>Неверный email или пароль</div>}
 
-          <button 
-            type="submit" 
-            className={styles.primaryButton}
-            disabled={isLoading}
-          >
+          <button type="submit" className={styles.primaryButton} disabled={isLoading}>
             {isLoading ? 'Входим...' : 'Далее'}
           </button>
         </form>

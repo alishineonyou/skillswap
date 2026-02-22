@@ -1,12 +1,11 @@
 .wrapper {
-  
-      display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: 100vh;
-    background: var(--base-color, #fff);
-    gap: 24px;
-    width: 100%;
-    margin-block-start: 90px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  background: var(--base-color, #fff);
+  gap: 24px;
+  width: 100%;
+  margin-block-start: 90px;
 }
 
 /* LEFT */
@@ -15,7 +14,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  
+
   max-width: 100%;
 }
 
@@ -36,7 +35,7 @@
   gap: 12px;
   width: 100%;
   padding: 14px;
-  border: 1px solid var(--color-input-border, #69735D);
+  border: 1px solid var(--color-input-border, #69735d);
   border-radius: 12px;
   background: var(--base-color, #fff);
   cursor: pointer;
@@ -49,7 +48,7 @@
 }
 
 .socialButton:hover {
-  background: var(--color-input-border, #69735D);
+  background: var(--color-input-border, #69735d);
 }
 
 .socialButton img {
@@ -75,7 +74,7 @@
   content: '';
   flex: 1;
   height: 1px;
-  background: var(--color-button-muted, #E4E8DF);
+  background: var(--color-button-muted, #e4e8df);
 }
 
 .divider span {
@@ -119,11 +118,11 @@ form {
 
 .field input:focus {
   outline: none;
-  border-color: var(--color-input-border, #69735D);
+  border-color: var(--color-input-border, #69735d);
 }
 
 .field input::placeholder {
-  color: var(--color-caption, #8E8E93);
+  color: var(--color-caption, #8e8e93);
   font-size: var(--font-size-sm, 16px);
 }
 
@@ -248,34 +247,6 @@ form {
   line-height: 1.6;
   margin: 0;
 }
-
-/* Register link (закомментировано, но готово к использованию) */
-.registerLink {
-  margin-top: 24px;
-  text-align: center;
-  font-size: var(--font-size-sm, 16px);
-  color: var(--text-color, #253017);
-  width: 436px;
-  max-width: 100%;
-}
-
-.linkButton {
-  background: none;
-  border: none;
-  color: var(--color-accent, #abd27a);
-  font-weight: var(--font-weight-medium, 500);
-  cursor: pointer;
-  text-decoration: underline;
-  padding: 0;
-  margin-left: 4px;
-  font-size: var(--font-size-sm, 16px);
-}
-
-.linkButton:hover {
-  text-decoration: none;
-}
-
-/* Добавьте в конец файла */
 
 .eyeIcon {
   width: 20px;
