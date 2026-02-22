@@ -1,0 +1,112 @@
+.wrapper {
+  display: flex;
+  padding: 2.5rem 0;
+  gap: 24px;
+}
+
+.left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  align-items: stretch;
+}
+
+.formContainer {
+  background: var(--base-color);
+  padding: 0 60px 40px 60px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border-radius: 12px;
+}
+
+.formContainer > :not(:first-child):not(:nth-child(2)) {
+  margin-top: 16px;
+}
+
+.row {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+}
+
+.row > * {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: auto;
+  min-height: 76px;
+}
+
+.genderWrapper {
+  display: flex;
+}
+
+/* Перезаписываем только label Select (иначе он сжимает кнопку) */
+.genderWrapper :global(label) {
+  display: block;
+  width: 100%;
+}
+
+/* Кнопки */
+.buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+/* Правая колонка */
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--base-color);
+  width: 556px;
+  border-radius: 12px;
+}
+
+/* Белая карточка справа */
+.infoContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0;
+}
+
+/* Иллюстрация */
+.illustrationImage {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Блок текста */
+.infoText {
+  max-width: 420px;
+  text-align: center;
+  margin-top: 38px;
+}
+
+/* Заголовок */
+.infoTitle {
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-color);
+  letter-spacing: -0.01em;
+}
+
+/* Подзаголовок */
+.infoSubtitle {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-sm);
+  color: var(--text-color);
+  max-width: 340px;
+  margin-top: 8px;
+}
