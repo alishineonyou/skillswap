@@ -1,93 +1,110 @@
 .gallery {
-  display: flex;
-  gap: 24px;
-  max-width: 500px;
-}
-
-.mainImageContainer {
-  width: 324px;
-  height: 324px;
-  overflow: hidden;
-  border-radius: 12px;
-}
-
-.mainImage {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-}
-
-.thumbnails {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  width: 80px;
-  max-height: 400px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-}
-
-.thumbnail {
   position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  padding: 0;
-  overflow: hidden;
-  cursor: pointer;
-  background: none;
-  border: 2px solid transparent;
+}
+
+/* Кастомные стили для библиотеки */
+.customGallery :global(.image-gallery) {
+  height: 100%;
+}
+
+.customGallery :global(.image-gallery-content) {
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+}
+
+.customGallery :global(.image-gallery-slide-wrapper) {
+  flex: 1;
+  height: 100%;
+}
+
+.customGallery :global(.image-gallery-thumbnails-wrapper.image-gallery-thumbnails-right) {
+    margin: 0px;
+  }
+
+.customGallery :global(.image-gallery-slot) {
+  height: 100%;
+}
+
+.customGallery :global(.image-gallery-image) {
+  object-fit: cover !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
   border-radius: 12px;
+}
+
+.customGallery :global(.image-gallery-slide) {
+  height: 100%;
+}
+
+.customGallery :global(.image-gallery-thumbnail) {
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 5px;
+  border: 2px solid transparent;
   transition: border-color 0.2s ease;
 }
 
-.thumbnailWrapper {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.thumbnail.selected {
-  border-color: var(--focus-color, #1a73e8);
-}
-
-.thumbnail:hover {
-  border-color: var(--color-input-border, #69735d);
-}
-
-.thumbnailImage {
-  display: block;
-  width: 100%;
-  height: 100%;
+.customGallery :global(.image-gallery-thumbnail img) {
   object-fit: cover;
+  height: 92px;
+  width: 100%;
 }
 
-.remainingOverlay {
+.customGallery :global(.image-gallery-thumbnail.active) {
+  border-color: var(--color-primary, #22c55e);
+}
+
+/* Кастомные стрелки */
+.customArrowLeft,
+.customArrowRight {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 50%;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 100%;
-  font-size: 16px;
-  font-weight: bold;
-  color: white;
-  background: rgb(0 0 0 / 50%);
-  backdrop-filter: blur(2px);
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  cursor: pointer;
+  background-color: var(--color-button-muted, #E4E8DF);
+  border: none;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
-.remainingCount {
-  padding: 4px 8px;
-  font-size: 14px;
-  background: rgb(0 0 0 / 70%);
-  border-radius: 12px;
+.customArrowLeft {
+  left: 1rem;
 }
 
-.noImages {
-  padding: 24px;
-  color: var(--text-color, #253017);
-  text-align: center;
-  background-color: var(--bg-color, #f9faf7);
-  border-radius: 12px;
+.customArrowLeft img, .customArrowRight img {
+  height: 10px;
 }
+
+.customArrowRight {
+  right: 1rem;
+}
+
+.customArrowLeft:hover,
+.customArrowRight:hover {
+  opacity: 0.9;
+  transform: translateY(-50%) scale(1.05);
+}
+
+.customArrowLeft:active,
+.customArrowRight:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.customArrowLeft.disabled,
+.customArrowRight.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+

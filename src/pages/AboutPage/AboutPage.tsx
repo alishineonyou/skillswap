@@ -141,11 +141,11 @@ export const AboutPage = () => {
                <div>
                  <h3 className={style.name}>Игнат</h3>
                  <div className={style.tags}>
-                   <Tag variant="default">Россия</Tag>
+                   <Tag variant="home">Алтайский край</Tag>
                  </div>
                </div>
              </div>
-             <p className={style.text}>О себе</p>
+             <p className={style.text}>Мне 20 лет. Родился и живу в г. Рубцовск в Алтайском Крае. Учусь на 4 курсе в институте, планирую дальше получить высшее образование и работать в сфере IT.</p>
           </div>
           
           {/* Лидия */}
@@ -153,7 +153,7 @@ export const AboutPage = () => {
              <div className={style.metainfo}>
                <div 
                  className={style.avatar} 
-                 style={{ backgroundImage: 'url(https://img.freepik.com/free-photo/asian-woman-wearing-vietnam-culture-traditional-green-tea-field-doi-ang-khang-chiang-mai-thailand_335224-1159.jpg)' }}
+                 style={{ backgroundImage: 'url(https://api.dicebear.com/9.x/adventurer/svg?flip=true&earrings=variant01,variant02,variant03,variant04&eyebrows=variant12&eyes=variant05&featuresProbability=0&glasses[]&glassesProbability=5&hair=long10&hairColor=562306&mouth=variant12&backgroundColor=b6e3f4&seed=Jack)' }}
                  aria-label="Аватар Лидии"
                  role="img"
                />
@@ -165,25 +165,6 @@ export const AboutPage = () => {
                </div>
              </div>
              <p className={style.text}>Я из Нижнего Новгорода, но уже больше года там не была. Сейчас путешествую. Посетила больше 10 стран и пока не собираюсь останавливаться. Сейчас живём во Вьетнаме. Все включая детей на удаленке)) Работала менеджером по продажам, но решила освоить новое для меня направление. Так что в программировании я с полного нуля). Зато отлично готовлю. Торты, выпечка, бездрожевой хлеб, пицца на биге, хинкали - всё это и многое другое. А ещё жизнь за рубежом научила делать творог и квасить капусту (мигранты меня поймут😂 ), а также уживаться с детьми 24/7 без садов и школ</p>
-          </div>
-          
-          {/* Николай */}
-          <div className={style.card}>
-             <div className={style.metainfo}>
-               <div 
-                 className={style.avatar} 
-                 style={{ backgroundImage: 'url(https://img.freepik.com/free-photo/peter-paul-fortress-summer-dawn_1398-4598.jpg)' }}
-                 aria-label="Аватар Николая"
-                 role="img"
-               />
-               <div>
-                 <h3 className={style.name}>Николай</h3>
-                 <div className={style.tags}>
-                   <Tag variant="default">Россия</Tag>
-                 </div>
-               </div>
-             </div>
-             <p className={style.text}>О себе</p>
           </div>
           
           {/* Станислав */}
