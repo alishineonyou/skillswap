@@ -22,14 +22,13 @@
 }
 
 .cards {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 колонки одинаковой ширины */
   gap: 24px;
 }
 
 .card {
   box-sizing: border-box;
-  width: calc(33.333% - 16px);
   padding: 25px;
   background: white;
   border-radius: 20px;
