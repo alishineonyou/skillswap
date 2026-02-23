@@ -4,6 +4,7 @@ import { citiesReducer } from '@/features/cities/slice';
 import { exchangesReducer } from '@/features/exchanges/slice';
 import { favoritesReducer } from '@/features/favorites/slice';
 import { filtersReducer } from '@/features/filters/slice';
+import { notificationsReducer } from '@/features/notifications';
 import { requestsReducer } from '@/features/requests/slice';
 import { skillsReducer } from '@/features/skills/slice';
 import { usersReducer } from '@/features/users/slice';
@@ -18,6 +19,7 @@ export const rootReducer = combineReducers({
   favorites: favoritesReducer,
   requests: requestsReducer,
   exchanges: exchangesReducer,
+  notifications: notificationsReducer,
   ui: uiReducer,
 });
 

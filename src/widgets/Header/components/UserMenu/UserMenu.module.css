@@ -6,7 +6,30 @@
   font-family: Roboto, sans-serif;
 }
 
-/* Иконка галочки (избранное) */
+/* Якорь для колокольчика и выпадающей панели уведомлений */
+.bellPanelAnchor {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Колокольчик уведомлений: обёртка для позиции кружка */
+.bellWrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.notificationDot {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #E0796E;
+  pointer-events: none;
+}
+
+/* Иконки (уведомления, избранное) */
 .iconButton {
   background: transparent;
   border: none;
