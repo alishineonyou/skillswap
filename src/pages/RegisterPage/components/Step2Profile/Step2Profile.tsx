@@ -76,6 +76,10 @@ export const Step2Profile = ({
     onUpdate({ name: e.target.value });
   };
 
+  const handleAboutChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    onUpdate({ about: e.target.value });
+  };
+
   const handleDateChange = (value: string) => {
     onUpdate({ dateOfBirth: value });
   };
@@ -191,6 +195,20 @@ export const Step2Profile = ({
               label: c.name,
             }))}
           />
+
+           <div className={styles.field}>
+            <label className={styles.label} htmlFor="skill-description">
+              О себе
+            </label>
+            <textarea
+              id="skill-description"
+              className={styles.textarea}
+              placeholder="Расскажите немного о себе"
+               value={data.about || ''}
+              onChange={handleAboutChange}
+              rows={3}
+            />
+          </div>
 
           <Dropdown
             mode="single"

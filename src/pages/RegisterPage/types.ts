@@ -9,6 +9,7 @@ export interface Step2Data {
   dateOfBirth?: string;
   gender?: 'male' | 'female' | 'other';
   cityId?: number;
+  about?: string;
   skillInterests: Array<{ 
     categoryId: number; 
     subcategoryIds: number[] 

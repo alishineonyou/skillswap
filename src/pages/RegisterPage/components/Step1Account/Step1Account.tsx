@@ -34,6 +34,7 @@ export const Step1Account = ({
 }: Step1AccountProps) => {
   const [emailTouched, setEmailTouched] = useState(false);
   const [passwordTouched, setPasswordTouched] = useState(false);
+  const [passwordFocused, setPasswordFocused] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const email = data.email ?? '';
@@ -112,13 +113,19 @@ export const Step1Account = ({
           placeholder="Придумайте надёжный пароль"
           value={password}
           onChange={(e) => onUpdate({ password: e.target.value })}
-          onBlur={() => setPasswordTouched(true)}
+          onFocus={() => setPasswordFocused(true)}
+          onBlur={() => {
+            setPasswordTouched(true);
+            setPasswordFocused(false);                 
+          }}
           error={passwordError ?? false}
           success={!passwordError && !!password && isValidPassword(password)}
           helperText={
-            !passwordError && password && isValidPassword(password)
-              ? 'Надёжный'
-              : undefined
+            passwordFocused && !passwordError           
+              ? `Пароль должен содержать не менее ${MIN_PASSWORD_LENGTH} знаков`
+              : !passwordError && password && isValidPassword(password)
+                ? 'Надёжный'
+                : undefined
           }
           autoComplete="new-password"
         />

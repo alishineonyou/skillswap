@@ -74,7 +74,12 @@ export const DatePicker = ({
   }, []);
 
   const apply = () => {
-    if (tempDate) onChange(tempDate.toISOString());
+    if (tempDate) {
+    console.log('DatePicker selected:', tempDate);  
+    const formatted = `${tempDate.getFullYear()}-${String(tempDate.getMonth()+1).padStart(2,'0')}-${String(tempDate.getDate()).padStart(2,'0')}`;
+    console.log('DatePicker formatted:', formatted);
+    onChange(formatted);
+    }
     setOpen(false);
     setMonthOpen(false);
     setYearOpen(false);
