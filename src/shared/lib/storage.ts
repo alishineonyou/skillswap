@@ -4,6 +4,7 @@ export const USERS = 'USERS';
 export const SKILLS = 'SKILLS';
 export const CURRENT_USER = 'CURRENT_USER';
 export const AUTH_TOKEN = 'AUTH_TOKEN';
+export const AUTH_SESSION_EVENT = 'skillswap:auth-session-changed';
 
 const getStorage = (): Storage | null => {
   if (typeof window === 'undefined') {
@@ -114,6 +115,9 @@ export const setCurrentUser = (user: AuthUser): void => {
 
   try {
     storage.setItem(CURRENT_USER, JSON.stringify(user));
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new Event(AUTH_SESSION_EVENT));
+    }
   } catch {
     // noop
   }
@@ -143,6 +147,9 @@ export const clearCurrentUser = (): void => {
   try {
     storage.removeItem(CURRENT_USER);
     storage.removeItem(AUTH_TOKEN);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new Event(AUTH_SESSION_EVENT));
+    }
   } catch {
     // noop
   }

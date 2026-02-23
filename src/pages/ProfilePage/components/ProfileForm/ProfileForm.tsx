@@ -100,8 +100,10 @@ export const ProfileForm = ({
 
       <div className={styles.row}>
         <DatePicker
-          className={styles.rowField}
+          className={[styles.rowField, styles.dateField].join(' ')}
           inputClassName={styles.rowField}
+          labelClassName={styles.dateFieldLabel}
+          inputTextClassName={styles.compactFieldValue}
           label="Дата рождения"
           value={data.dateOfBirth}
           onChange={(value) => onChange({ dateOfBirth: value })}
@@ -111,6 +113,9 @@ export const ProfileForm = ({
         <Select
           size="short"
           className={styles.rowField}
+          labelClassName={styles.selectFieldLabel}
+          triggerClassName={styles.selectFieldTrigger}
+          valueClassName={styles.compactFieldValue}
           label="Пол"
           value={data.gender}
           onChange={(value) => onChange({ gender: value as Gender })}
