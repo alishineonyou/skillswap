@@ -18,6 +18,8 @@ export interface ConfirmModalProps {
 
   onEdit: () => void;
   onConfirm: () => void;
+  isConfirming?: boolean;
+  errorMessage?: string | null;
 }
 
 export const ConfirmModal = ({
@@ -26,6 +28,8 @@ export const ConfirmModal = ({
   data,
   onEdit,
   onConfirm,
+  isConfirming = false,
+  errorMessage = null,
 }: ConfirmModalProps) => {
   const { name, categoryName, subcategoryName, description, images } = data;
 
@@ -65,12 +69,19 @@ export const ConfirmModal = ({
 
           <p className={styles.skillDescription}>{description}</p>
 
+          {errorMessage && (
+            <p className={styles.errorMessage} role="alert">
+              {errorMessage}
+            </p>
+          )}
+
           {/* Кнопки */}
           <div className={styles.buttons}>
             <Button
               variant="secondary"
               size="medium"
               onClick={onEdit}
+              disabled={isConfirming}
               endIcon={<img src={EditIcon} className={styles.editIcon} />}
               className={styles.editButton}
             >
@@ -81,9 +92,11 @@ export const ConfirmModal = ({
               variant="primary"
               size="medium"
               onClick={onConfirm}
+              isLoading={isConfirming}
+              disabled={isConfirming}
               className={styles.confirmButton}
             >
-              Готово
+              {isConfirming ? 'Сохраняем...' : 'Готово'}
             </Button>
           </div>
         </div>

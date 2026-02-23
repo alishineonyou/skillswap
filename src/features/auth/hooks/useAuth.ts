@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AuthService } from '@/features/auth';
-import type { AuthState, LoginCredentials } from '../types';
+import type { AuthState, LoginCredentials, RegisterData } from '../types';
 
 interface UseAuthReturn extends AuthState {
   login: (credentials: LoginCredentials) => Promise<boolean>;
+  register: (data: RegisterData) => Promise<boolean>;
   logout: () => void;
   isAuthenticated: () => boolean;
+  refreshSession: () => void;
 }
 
 export const useAuth = (): UseAuthReturn => {
@@ -16,10 +18,27 @@ export const useAuth = (): UseAuthReturn => {
   const [isLoading, setIsLoading] = useState<AuthState['isLoading']>(false);
   const [error, setError] = useState<AuthState['error']>(null);
 
-  useEffect(() => {
+  const refreshSession = useCallback(() => {
     const sessionUser = AuthService.getCurrentUser();
     setUser(sessionUser);
   }, []);
+
+  useEffect(() => {
+    refreshSession();
+  }, [refreshSession]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    const handleStorage = () => {
+      refreshSession();
+    };
+
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, [refreshSession]);
 
   const login = useCallback(async (credentials: LoginCredentials): Promise<boolean> => {
     setIsLoading(true);
@@ -47,6 +66,26 @@ export const useAuth = (): UseAuthReturn => {
     }
   }, []);
 
+  const register = useCallback(async (data: RegisterData): Promise<boolean> => {
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const registeredUser = await AuthService.register(data);
+      setUser(registeredUser);
+      return true;
+    } catch (unknownError) {
+      if (unknownError instanceof Error) {
+        setError(unknownError.message);
+      } else {
+        setError('Не удалось выполнить регистрацию');
+      }
+      return false;
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
   const logout = useCallback(() => {
     AuthService.logout();
     setUser(null);
@@ -60,7 +99,9 @@ export const useAuth = (): UseAuthReturn => {
     isLoading,
     error,
     login,
+    register,
     logout,
     isAuthenticated,
+    refreshSession,
   };
 };

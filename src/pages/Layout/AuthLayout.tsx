@@ -1,7 +1,6 @@
 import { Logo } from '@/shared/ui/Logo';
 import { Button } from '@/shared/ui/Button';
 import styles from './AuthLayout.module.css';
-import { Footer } from '@/widgets/Footer';
 
 interface AuthLayoutProps {
   children: React.ReactNode;
@@ -37,7 +36,6 @@ export const AuthLayout = ({ children }: AuthLayoutProps) => {
       <main className={styles.main}>
         {children}
       </main>
-      <Footer />
     </div>
   );
 };

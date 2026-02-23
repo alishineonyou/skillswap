@@ -4,10 +4,10 @@ import type { CreateSkillDto, Skill } from '@/entities/skill/types';
 import type { User } from '@/entities/user/types';
 import { authService } from '@/features/users/authService';
 import { storageService } from '@/shared/api/storage';
+import { storage } from '@/shared/lib/storage';
 import type { RegistrationData } from '@/pages/RegisterPage/types';
 
-const STORAGE_CURRENT_USER_KEY = 'skillswap_current_user_id';
-const STORAGE_CURRENT_USER_DATA_KEY = 'skillswap_current_user';
+const MOCK_TOKEN = 'skillswap-auth-token';
 
 const getNextUserId = (items: User[]): number =>
   items.length ? Math.max(...items.map((u) => u.id)) + 1 : 1;
@@ -35,12 +35,32 @@ export const createUserWithSkill = createAsyncThunk<
     const users = state.users.items;
     const skills = state.skills.items;
 
-    if (!authService.checkEmailUnique(users, data.email)) {
+    const persistedUsers =
+      users.length > 0
+        ? users
+        : storage.loadUsers().map((storedUser) => ({
+            id: storedUser.id,
+            name: storedUser.name,
+            email: storedUser.email,
+            about: storedUser.about ?? '',
+            cityId: storedUser.cityId ?? 0,
+            dateOfBirth:
+              (storedUser.dateOfBirth ?? new Date().toISOString().slice(0, 10)) as User['dateOfBirth'],
+            gender: (storedUser.gender ?? 'other') as User['gender'],
+            registrationDate:
+              (storedUser.registrationDate ?? new Date().toISOString().slice(0, 10)) as User['registrationDate'],
+            skillInterests: storedUser.skillInterests ?? [],
+            passwordHash: storedUser.passwordHash,
+            avatarSeed: storedUser.avatarSeed ?? null,
+          }));
+    const persistedSkills = skills.length > 0 ? skills : (storage.loadSkills() as Skill[]);
+
+    if (!authService.checkEmailUnique(persistedUsers, data.email)) {
       return rejectWithValue('Этот email уже занят');
     }
 
     const userDto = await authService.buildCreateUserDto(data);
-    const userId = getNextUserId(users);
+    const userId = getNextUserId(persistedUsers);
     const newUser: User = {
       id: userId,
       ...userDto,
@@ -64,15 +84,20 @@ export const createUserWithSkill = createAsyncThunk<
       images: imageUrls,
       likes: [],
     };
-    const skillId = getNextSkillId(skills);
+    const skillId = getNextSkillId(persistedSkills);
     const newSkill: Skill = {
       id: skillId,
       ...skillDto,
     };
 
     try {
-      localStorage.setItem(STORAGE_CURRENT_USER_KEY, String(newUser.id));
-      localStorage.setItem(STORAGE_CURRENT_USER_DATA_KEY, JSON.stringify(newUser));
+      storage.setCurrentUser({
+        id: newUser.id,
+        email: newUser.email,
+        name: newUser.name,
+        avatar: null,
+      });
+      storage.setToken(MOCK_TOKEN);
     } catch {
       // автовход в localStorage
     }

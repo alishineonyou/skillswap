@@ -3,7 +3,6 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  width: 396px;
 }
 
 .label {
@@ -27,10 +26,6 @@
 
 .size_short {
   width: 208px;
-}
-
-.size_standard {
-  width: 396px;
 }
 
 .size_long {
