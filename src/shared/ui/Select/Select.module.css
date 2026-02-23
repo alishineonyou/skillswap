@@ -43,7 +43,7 @@
   width: 100%;
   min-height: 48px;
   padding: 12px 20px;
-  font-family: var(--font-family-base, 'Roboto', sans-serif);
+  font-family: var(--font-family-body);
   font-size: var(--font-size-sm, 16px);
   color: var(--Text, var(--text-color, #253017));
   text-align: left;
@@ -128,7 +128,7 @@
   align-self: stretch;
   min-height: 32px;
   padding: 4px 20px;
-  font-family: var(--font-family-base, 'Roboto', sans-serif);
+  font-family: var(--font-family-body);
   font-size: var(--font-size-sm, 16px);
   line-height: var(--body-line-height, 24px);
   color: var(--text-color, #253017);
@@ -161,7 +161,7 @@
 
 .error {
   min-height: 16px;
-  font-family: var(--font-family-base, 'Roboto', sans-serif);
+  font-family: var(--font-family-body);
   font-size: var(--font-size-xs, 12px);
   line-height: 16px;
   color: var(--color-error, #bf3920);

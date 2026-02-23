@@ -13,6 +13,8 @@ export type SelectProps = {
   options: SelectOption[];
   size?: 'short' | 'standard' | 'long';
   label?: string;
+  labelClassName?: string;
+  triggerClassName?: string;
   value?: string;
   defaultValue?: string;
   onChange?: (value: string) => void;
@@ -23,6 +25,7 @@ export type SelectProps = {
   name?: string;
   id?: string;
   className?: string;
+  valueClassName?: string;
 };
 
 const EMPTY_VALUE = '';
@@ -54,6 +57,8 @@ export const Select = ({
   options,
   size = 'standard',
   label,
+  labelClassName,
+  triggerClassName,
   value,
   defaultValue,
   onChange,
@@ -64,6 +69,7 @@ export const Select = ({
   name,
   id,
   className,
+  valueClassName,
 }: SelectProps) => {
   const isControlled = value !== undefined;
   const [internalValue, setInternalValue] = useState(defaultValue ?? EMPTY_VALUE);
@@ -225,6 +231,7 @@ export const Select = ({
 
   const triggerClasses = [
     styles.trigger,
+    triggerClassName ?? '',
     isOpen ? styles.triggerOpen : '',
     disabled ? styles.triggerDisabled : '',
     error ? styles.triggerError : '',
@@ -244,7 +251,10 @@ export const Select = ({
       ) : null}
 
       {label ? (
-        <label className={styles.label} htmlFor={selectId}>
+        <label
+          className={[styles.label, labelClassName ?? ''].filter(Boolean).join(' ')}
+          htmlFor={selectId}
+        >
           {label}
         </label>
       ) : null}
@@ -271,6 +281,7 @@ export const Select = ({
           <span
             className={[
               styles.value,
+              valueClassName ?? '',
               !selectedOption && !isUnknownControlledValue ? styles.valuePlaceholder : '',
             ]
               .filter(Boolean)
