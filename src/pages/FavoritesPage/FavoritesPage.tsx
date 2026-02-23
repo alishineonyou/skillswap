@@ -1,7 +1,6 @@
-import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
+import { useAppSelector } from '@/app/store/hooks';
 import type { EntityId } from '@/entities/base';
 import { selectFavoriteSkills } from '@/features/skills/selectors';
-import { toggleSkillLike } from '@/features/skills/slice';
 import { Button, Headline } from '@/shared/ui';
 import { SkillCard } from '@/widgets/SkillCard';
 import { useNavigate } from 'react-router-dom';
@@ -10,18 +9,9 @@ import illustration from '../../assets/school-board.svg';
 
 export const FavoritesPage = () => {
   const navigate = useNavigate();
-  const dispatch = useAppDispatch();
 
-  const currentUserId = useAppSelector(state => state.auth.user?.id)
   const favoriteSkills = useAppSelector(selectFavoriteSkills);
-
   const favoritesCount = favoriteSkills.length;
-
-  const handleRemove = (skillId: EntityId) => {
-    if (currentUserId) {
-      dispatch(toggleSkillLike({ skillId, userId: currentUserId }));
-    }
-  };
 
   const handleGoToCatalog = () => {
     navigate('/');
