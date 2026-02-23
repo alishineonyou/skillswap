@@ -1,11 +1,14 @@
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAppSelector } from '@/app/store/hooks';
+import { selectUserById } from '@/features/users/slice';
 import { useAvatar } from '@/shared/hooks/useAvatar';
 import { UserDropdown } from './components/UserDropdown/UserDropdown';
 import styles from './UserMenu.module.css';
 
 interface UserMenuProps {
   user: {
+    id: number;
     email: string;
     gender?: 'male' | 'female' | 'other';
     name?: string;
@@ -17,12 +20,18 @@ export const UserMenu = ({ user }: UserMenuProps) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
-  
+  const persistedUser = useAppSelector((state) => selectUserById(state, user.id));
+
+  const effectiveEmail = persistedUser?.email ?? user.email;
+  const effectiveGender = persistedUser?.gender ?? user.gender;
+  const effectiveName = persistedUser?.name ?? user.name;
+
   // Генерация аватара через DiceBear
   const avatarUrl = useAvatar({
-    email: user?.email || '',
-    gender: user?.gender,
-    size: 48
+    email: effectiveEmail || '',
+    gender: effectiveGender,
+    size: 48,
+    avatarSeed: persistedUser?.avatarSeed ?? null,
   });
 
   // Закрытие по клику вне меню
@@ -61,8 +70,8 @@ export const UserMenu = ({ user }: UserMenuProps) => {
 
   // Получаем имя пользователя
   const getUserName = () => {
-    if (user?.name) return user.name;
-    if (user?.email) return user.email.split('@')[0];
+    if (effectiveName) return effectiveName;
+    if (effectiveEmail) return effectiveEmail.split('@')[0];
     return 'Пользователь';
   };
 

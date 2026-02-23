@@ -31,7 +31,9 @@ export const useAvatar = ({
 }: UseAvatarProps) => {
   const avatarUrl = useMemo(() => {
     try {
-      const seed = avatarSeed ?? emailToSeed(email);
+      const normalizedSeed =
+        typeof avatarSeed === 'string' && avatarSeed.trim().length > 0 ? avatarSeed : null;
+      const seed = normalizedSeed ?? emailToSeed(email);
 
       // Базовые настройки для всех
       const baseOptions: Record<string, any> = {

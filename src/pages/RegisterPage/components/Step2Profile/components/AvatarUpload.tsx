@@ -30,10 +30,13 @@ export const AvatarUpload = ({
 }: AvatarUploadProps) => {
   const [refreshKey, setRefreshKey] = useState(0);
   const previewSize = avatarSize ?? (variant === 'iconOnly' ? 244 : 120);
+  const fallbackSeed = `avatar-${email}-${refreshKey}`;
+  const normalizedSeed = typeof value === 'string' && value.trim().length > 0 ? value : null;
 
-  // Генерируем DiceBear аватар на основе email, пола и ключа обновления
+  // Генерируем DiceBear аватар: приоритет у сохраненного seed, иначе fallback
   const avatarUrl = useAvatar({
-    email: value || `${email}-${refreshKey}`, // Используем value если есть
+    email,
+    avatarSeed: normalizedSeed ?? fallbackSeed,
     gender,
     size: previewSize,
   });
