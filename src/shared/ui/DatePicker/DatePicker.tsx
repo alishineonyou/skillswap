@@ -11,6 +11,8 @@ interface DatePickerProps {
   placeholder?: string;
   className?: string;
   inputClassName?: string;
+  labelClassName?: string;
+  inputTextClassName?: string;
 }
 
 export const DatePicker = ({
@@ -20,6 +22,8 @@ export const DatePicker = ({
   placeholder = 'дд.мм.гггг',
   className,
   inputClassName,
+  labelClassName,
+  inputTextClassName,
 }: DatePickerProps) => {
   const fieldId = useId();
   const labelId = useId();
@@ -172,7 +176,10 @@ export const DatePicker = ({
   return (
     <div className={[styles.wrapper, className ?? ''].filter(Boolean).join(' ')} ref={wrapperRef}>
       {label && (
-        <span id={labelId} className={styles.label}>
+        <span
+          id={labelId}
+          className={[styles.label, labelClassName ?? ''].filter(Boolean).join(' ')}
+        >
           {label}
         </span>
       )}
@@ -193,7 +200,11 @@ export const DatePicker = ({
         }}
       >
         <span
-          className={[styles.inputField, !formatInput(tempDate) ? styles.inputPlaceholder : '']
+          className={[
+            styles.inputField,
+            inputTextClassName ?? '',
+            !formatInput(tempDate) ? styles.inputPlaceholder : '',
+          ]
             .filter(Boolean)
             .join(' ')}
         >

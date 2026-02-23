@@ -222,3 +222,13 @@ export const selectSimilarSkills = (skillId: EntityId) =>
         );
     }
   );
+
+  export const selectFavoriteSkills = createSelector(
+    [selectSkills, (state: RootState) => state.auth.user?.id],
+    (skills, currentUserId) => {
+      if (!currentUserId) return [];
+
+      return skills.filter(skill => skill.likes.includes(currentUserId)
+      );
+    }
+  );

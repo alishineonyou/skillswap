@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AuthService } from '@/features/auth';
+import { AUTH_SESSION_EVENT } from '@/shared/lib/storage';
 import type { AuthState, LoginCredentials, RegisterData } from '../types';
 
 interface UseAuthReturn extends AuthState {
@@ -35,9 +36,17 @@ export const useAuth = (): UseAuthReturn => {
     const handleStorage = () => {
       refreshSession();
     };
+    const handleSessionChanged = () => {
+      refreshSession();
+    };
 
     window.addEventListener('storage', handleStorage);
-    return () => window.removeEventListener('storage', handleStorage);
+    window.addEventListener(AUTH_SESSION_EVENT, handleSessionChanged);
+
+    return () => {
+      window.removeEventListener('storage', handleStorage);
+      window.removeEventListener(AUTH_SESSION_EVENT, handleSessionChanged);
+    };
   }, [refreshSession]);
 
   const login = useCallback(async (credentials: LoginCredentials): Promise<boolean> => {

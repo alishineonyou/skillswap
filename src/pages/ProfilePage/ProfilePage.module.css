@@ -3,6 +3,7 @@
   grid-template-columns: 308px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
+  font-family: var(--font-family-body);
 }
 
 .menuCard {

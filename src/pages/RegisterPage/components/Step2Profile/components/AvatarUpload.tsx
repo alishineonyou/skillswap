@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useAvatar } from '@/shared/hooks/useAvatar';
 import { Button } from '@/shared/ui';
-import galleryAddIcon from '@/assets/gallery-add.svg';
+import { AvatarGenerateIcon } from '@/shared/ui/icons/AvatarGenerateIcon';
 import refreshIcon from '@/assets/refresh.svg';
 import styles from './AvatarUpload.module.css';
 
@@ -30,19 +30,24 @@ export const AvatarUpload = ({
 }: AvatarUploadProps) => {
   const [refreshKey, setRefreshKey] = useState(0);
   const previewSize = avatarSize ?? (variant === 'iconOnly' ? 244 : 120);
+  const fallbackSeed = `avatar-${email}-${refreshKey}`;
+  const normalizedSeed = typeof value === 'string' && value.trim().length > 0 ? value : null;
 
-  // Генерируем DiceBear аватар на основе email, пола и ключа обновления
+  // Генерируем DiceBear аватар: приоритет у сохраненного seed, иначе fallback
   const avatarUrl = useAvatar({
-    email: value || `${email}-${refreshKey}`, // Используем value если есть
+    email,
+    avatarSeed: normalizedSeed ?? fallbackSeed,
     gender,
     size: previewSize,
   });
 
   // Генерация нового аватара
   const handleRefresh = () => {
-    setRefreshKey((prev) => prev + 1);
-    // Сохраняем seed для возможности регенерации
-    onChange(`avatar-${email}-${Date.now()}`);
+    setRefreshKey((prev) => {
+      const next = prev + 1;
+      onChange(`avatar-${email}-${Date.now()}-${next}`);
+      return next;
+    });
   };
 
   if (variant === 'iconOnly') {
@@ -60,7 +65,7 @@ export const AvatarUpload = ({
             aria-label="Сменить аватар"
             onClick={handleRefresh}
           >
-            <img src={galleryAddIcon} alt="" className={styles.iconOnlyActionIcon} />
+            <AvatarGenerateIcon className={styles.iconOnlyActionIcon} aria-hidden="true" />
           </button>
         </div>
       </div>

@@ -24,6 +24,36 @@
   min-width: 218px;
 }
 
+.dateField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dateFieldLabel {
+  margin-bottom: 0;
+  line-height: 24px;
+}
+
+.selectFieldLabel {
+  margin-bottom: 0;
+  line-height: 24px;
+}
+
+.selectFieldTrigger {
+  box-sizing: border-box;
+  height: 48px;
+  min-height: 48px;
+  line-height: 24px;
+}
+
+.compactFieldValue {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  line-height: 24px;
+}
+
 .cityField {
   width: 100%;
   min-width: 0;
