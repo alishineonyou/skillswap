@@ -6,7 +6,7 @@ import { MainPage } from '@/pages/MainPage/MainPage';
 import { LoginPage } from '@/pages/LoginPage/LoginPage';
 import { ProfilePage } from '@/pages/ProfilePage';
 import { SkillPage } from '@/pages/SkillPage/SkillPage';
-import FavoritesPage from '@/pages/FavoritesPage';
+import { FavoritesPage } from '@/pages/FavoritesPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { ServerErrorPage } from '@/pages/ServerErrorPage';
 import { AboutPage } from '@/pages/AboutPage';
