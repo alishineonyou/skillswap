@@ -3,6 +3,7 @@ import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 
 import { Input } from '@/shared/ui/Input';
 import { Select } from '@/shared/ui/Select';
+import { DropDownCity } from '@/shared/ui/DropDownCity'; 
 import { Dropdown } from '@/shared/ui/Dropdown';
 import { Button } from '@/shared/ui/Button';
 import { DatePicker } from '@/shared/ui/DatePicker/DatePicker';
@@ -12,7 +13,6 @@ import { AvatarUpload } from './components/AvatarUpload';
 import {
   initializeCities,
   selectCities,
-  selectCitiesLoading,
 } from '@/features/cities/slice';
 
 import {
@@ -40,8 +40,6 @@ export const Step2Profile = ({
   const dispatch = useAppDispatch();
 
   const cities = useAppSelector(selectCities);
-  const citiesLoading = useAppSelector(selectCitiesLoading);
-
   const categories = useAppSelector(selectCategories);
   const subcategories = useAppSelector(selectSubcategories);
 
@@ -106,8 +104,8 @@ export const Step2Profile = ({
     onUpdate({ gender: value as 'male' | 'female' | 'other' });
   };
 
-  const handleCityChange = (cityId: string) => {
-    onUpdate({ cityId: Number(cityId) });
+   const handleCityChange = (value: string) => {
+    onUpdate({ cityId: value ? Number(value) : undefined });
   };
 
   const handleCategoriesChange = (categoryIds: string[]) => {
@@ -178,6 +176,7 @@ export const Step2Profile = ({
             value={data.name}
             onChange={handleNameChange}
             error={errors.name}
+            hideHelper={!errors.name}
           />
 
           <div className={styles.row}>
@@ -205,17 +204,18 @@ export const Step2Profile = ({
             </div>
           </div>
 
-          <Select
-            size="long"
+          <DropDownCity
             label="Город"
             value={data.cityId ? String(data.cityId) : ''}
             onChange={handleCityChange}
-            placeholder="Выберите город"
             options={cities.map((c) => ({
               value: String(c.id),
               label: c.name,
             }))}
+            placeholder="Не указан"
             error={errors.cityId}
+            minSearchLength={1}
+            maxResults={50}
           />
 
           <div className={styles.field}>
@@ -243,6 +243,8 @@ export const Step2Profile = ({
               label: c.name,
             }))}
             error={errors.categories}
+            showCounter={true}
+            counterText="Выбрано: {count}"
           />
 
           <Dropdown
@@ -257,6 +259,8 @@ export const Step2Profile = ({
               label: sub.name,
             }))}
             error={errors.subcategories}
+            showCounter={true}
+            counterText="Выбрано: {count}"
           />
 
           <div className={styles.buttons}>

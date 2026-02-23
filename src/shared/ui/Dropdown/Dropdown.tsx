@@ -1,34 +1,36 @@
 import clsx from 'clsx';
-import React from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { Checkbox, Radio } from '@/shared/ui';
 import { ChevronDownIcon } from '@/shared/ui/icons/ChevronDownIcon';
 import styles from './Dropdown.module.css';
 
-// Описывает одну опцию в выпадающем списке
 export type DropdownOption = {
   value: string;
   label: string;
   disabled?: boolean;
 };
 
-// Режим работы Dropdown: множественный выбор (чекбоксы) или одиночный (радиокнопки)
 export type DropdownMode = 'multiple' | 'single';
 
-// Полный список пропсов (параметров), которые можно передать в компонент
 export interface DropdownProps {
-  value?: string[]; /** Значение (controlled mode) */
-  defaultValue?: string[]; /** Значение по умолчанию (uncontrolled mode) */
-  options: DropdownOption[]; /** Массив опций */
-  mode?: DropdownMode; /** Режим выбора */
-  onChange?: (values: string[]) => void; /** Callback при изменении */
-  title?: string; /** Заголовок (отображается на кнопке) */
-  placeholder?: string; /** Плейсхолдер когда ничего не выбрано */
-  disabled?: boolean; /** Отключен ли дропдаун */
-  error?: boolean | string; /** Есть ли ошибка */
-  helperText?: string; /** Текст ошибки/подсказки */
-  label?: string; /** Лейбл компонента */
-  name?: string; /** Имя для формы */
-  required?: boolean; /** Требуется ли поле */
+  value?: string[];
+  defaultValue?: string[];
+  options: DropdownOption[];
+  mode?: DropdownMode;
+  onChange?: (values: string[]) => void;
+  title?: string;
+  placeholder?: string;
+  disabled?: boolean;
+  error?: boolean | string;
+  helperText?: string;
+  label?: string;
+  name?: string;
+  required?: boolean;
+  className?: string;
+  /** Показывать счетчик выбранных элементов (для mode="multiple") */
+  showCounter?: boolean;
+  /** Текст для счетчика, например "Выбрано: {count}" */
+  counterText?: string;
 }
 
 export const Dropdown: React.FC<DropdownProps> = ({
@@ -44,31 +46,77 @@ export const Dropdown: React.FC<DropdownProps> = ({
   helperText,
   label,
   name,
+  required,
+  className,
+  showCounter = true,
+  counterText = 'Выбрано: {count}',
 }) => {
-  // Функция для безопасного получения массива значений
   const getSafeArray = (input: unknown): string[] => {
     if (Array.isArray(input)) {
       return input;
     }
-    // Если пришло что-то другое (undefined, null, string, number), возвращаем пустой массив
     return [];
   };
 
-  // Используем безопасные значения
   const selectedValues = getSafeArray(value ?? defaultValue);
+  const [isOpen, setIsOpen] = useState(false);
+  const [focusedIndex, setFocusedIndex] = useState(-1);
+  
+  const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const listboxRef = useRef<HTMLDivElement>(null);
+  
+  const generatedId = useId();
+  const dropdownId = name || `dropdown-${generatedId}`;
+  const listboxId = `${dropdownId}-listbox`;
+  const errorId = `${dropdownId}-error`;
 
-  const [isOpen, setIsOpen] = React.useState(false);
+  // Закрытие при клике вне
+  useEffect(() => {
+    if (!isOpen) return;
 
-  const handleToggle = () => {
-    if (!disabled) {
-      setIsOpen(!isOpen);
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as Node;
+      if (!rootRef.current?.contains(target)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isOpen]);
+
+  // Закрытие по Escape
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [isOpen]);
+
+  // Сброс focusedIndex при открытии
+  useEffect(() => {
+    if (isOpen) {
+      setFocusedIndex(-1);
     }
-  };
+  }, [isOpen]);
 
   const toggleValue = (optionValue: string) => {
     if (mode === 'single') {
       onChange?.([optionValue]);
-      setIsOpen(false); // закрываем после выбора в single режиме
+      setIsOpen(false);
+      triggerRef.current?.focus();
     } else {
       const newValues = selectedValues.includes(optionValue)
         ? selectedValues.filter((v) => v !== optionValue)
@@ -78,136 +126,137 @@ export const Dropdown: React.FC<DropdownProps> = ({
   };
 
   const getDisplayText = () => {
-    if (selectedValues.length > 0) {
-      // проверка на пустой массив
-      return selectedValues
-        .map((val) => options.find((opt) => opt.value === val)?.label || val)
-        .join(', ');
+    if (selectedValues.length === 0) {
+      return title || placeholder;
     }
-    return title || placeholder;
+
+    // Для single режима показываем название выбранной опции
+    if (mode === 'single') {
+      const selectedOption = options.find(opt => opt.value === selectedValues[0]);
+      return selectedOption?.label || selectedValues[0];
+    }
+
+    // Для multiple режима показываем счетчик
+    if (showCounter) {
+      return counterText.replace('{count}', String(selectedValues.length));
+    }
+
+    // Если счетчик отключен, показываем список выбранных (как было)
+    return selectedValues
+      .map((val) => options.find((opt) => opt.value === val)?.label || val)
+      .join(', ');
   };
 
-  React.useEffect(() => {
-    if (!isOpen) return;
-
-    const handleClickOutside = (event: MouseEvent) => {
-      if (!event.target) {
-        return;
-      }
-
-      const target = event.target as Node;
-
-      if (!(target instanceof Element)) {
-        return;
-      }
-
-      // Закрываем, только если клик ВНЕ дропдауна И вне триггера
-      if (!target.closest(`.${styles.dropdown}`) && !target.closest(`.${styles.trigger}`)) {
-        setIsOpen(false);
-      }
-    };
-
-    // Закрываем по Escape
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('keydown', handleEscape);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleEscape);
-    };
-  }, [isOpen]);
-
-  // Определяем текст ошибки и флаги состояния
   const errorText = typeof error === 'string' ? error : '';
-  const hasErrorText = !!errorText; // true, если есть текстовый контент ошибки
-  const hasErrorFlag = error === true; // true, если error=true (без текста)
-
-  const displayText = errorText || helperText;
-  const isError = hasErrorFlag || hasErrorText;
-
-  const triggerId = name || 'dropdown-trigger';
-  const helperId = isError ? `${triggerId}-error` : `${triggerId}-helper`;
-  const helperRole = isError ? 'alert' : undefined;
+  const hasError = !!error || !!errorText;
 
   return (
-    <div className={styles.dropdown}>
+    <div 
+      ref={rootRef} 
+      className={clsx(styles.root, className, isOpen && styles.rootOpen)}
+    >
       {label && (
-        <label htmlFor={name} className={styles.label}>
+        <label 
+          htmlFor={dropdownId} 
+          className={styles.label}
+        >
           {label}
+          {required && <span className={styles.required}> *</span>}
         </label>
       )}
 
-      <button
-        type="button"
-        className={clsx(styles.trigger, {
-          [styles.error]: error,
-        })}
-        onClick={handleToggle}
-        disabled={disabled}
-        aria-expanded={isOpen}
-        aria-haspopup="listbox"
-        aria-labelledby={label ? name : undefined}
-        id={name}
-        aria-label={isOpen ? 'Закрыть список' : 'Открыть список'}
-        aria-disabled={disabled}
-      >
-        <span className={styles.triggerText}>{getDisplayText()}</span>
-        <ChevronDownIcon
-          className={clsx(styles.chevron, isOpen && styles.rotated)}
-          aria-hidden="true"
-        />
-      </button>
-
-      {isOpen && (
-        <div
-          className={styles.optionsPanel} // Панель с опциями
-          role="listbox" // Указываем, что это список опций
-          aria-multiselectable={mode === 'multiple'} // Указываем, что можно выбрать несколько опций (для чекбоксов)
-          aria-labelledby={name} // Связываем с заголовком
+      <div className={styles.field}>
+        <button
+          ref={triggerRef}
+          id={dropdownId}
+          type="button"
+          className={clsx(
+            styles.trigger,
+            isOpen && styles.triggerOpen,
+            disabled && styles.triggerDisabled,
+            hasError && styles.triggerError
+          )}
+          onClick={() => !disabled && setIsOpen(!isOpen)}
+          disabled={disabled}
+          aria-expanded={isOpen}
+          aria-haspopup="listbox"
+          aria-controls={listboxId}
+          aria-labelledby={label ? dropdownId : undefined}
+          aria-describedby={hasError ? errorId : undefined}
+          aria-invalid={hasError}
         >
-          {options.map((option) => (
-            <div
-              key={option.value}
-              className={clsx(styles.option, { [styles.disabled]: option.disabled })}
-              onClick={() => !option.disabled && toggleValue(option.value)}
-              role="option" // Указываем, что это элемент выбора
-              aria-selected={selectedValues.includes(option.value)} // Указываем, выбрана ли опция
-              aria-disabled={option.disabled} // отмечаем недоступные опции
-            >
-              {mode === 'single' ? (
-                <Radio
+          <span className={clsx(
+            styles.value,
+            !selectedValues.length && styles.valuePlaceholder
+          )}>
+            {getDisplayText()}
+          </span>
+          <span className={clsx(
+            styles.chevron,
+            isOpen && styles.chevronOpen
+          )}>
+            <ChevronDownIcon className={styles.chevronIcon} />
+          </span>
+        </button>
+
+        {isOpen && (
+          <div
+            ref={listboxRef}
+            id={listboxId}
+            className={styles.listbox}
+            role="listbox"
+            aria-multiselectable={mode === 'multiple'}
+            aria-labelledby={dropdownId}
+          >
+            {options.map((option, index) => {
+              const isSelected = selectedValues.includes(option.value);
+              const isFocused = focusedIndex === index;
+
+              return (
+                <div
+                  key={option.value}
+                  className={clsx(
+                    styles.option,
+                    isSelected && styles.optionSelected,
+                    isFocused && styles.optionFocused,
+                    option.disabled && styles.optionDisabled
+                  )}
+                  role="option"
+                  aria-selected={isSelected}
+                  aria-disabled={option.disabled}
+                  onMouseEnter={() => setFocusedIndex(index)}
+                  onMouseLeave={() => setFocusedIndex(-1)}
+                >
+                  {mode === 'single' ? (
+                     <Radio
                   checked={selectedValues.includes(option.value)}
                   onChange={() => toggleValue(option.value)}
                   value={option.value}
                   label={option.label}
                 />
               ) : (
-                <Checkbox
-                  checked={selectedValues.includes(option.value)}
-                  onChange={() => toggleValue(option.value)}
-                  disabled={option.disabled}
-                >
-                  {option.label} 
-                </Checkbox>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
+                    <Checkbox
+                      checked={isSelected}
+                      onChange={() => toggleValue(option.value)}
+                      disabled={option.disabled}
+                    >
+                      {option.label}
+                    </Checkbox>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
 
-      {/* Показываем error или helperText, но не оба одновременно */}
-      {displayText && (
+      {(errorText || helperText) && (
         <div
-          id={helperId}
-          className={clsx(styles.helperText, isError && styles.errorText)}
-          role={helperRole}
+          id={errorId}
+          className={clsx(styles.helperText, hasError && styles.errorText)}
+          role={hasError ? 'alert' : undefined}
         >
-          {displayText}
+          {errorText || helperText}
         </div>
       )}
     </div>

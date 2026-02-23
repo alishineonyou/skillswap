@@ -1,0 +1,179 @@
+.root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  font-family: var(--font-family-body, 'Roboto');
+}
+
+.rootOpen {
+  z-index: 30;
+}
+
+.label {
+  display: block;
+  font-size: var(--font-size-sm, 16px);
+  font-weight: var(--font-weight-regular, 400);
+  color: var(--text-color, #253017);
+  letter-spacing: 0.32px;
+}
+
+.required {
+  color: var(--color-error, #BF3920);
+  margin-left: 2px;
+}
+
+.field {
+  position: relative;
+}
+
+/* Основной блок ввода */
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  background-color: #ffffff;
+  border: 1px solid #69735D;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+/* Состояние фокуса (когда курсор в поле, но список не открыт) */
+.inputWrapperFocused {
+  border-color: #508826;
+  box-shadow: 0 0 0 1px #508826; /* Добавляем легкую подсветку */
+}
+
+/* Когда открыт - убираем нижние скругления и нижнюю границу */
+.inputWrapperOpen {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom-color: transparent;
+}
+
+/* Если открыт и в фокусе - сохраняем цвет границы */
+.inputWrapperOpen.inputWrapperFocused {
+  border-color: #508826;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+.inputWrapper:focus-within {
+  border-color: #508826;
+}
+
+.inputWrapper.error {
+  border-color: #BF3920;
+}
+
+.inputWrapper.disabled {
+  background-color: #E4E8DF;
+  border-color: #69735D;
+  opacity: 0.6;
+}
+
+.input {
+  flex: 1;
+  padding: 10px 20px;
+  font-size: var(--font-size-sm, 16px);
+  color: #253017;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.input::placeholder {
+  color: #69735D;
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+.chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 12px;
+  color: #69735D;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* Контейнер для выпадающего списка */
+.dropdownContainer {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background-color: #ffffff;
+  border: 1px solid #69735D;
+  border-top: none;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Цвет границы списка соответствует цвету поля */
+.inputWrapperFocused + .dropdownContainer {
+  border-color: #508826;
+  border-top-color: #69735D; /* Верхняя граница все равно скрыта, но для порядка */
+}
+
+.inputWrapper.error + .dropdownContainer {
+  border-color: #BF3920;
+  border-top-color: #69735D;
+}
+
+.listbox {
+  max-height: 236px;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.option {
+  width: 100%;
+  padding: 8px 20px;
+  font-size: var(--font-size-sm, 16px);
+  color: #253017;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.option:hover,
+.optionHighlighted {
+  background-color: #f5f5f5;
+}
+
+.optionSelected {
+  color: #508826;
+  font-weight: 500;
+}
+
+.noResults {
+  padding: 12px 20px;
+  color: #69735D;
+  text-align: center;
+}
+
+.errorText {
+  min-height: 16px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #BF3920;
+}
+

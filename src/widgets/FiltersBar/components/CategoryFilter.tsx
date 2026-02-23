@@ -177,7 +177,6 @@ export const CategoryFilter = () => {
           className={
             isIndeterminate ? styles.categoryCheckbox : undefined
           }
-          variant="category"
           name={`category-${category.id}`}
           value={String(category.id)}
           checked={isCategoryChecked}
@@ -207,7 +206,6 @@ export const CategoryFilter = () => {
                 {categorySubs.map((sub) => (
                   <Checkbox
                     key={sub.id}
-                    variant="subcategory"
                     name={`subcategory-${sub.id}`}
                     value={String(sub.id)}
                     checked={selectedIds.includes(sub.id)}
@@ -224,13 +222,48 @@ export const CategoryFilter = () => {
     );
   };
 
+  // Функция для обработки изменений в CheckboxGroup
+  const handleGroupChange = (values: string[]) => {
+    // Преобразуем строки обратно в числа
+    const numberValues = values.map(Number);
+    
+    // Находим, какие элементы были добавлены/удалены
+    const prevSet = new Set(effectiveSelectedIds);
+    const newSet = new Set(numberValues);
+    
+    // Элементы, которые были удалены
+    const removed = effectiveSelectedIds.filter(id => !newSet.has(id));
+    // Элементы, которые были добавлены
+    const added = numberValues.filter(id => !prevSet.has(id));
+    
+    // Обрабатываем изменения
+    added.forEach(id => {
+      // Определяем, категория это или подкатегория
+      const isCategory = categories.some(c => c.id === id);
+      if (isCategory) {
+        handleCategoryToggle(id);
+      } else {
+        handleSubcategoryToggle(id);
+      }
+    });
+    
+    removed.forEach(id => {
+      const isCategory = categories.some(c => c.id === id);
+      if (isCategory) {
+        handleCategoryToggle(id);
+      } else {
+        handleSubcategoryToggle(id);
+      }
+    });
+  };
+
   return (
     <div>
       <CheckboxGroup
         name="categories"
         label="Навыки"
         value={effectiveSelectedIds.map(String)}
-        onChange={() => {}}
+        onChange={handleGroupChange}
         orientation="vertical"
       >
         {initialCategories.map(renderCategoryRow)}
