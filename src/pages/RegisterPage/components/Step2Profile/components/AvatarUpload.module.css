@@ -67,6 +67,7 @@
 .iconOnlyActionIcon {
   width: 24px;
   height: 24px;
+  color: var(--text-color, #253017);
 }
 
 .actions {
