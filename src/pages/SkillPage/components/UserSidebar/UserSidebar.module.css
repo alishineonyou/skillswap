@@ -20,7 +20,7 @@
 
 .about {
   margin: 0;
-  font-family: var(--font-family-base, 'Roboto');
+  font-family: var(--font-family-body, 'Roboto');
   font-size: var(--font-size-sm, 16px);
   font-weight: var(--font-weight-regular, 400);
 }
@@ -39,7 +39,7 @@
 
 .section .categoryTitle {
   margin: 0;
-  font-family: var(--font-family-base, 'Roboto');
+  font-family: var(--font-family-body, 'Roboto');
   font-size: var(--heading-h4-font-size, 16px);
   font-weight: var(--font-weight-medium, 500);
 }

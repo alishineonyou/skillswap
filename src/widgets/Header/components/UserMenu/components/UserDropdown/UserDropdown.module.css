@@ -21,7 +21,7 @@
     border: none;
     cursor: pointer;
     text-align: left;
-    font-family: var(--font-family-base, 'Roboto');
+    font-family: var(--font-family-body, 'Roboto');
     font-size: var(--heading-h4-font-size, 16px);
     font-weight: var(--font-weight-medium, 500);
     color: var(--text-color, #253017);

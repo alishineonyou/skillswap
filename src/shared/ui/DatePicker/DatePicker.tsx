@@ -11,8 +11,7 @@ interface DatePickerProps {
   placeholder?: string;
   className?: string;
   inputClassName?: string;
-  labelClassName?: string;
-  inputTextClassName?: string;
+  error?: string;  // ← добавить!
 }
 
 export const DatePicker = ({
@@ -22,8 +21,7 @@ export const DatePicker = ({
   placeholder = 'дд.мм.гггг',
   className,
   inputClassName,
-  labelClassName,
-  inputTextClassName,
+  error,  // ← добавить!
 }: DatePickerProps) => {
   const fieldId = useId();
   const labelId = useId();
@@ -79,10 +77,10 @@ export const DatePicker = ({
 
   const apply = () => {
     if (tempDate) {
-    console.log('DatePicker selected:', tempDate);  
-    const formatted = `${tempDate.getFullYear()}-${String(tempDate.getMonth()+1).padStart(2,'0')}-${String(tempDate.getDate()).padStart(2,'0')}`;
-    console.log('DatePicker formatted:', formatted);
-    onChange(formatted);
+      const year = tempDate.getFullYear();
+      const month = String(tempDate.getMonth() + 1).padStart(2, '0');
+      const day = String(tempDate.getDate()).padStart(2, '0');
+      onChange(`${year}-${month}-${day}`);
     }
     setOpen(false);
     setMonthOpen(false);
@@ -176,10 +174,7 @@ export const DatePicker = ({
   return (
     <div className={[styles.wrapper, className ?? ''].filter(Boolean).join(' ')} ref={wrapperRef}>
       {label && (
-        <span
-          id={labelId}
-          className={[styles.label, labelClassName ?? ''].filter(Boolean).join(' ')}
-        >
+        <span id={labelId} className={styles.label}>
           {label}
         </span>
       )}
@@ -187,12 +182,17 @@ export const DatePicker = ({
       <button
         id={fieldId}
         type="button"
-        className={[styles.input, inputClassName ?? ''].filter(Boolean).join(' ')}
+        className={[
+          styles.input,
+          error ? styles.inputError : '',  // ← добавить!
+          inputClassName ?? ''
+        ].filter(Boolean).join(' ')}
         aria-labelledby={label ? labelId : undefined}
         aria-label={label ? undefined : 'Выбрать дату'}
         aria-expanded={open}
         aria-haspopup="dialog"
-        aria-controls={`${fieldId}-calendar`}
+        aria-invalid={!!error}  // ← добавить!
+        aria-describedby={error ? `${fieldId}-error` : undefined}
         onClick={() => {
           setOpen((prev) => !prev);
           setMonthOpen(false);
@@ -200,11 +200,7 @@ export const DatePicker = ({
         }}
       >
         <span
-          className={[
-            styles.inputField,
-            inputTextClassName ?? '',
-            !formatInput(tempDate) ? styles.inputPlaceholder : '',
-          ]
+          className={[styles.inputField, !formatInput(tempDate) ? styles.inputPlaceholder : '']
             .filter(Boolean)
             .join(' ')}
         >
@@ -213,6 +209,14 @@ export const DatePicker = ({
         <img src={calendarIcon} className={styles.icon} alt="" />
       </button>
 
+      {error && (
+        <span id={`${fieldId}-error`} className={styles.error}>
+          {error}
+        </span>
+      )}
+
+      {/* ... остальные popup элементы ... */}
+      
       {monthOpen && (
         <div className={styles.monthPopup} style={{ top: monthPos.top, left: monthPos.left }}>
           {months.map((m, i) => (

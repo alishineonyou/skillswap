@@ -4,16 +4,14 @@ export interface Step1Data {
 }
 
 export interface Step2Data {
-  avatarSeed?: string | null;  
+  avatarSeed?: string | null;
   name: string;
   dateOfBirth?: string;
   gender?: 'male' | 'female' | 'other';
   cityId?: number;
   about?: string;
-  skillInterests: Array<{ 
-    categoryId: number; 
-    subcategoryIds: number[] 
-  }>;
+  selectedCategories: number[];       
+  selectedSubcategories: number[];    
 }
 
 export interface Step3Data {

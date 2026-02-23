@@ -32,13 +32,13 @@ const STEP_CONTENT: Record<StepId, { image: string; title: string; subtitle: str
     image: userInfoIllustration,
     title: 'Расскажите немного о себе',
     subtitle:
-      'Профиль и интересы помогут подобрать подходящих людей для обмена и сделать рекомендации точнее.',
+      'Это поможет другим людям лучше вас узнать, чтобы выбрать для обмена',
   },
   3: {
     image: schoolBoardIllustration,
-    title: 'Добавьте навык, которым готовы поделиться',
+    title: 'Укажите, чем вы готовы поделиться',
     subtitle:
-      'Опишите навык и загрузите фото. Изображения будут загружены в Supabase Storage, а в данных сохранится public URL.',
+      'Так другие люди смогут увидеть ваши предложения и предложить вам обмен!',
   },
 };
 
@@ -219,9 +219,9 @@ export const RegisterPage = () => {
         </div>
 
         <aside className={clsx(styles.rightColumn, styles.section)}>
-          <div className={styles.illustrationWrap}>
-            <img src={stepContent.image} alt="" className={styles.illustration} />
-          </div>
+          
+          <img src={stepContent.image} alt="" className={styles.illustration} />
+          
           <div className={styles.copy}>
             <h2 className={styles.copyTitle}>{stepContent.title}</h2>
             <p className={styles.copyText}>{stepContent.subtitle}</p>

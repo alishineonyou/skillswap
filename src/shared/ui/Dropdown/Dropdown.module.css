@@ -2,7 +2,7 @@
 .dropdown {
   position: relative;
   width: 100%;
-  font-family: var(--font-family-base, 'Roboto');
+  font-family: var(--font-family-body, 'Roboto');
 }
 
 /* Лейбл компонента */

@@ -47,7 +47,10 @@ export const Step2Profile = ({
 
   const [errors, setErrors] = useState({
     name: '',
-    category: '',
+    dateOfBirth: '',
+    gender: '',
+    cityId: '',
+    categories: '',
     subcategories: '',
   });
 
@@ -56,14 +59,29 @@ export const Step2Profile = ({
     dispatch(initializeCategories());
   }, [dispatch]);
 
-  const selectedCategoryId: number = data.skillInterests[0]?.categoryId ?? 0;
-  const selectedSubcategoryIds: number[] =
-    data.skillInterests[0]?.subcategoryIds ?? [];
+  // Раздельное хранение категорий и подкатегорий
+  const [selectedCategories, setSelectedCategories] = useState<number[]>(
+    data.selectedCategories ?? []
+  );
+  const [selectedSubcategories, setSelectedSubcategories] = useState<number[]>(
+    data.selectedSubcategories ?? []
+  );
 
-  const filteredSubcategories = useMemo(() => {
-    if (!selectedCategoryId) return [];
-    return subcategories.filter((s) => s.categoryId === selectedCategoryId);
-  }, [subcategories, selectedCategoryId]);
+  // Обновляем данные в родителе при изменении
+  useEffect(() => {
+    onUpdate({
+      selectedCategories,
+      selectedSubcategories,
+    });
+  }, [selectedCategories, selectedSubcategories, onUpdate]);
+
+  // Фильтруем подкатегории по выбранным категориям
+  const availableSubcategories = useMemo(() => {
+    if (selectedCategories.length === 0) return [];
+    return subcategories.filter(sub => 
+      selectedCategories.includes(sub.categoryId)
+    );
+  }, [subcategories, selectedCategories]);
 
   const handleAvatarChange = useCallback(
     (seed: string | null) => {
@@ -85,54 +103,50 @@ export const Step2Profile = ({
   };
 
   const handleGenderChange = (value: string) => {
-    onUpdate({ gender: value as 'male' | 'female' | 'other' | undefined });
+    onUpdate({ gender: value as 'male' | 'female' | 'other' });
   };
 
   const handleCityChange = (cityId: string) => {
-    onUpdate({ cityId: cityId ? Number(cityId) : undefined });
+    onUpdate({ cityId: Number(cityId) });
   };
 
-  const handleCategoryChange = (categoryIds: string[]) => {
-    const id = Number(categoryIds[0] ?? 0);
-    onUpdate({
-      skillInterests: [
-        {
-          categoryId: id,
-          subcategoryIds: [],
-        },
-      ],
-    });
+  const handleCategoriesChange = (categoryIds: string[]) => {
+    const ids = categoryIds.map(Number);
+    setSelectedCategories(ids);
+    
+    // Очищаем подкатегории, которые не относятся к выбранным категориям
+    setSelectedSubcategories(prev => 
+      prev.filter(subId => {
+        const sub = subcategories.find(s => s.id === subId);
+        return sub && ids.includes(sub.categoryId);
+      })
+    );
   };
 
   const handleSubcategoriesChange = (subIds: string[]) => {
-    const ids = subIds.map(Number);
-    onUpdate({
-      skillInterests: [
-        {
-          categoryId: selectedCategoryId,
-          subcategoryIds: ids,
-        },
-      ],
-    });
+    setSelectedSubcategories(subIds.map(Number));
   };
 
   const validate = () => {
     const newErrors = {
       name: '',
-      category: '',
+      dateOfBirth: '',
+      gender: '',
+      cityId: '',
+      categories: '',
       subcategories: '',
     };
 
     if (!data.name.trim()) newErrors.name = 'Введите имя';
-    if (!selectedCategoryId) newErrors.category = 'Выберите категорию';
-    if (selectedSubcategoryIds.length === 0)
-      newErrors.subcategories = 'Выберите хотя бы одну подкатегорию';
+    if (!data.dateOfBirth) newErrors.dateOfBirth = 'Выберите дату рождения';
+    if (!data.gender) newErrors.gender = 'Выберите пол';
+    if (!data.cityId) newErrors.cityId = 'Выберите город';
+    if (selectedCategories.length === 0) newErrors.categories = 'Выберите хотя бы одну категорию';
+    if (selectedSubcategories.length === 0) newErrors.subcategories = 'Выберите хотя бы одну подкатегорию';
 
     setErrors(newErrors);
 
-    return (
-      !newErrors.name && !newErrors.category && !newErrors.subcategories
-    );
+    return !Object.values(newErrors).some(error => error !== '');
   };
 
   const handleSubmit = () => {
@@ -157,7 +171,6 @@ export const Step2Profile = ({
           Аватар генерируется автоматически. <br />Нажимайте на кнопку чтобы изменить
         </p>
 
-        {/* Белый контейнер вокруг всех полей */}
         <div className={styles.formContainer}>
           <Input
             label="Имя"
@@ -173,6 +186,7 @@ export const Step2Profile = ({
               value={data.dateOfBirth || ''}
               onChange={handleDateChange}
               placeholder="дд.мм.гггг"
+              error={errors.dateOfBirth}
             />
 
             <div className={styles.genderWrapper}>
@@ -182,11 +196,11 @@ export const Step2Profile = ({
                 value={data.gender || ''}
                 onChange={handleGenderChange}
                 options={[
-                  { value: '', label: 'Не указан' },
                   { value: 'male', label: 'Мужской' },
                   { value: 'female', label: 'Женский' },
                   { value: 'other', label: 'Другое' },
                 ]}
+                error={errors.gender}
               />
             </div>
           </div>
@@ -196,50 +210,51 @@ export const Step2Profile = ({
             label="Город"
             value={data.cityId ? String(data.cityId) : ''}
             onChange={handleCityChange}
-            placeholder={citiesLoading ? 'Загрузка...' : 'Не указан'}
+            placeholder="Выберите город"
             options={cities.map((c) => ({
               value: String(c.id),
               label: c.name,
             }))}
+            error={errors.cityId}
           />
 
-           <div className={styles.field}>
-            <label className={styles.label} htmlFor="skill-description">
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="about">
               О себе
             </label>
             <textarea
-              id="skill-description"
+              id="about"
               className={styles.textarea}
               placeholder="Расскажите немного о себе"
-               value={data.about || ''}
+              value={data.about || ''}
               onChange={handleAboutChange}
               rows={3}
             />
           </div>
 
           <Dropdown
-            mode="single"
-            label="Категория навыка, которому хотите научиться"
-            placeholder="Выберите категорию"
-            value={selectedCategoryId ? [String(selectedCategoryId)] : []}
-            onChange={handleCategoryChange}
+            mode="multiple"
+            label="Категории, которым хотите научиться"
+            placeholder="Выберите категории"
+            value={selectedCategories.map(String)}
+            onChange={handleCategoriesChange}
             options={categories.map((c) => ({
               value: String(c.id),
               label: c.name,
             }))}
-            error={errors.category}
+            error={errors.categories}
           />
 
           <Dropdown
             mode="multiple"
-            label="Подкатегория"
-            placeholder="Выберите подкатегорию"
-            disabled={!selectedCategoryId}
-            value={selectedSubcategoryIds.map(String)}
+            label="Подкатегории"
+            placeholder="Выберите подкатегории"
+            disabled={selectedCategories.length === 0}
+            value={selectedSubcategories.map(String)}
             onChange={handleSubcategoriesChange}
-            options={filteredSubcategories.map((s) => ({
-              value: String(s.id),
-              label: s.name,
+            options={availableSubcategories.map((sub) => ({
+              value: String(sub.id),
+              label: sub.name,
             }))}
             error={errors.subcategories}
           />

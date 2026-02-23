@@ -26,7 +26,7 @@
 .avatarCaption {
   margin-top: 8px;
   margin-bottom: 0;
-  font-family: var(--font-family-body);
+  font-family: var(--font-family-body, 'Roboto');
   font-size: var(--caption-font-size, 12px);
   font-weight: var(--caption-font-weight, 400);
   line-height: var(--caption-line-height, 16px);
@@ -42,7 +42,7 @@
   z-index: 20;
   min-width: 190px;
   padding: 8px 10px;
-  font-family: var(--font-family-body);
+  font-family: var(--font-family-body, 'Roboto');
   font-size: var(--caption-font-size, 12px);
   font-weight: var(--caption-font-weight, 400);
   line-height: var(--caption-line-height, 16px);
@@ -147,7 +147,7 @@
 /* Заголовок */
 .infoTitle {
   margin: 0;
-  font-family: var(--font-family-heading);
+  font-family: var(--font-family-heading, 'Jost');
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-medium);
   color: var(--text-color);
@@ -159,7 +159,7 @@
   max-width: 340px;
   margin: 0;
   margin-top: 8px;
-  font-family: var(--font-family-body);
+  font-family: var(--font-family-body, 'Roboto');
   font-size: var(--font-size-sm);
   color: var(--text-color);
 }
@@ -170,7 +170,7 @@
 }
 
 .label {
-  font-family: var(--font-family-body);
+  font-family: var(--font-family-body, 'Roboto');
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-regular);
   color: var(--text-color);
@@ -182,7 +182,7 @@
   height: 4.5rem;
   min-height: 6.1rem;
   padding: 0.75rem 1rem;
-  font-family: var(--font-family-body);
+  font-family: var(--font-family-body, 'Roboto');
   font-size: var(--font-size-sm);
   color: var(--text-color);
   resize: none;

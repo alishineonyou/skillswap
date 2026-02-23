@@ -10,11 +10,10 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_PASSWORD_LENGTH = 8;
 
 export interface Step1AccountProps {
-  data: RegistrationData;
+   data: Pick<RegistrationData, 'email' | 'password'>;
   onUpdate: (data: Partial<RegistrationData>) => void;
   onNext: () => void;
   onBack?: () => void;
-  /** true, если при проверке выяснилось, что email уже занят */
   emailAlreadyUsed?: boolean;
 }
 
@@ -132,6 +131,7 @@ export const Step1Account = ({
       </div>
 
       <Button
+        className={styles.submitButton}
         type="submit"
         variant="primary"
         fullWidth
