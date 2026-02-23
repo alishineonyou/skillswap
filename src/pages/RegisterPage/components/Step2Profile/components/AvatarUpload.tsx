@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useAvatar } from '@/shared/hooks/useAvatar';
 import { Button } from '@/shared/ui';
-import galleryAddIcon from '@/assets/gallery-add.svg';
+import { AvatarGenerateIcon } from '@/shared/ui/icons/AvatarGenerateIcon';
 import refreshIcon from '@/assets/refresh.svg';
 import styles from './AvatarUpload.module.css';
 
@@ -43,9 +43,11 @@ export const AvatarUpload = ({
 
   // Генерация нового аватара
   const handleRefresh = () => {
-    setRefreshKey((prev) => prev + 1);
-    // Сохраняем seed для возможности регенерации
-    onChange(`avatar-${email}-${Date.now()}`);
+    setRefreshKey((prev) => {
+      const next = prev + 1;
+      onChange(`avatar-${email}-${Date.now()}-${next}`);
+      return next;
+    });
   };
 
   if (variant === 'iconOnly') {
@@ -63,7 +65,7 @@ export const AvatarUpload = ({
             aria-label="Сменить аватар"
             onClick={handleRefresh}
           >
-            <img src={galleryAddIcon} alt="" className={styles.iconOnlyActionIcon} />
+            <AvatarGenerateIcon className={styles.iconOnlyActionIcon} aria-hidden="true" />
           </button>
         </div>
       </div>

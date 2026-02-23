@@ -139,12 +139,19 @@ export const Step2Profile = ({
   return (
     <div className={`${styles.wrapper} ${embedded ? styles.wrapperEmbedded : ''}`}>
       <div className={styles.left}>
-        <AvatarUpload
-          email={data.email}
-          gender={data.gender}
-          value={data.avatarSeed}
-          onChange={handleAvatarChange}
-        />
+        <div className={styles.avatarSection}>
+          <AvatarUpload
+            email={data.email}
+            gender={data.gender}
+            value={data.avatarSeed}
+            onChange={handleAvatarChange}
+            variant="iconOnly"
+            avatarSize={164}
+          />
+        </div>
+        <p className={styles.avatarCaption}>
+          Аватар генерируется автоматически. <br />Нажимайте на кнопку чтобы изменить
+        </p>
 
         {/* Белый контейнер вокруг всех полей */}
         <div className={styles.formContainer}>
