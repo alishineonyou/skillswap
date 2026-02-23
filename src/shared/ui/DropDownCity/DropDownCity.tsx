@@ -106,7 +106,13 @@ export const DropDownCity = ({
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newValue = e.target.value;
     setSearchTerm(newValue);
-    setIsOpen(true);
+    
+    // Открываем список только если есть что искать
+    if (newValue.length >= minSearchLength) {
+      setIsOpen(true);
+    } else {
+      setIsOpen(false);
+    }
     
     // Если поле пустое, сбрасываем выбранное значение
     if (newValue === '') {
@@ -150,13 +156,21 @@ export const DropDownCity = ({
 
   const handleFocus = () => {
     setIsFocused(true);
-    if (!disabled) {
-      setIsOpen(true);
-    }
+    // НЕ открываем список при фокусе
   };
 
   const handleBlur = () => {
     setIsFocused(false);
+  };
+
+  const handleChevronClick = () => {
+    if (disabled) return;
+    
+    // При клике на шеврон открываем список и показываем все города
+    setSearchTerm(''); // Очищаем поиск
+    setFilteredOptions(options.slice(0, maxResults)); // Показываем первые maxResults городов
+    setIsOpen(!isOpen);
+    inputRef.current?.focus();
   };
 
   return (
@@ -176,7 +190,7 @@ export const DropDownCity = ({
           className={`${styles.inputWrapper} 
             ${disabled ? styles.disabled : ''} 
             ${error ? styles.error : ''}
-            ${isFocused ? styles.inputWrapperFocused : ''}
+            ${isFocused && !isOpen ? styles.inputWrapperFocused : ''}
             ${isOpen ? styles.inputWrapperOpen : ''}`}
         >
           <input
@@ -196,7 +210,10 @@ export const DropDownCity = ({
             aria-controls={listboxId}
             aria-activedescendant={highlightedIndex >= 0 ? `${listboxId}-${highlightedIndex}` : undefined}
           />
-          <span className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ''}`}>
+          <span 
+            className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ''}`}
+            onClick={handleChevronClick}
+          >
             <ChevronDownIcon />
           </span>
         </div>

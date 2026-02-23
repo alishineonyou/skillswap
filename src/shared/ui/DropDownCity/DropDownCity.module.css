@@ -44,7 +44,7 @@
 /* Состояние фокуса (когда курсор в поле, но список не открыт) */
 .inputWrapperFocused {
   border-color: #508826;
-  box-shadow: 0 0 0 1px #508826; /* Добавляем легкую подсветку */
+  box-shadow: 0 0 0 1px rgba(80, 136, 38, 0.2); /* Легкая подсветка */
 }
 
 /* Когда открыт - убираем нижние скругления и нижнюю границу */
@@ -59,10 +59,6 @@
   border-color: #508826;
   border-bottom-color: transparent;
   box-shadow: none;
-}
-
-.inputWrapper:focus-within {
-  border-color: #508826;
 }
 
 .inputWrapper.error {
@@ -103,6 +99,16 @@
   color: #69735D;
   transition: transform 0.2s ease;
   flex-shrink: 0;
+  cursor: pointer; /* Добавляем курсор-указатель */
+  border-radius: 4px;
+}
+
+.chevron:hover {
+  background-color: #f0f0f0;
+}
+
+.chevron:active {
+  background-color: #e0e0e0;
 }
 
 .chevronOpen {
@@ -123,17 +129,30 @@
   border-bottom-right-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   overflow: hidden;
+  animation: slideDown 0.2s ease;
+}
+
+/* Анимация появления */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Цвет границы списка соответствует цвету поля */
 .inputWrapperFocused + .dropdownContainer {
   border-color: #508826;
-  border-top-color: #69735D; /* Верхняя граница все равно скрыта, но для порядка */
+  border-top-color: transparent; /* Верхняя граница скрыта */
 }
 
 .inputWrapper.error + .dropdownContainer {
   border-color: #BF3920;
-  border-top-color: #69735D;
+  border-top-color: transparent;
 }
 
 .listbox {
@@ -162,6 +181,7 @@
 .optionSelected {
   color: #508826;
   font-weight: 500;
+  background-color: #f0f7e7;
 }
 
 .noResults {
