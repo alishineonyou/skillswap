@@ -1,9 +1,11 @@
 import { useId, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import type { EntityId } from '@/entities/base';
 import { selectSkillLikes } from '@/features/skills/selectors';
 import { toggleSkillLike } from '@/features/skills/slice';
+import { AuthService } from '@/features/auth';
 
 import styles from './LikeButton.module.css';
 
@@ -18,15 +20,12 @@ export interface LikeButtonProps {
   onToggle?: (skillId: EntityId, isLiked: boolean) => void;
 }
 
-export const LikeButton = ({
-  skillId,
-  size = 'md',
-  onToggle,
-}: LikeButtonProps) => {
+export const LikeButton = ({ skillId, size = 'md', onToggle }: LikeButtonProps) => {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const gradientId = useId();
   const [isAnimating, setIsAnimating] = useState(false);
-  const currentUserId = useAppSelector((state) => state.users.items[0]?.id ?? null);
+  const currentUserId = AuthService.getCurrentUser()?.id ?? null;
 
   const likesSelector = useMemo(() => selectSkillLikes(skillId), [skillId]);
   const likes = useAppSelector(likesSelector);
@@ -35,6 +34,7 @@ export const LikeButton = ({
 
   const handleToggle = () => {
     if (currentUserId === null) {
+      navigate('/login');
       return;
     }
 
@@ -62,10 +62,15 @@ export const LikeButton = ({
       onClick={handleToggle}
       aria-label={`${isLiked ? 'Убрать лайк' : 'Поставить лайк'} (${displayCount})`}
       aria-pressed={isLiked}
-      disabled={currentUserId === null}
     >
       <div className={styles.content}>
-        <svg className={styles.icon} width="24" height="24" viewBox="-1 -1 22 20" aria-hidden="true">
+        <svg
+          className={styles.icon}
+          width="24"
+          height="24"
+          viewBox="-1 -1 22 20"
+          aria-hidden="true"
+        >
           <defs>
             <linearGradient id={gradientId} gradientTransform="rotate(315)">
               <stop offset="0%" stopColor="#EA8FB0" />
