@@ -17,17 +17,17 @@ export type DropdownMode = 'multiple' | 'single';
 //Полный список пропсов (параметров), которые можно передать в компонент
 export interface DropdownProps {
   value?: string[]; /** Значение (controlled mode) */
-  defaultValue?: string[];/** Значение по умолчанию (uncontrolled mode) */
-  options: DropdownOption[];/** Массив опций */
-  mode?: DropdownMode;/** Режим выбора */
-  onChange?: (values: string[]) => void;/** Callback при изменении */
-  title?: string;/** Заголовок (отображается на кнопке) */
-  placeholder?: string;/** Плейсхолдер когда ничего не выбрано */
-  disabled?: boolean;/** Отключен ли дропдаун */
-  error?: boolean | string;/** Есть ли ошибка */
-  helperText?: string;/** Текст ошибки/подсказки */
-  label?: string;/** Лейбл компонента */
-  name?: string;/** Имя для формы */
+  defaultValue?: string[]; /** Значение по умолчанию (uncontrolled mode) */
+  options: DropdownOption[]; /** Массив опций */
+  mode?: DropdownMode; /** Режим выбора */
+  onChange?: (values: string[]) => void; /** Callback при изменении */
+  title?: string; /** Заголовок (отображается на кнопке) */
+  placeholder?: string; /** Плейсхолдер когда ничего не выбрано */
+  disabled?: boolean; /** Отключен ли дропдаун */
+  error?: boolean | string; /** Есть ли ошибка */
+  helperText?: string; /** Текст ошибки/подсказки */
+  label?: string; /** Лейбл компонента */
+  name?: string; /** Имя для формы */
   required?: boolean; /** Требуется ли поле */
 }
 
@@ -56,7 +56,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
 
   // Используем безопасные значения
   const selectedValues = getSafeArray(value ?? defaultValue);
-  
+
   const [isOpen, setIsOpen] = React.useState(false);
 
   const handleToggle = () => {
@@ -77,7 +77,8 @@ export const Dropdown: React.FC<DropdownProps> = ({
   };
 
   const getDisplayText = () => {
-    if (selectedValues.length > 0) {// проверка на пустой массив
+    if (selectedValues.length > 0) {
+      // проверка на пустой массив
       return selectedValues
         .map((val) => options.find((opt) => opt.value === val)?.label || val)
         .join(', ');
@@ -100,20 +101,17 @@ export const Dropdown: React.FC<DropdownProps> = ({
       }
 
       // Закрываем, только если клик ВНЕ дропдауна И вне триггера
-    if (
-      !target.closest(`.${styles.dropdown}`) &&
-      !target.closest(`.${styles.trigger}`)
-    ) {
-      setIsOpen(false);
-    }
-  };
+      if (!target.closest(`.${styles.dropdown}`) && !target.closest(`.${styles.trigger}`)) {
+        setIsOpen(false);
+      }
+    };
 
-  // Закрываем по Escape
-  const handleEscape = (event: KeyboardEvent) => {
-    if (event.key === 'Escape') {
-      setIsOpen(false);
-    }
-  };
+    // Закрываем по Escape
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
 
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('keydown', handleEscape);
@@ -122,16 +120,14 @@ export const Dropdown: React.FC<DropdownProps> = ({
       document.removeEventListener('keydown', handleEscape);
     };
   }, [isOpen]);
-  
+
   // Определяем текст ошибки и флаги состояния
   const errorText = typeof error === 'string' ? error : '';
   const hasErrorText = !!errorText; // true, если есть текстовый контент ошибки
   const hasErrorFlag = error === true; // true, если error=true (без текста)
 
-
-  const displayText = errorText || helperText; 
-  const isError = hasErrorFlag || hasErrorText; 
-
+  const displayText = errorText || helperText;
+  const isError = hasErrorFlag || hasErrorText;
 
   const triggerId = name || 'dropdown-trigger';
   const helperId = isError ? `${triggerId}-error` : `${triggerId}-helper`;
@@ -151,7 +147,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
         aria-haspopup="listbox"
         aria-labelledby={label ? name : undefined}
         id={name}
-        aria-label={isOpen ? "Закрыть список" : "Открыть список"}
+        aria-label={isOpen ? 'Закрыть список' : 'Открыть список'}
         aria-disabled={disabled}
       >
         {getDisplayText()}
@@ -162,10 +158,10 @@ export const Dropdown: React.FC<DropdownProps> = ({
       </button>
 
       {isOpen && (
-        <div 
-          className={styles.optionsPanel}// Панель с опциями
+        <div
+          className={styles.optionsPanel} // Панель с опциями
           role="listbox" // Указываем, что это список опций
-          aria-multiselectable={mode === 'multiple'}// Указываем, что можно выбрать несколько опций (для чекбоксов)
+          aria-multiselectable={mode === 'multiple'} // Указываем, что можно выбрать несколько опций (для чекбоксов)
           aria-labelledby={name} // Связываем с заголовком
         >
           {options.map((option) => (
@@ -174,25 +170,26 @@ export const Dropdown: React.FC<DropdownProps> = ({
               className={clsx(styles.option, { [styles.disabled]: option.disabled })}
               onClick={() => !option.disabled && toggleValue(option.value)}
               role="option" // Указываем, что это элемент выбора
-              aria-selected={selectedValues.includes(option.value)}// Указываем, выбрана ли опция
-              aria-disabled={option.disabled}// отмечаем недоступные опции
+              aria-selected={selectedValues.includes(option.value)} // Указываем, выбрана ли опция
+              aria-disabled={option.disabled} // отмечаем недоступные опции
             >
               {mode === 'single' ? (
                 <Radio
                   checked={selectedValues.includes(option.value)}
                   onChange={() => toggleValue(option.value)}
                   value={option.value}
-                  label={option.label} 
+                  label={option.label}
                 />
               ) : (
-                <Checkbox
-                  checked={selectedValues.includes(option.value)}
-                  onChange={() => toggleValue(option.value)}
-                  disabled={option.disabled}
-                  label={option.label} 
-                />
+                <>
+                  <Checkbox
+                    checked={selectedValues.includes(option.value)}
+                    onChange={() => toggleValue(option.value)}
+                    disabled={option.disabled}
+                  />
+                  {option.label}
+                </>
               )}
-
             </div>
           ))}
         </div>
@@ -202,10 +199,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
       {displayText && (
         <div
           id={helperId}
-          className={clsx(
-            styles.helperText,
-            isError && styles.errorText
-          )}
+          className={clsx(styles.helperText, isError && styles.errorText)}
           role={helperRole}
         >
           {displayText}
