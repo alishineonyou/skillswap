@@ -31,7 +31,7 @@ export const FavoritesPage = () => {
       {favoritesCount === 0 ? (
         <div className={styles.container}>
         <img src={illustration} alt="Нет избранных навыков" className={styles.images} />
-        <p className={styles.text}>У вас нет избранных навыков. Добавте понравившиеся навыки</p>
+        <p className={styles.text}>У вас нет избранных навыков. Добавьте понравившиеся навыки</p>
         <Button variant="primary" size="large" onClick={handleGoToCatalog}>
           Перейти к каталогу
         </Button>
