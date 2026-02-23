@@ -11,10 +11,10 @@ export type DropdownOption = {
   disabled?: boolean;
 };
 
-// Режим работы Dropdown: множественный выбор  (чекбоксы) или одиночный (радиокнопки)
+// Режим работы Dropdown: множественный выбор (чекбоксы) или одиночный (радиокнопки)
 export type DropdownMode = 'multiple' | 'single';
 
-//Полный список пропсов (параметров), которые можно передать в компонент
+// Полный список пропсов (параметров), которые можно передать в компонент
 export interface DropdownProps {
   value?: string[]; /** Значение (controlled mode) */
   defaultValue?: string[]; /** Значение по умолчанию (uncontrolled mode) */
@@ -68,6 +68,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
   const toggleValue = (optionValue: string) => {
     if (mode === 'single') {
       onChange?.([optionValue]);
+      setIsOpen(false); // закрываем после выбора в single режиме
     } else {
       const newValues = selectedValues.includes(optionValue)
         ? selectedValues.filter((v) => v !== optionValue)
@@ -135,7 +136,12 @@ export const Dropdown: React.FC<DropdownProps> = ({
 
   return (
     <div className={styles.dropdown}>
-      {label && <label htmlFor={name}>{label}</label>}
+      {label && (
+        <label htmlFor={name} className={styles.label}>
+          {label}
+        </label>
+      )}
+
       <button
         type="button"
         className={clsx(styles.trigger, {
@@ -150,7 +156,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
         aria-label={isOpen ? 'Закрыть список' : 'Открыть список'}
         aria-disabled={disabled}
       >
-        {getDisplayText()}
+        <span className={styles.triggerText}>{getDisplayText()}</span>
         <ChevronDownIcon
           className={clsx(styles.chevron, isOpen && styles.rotated)}
           aria-hidden="true"
@@ -181,14 +187,13 @@ export const Dropdown: React.FC<DropdownProps> = ({
                   label={option.label}
                 />
               ) : (
-                <>
-                  <Checkbox
-                    checked={selectedValues.includes(option.value)}
-                    onChange={() => toggleValue(option.value)}
-                    disabled={option.disabled}
-                  />
-                  {option.label}
-                </>
+                <Checkbox
+                  checked={selectedValues.includes(option.value)}
+                  onChange={() => toggleValue(option.value)}
+                  disabled={option.disabled}
+                >
+                  {option.label} 
+                </Checkbox>
               )}
             </div>
           ))}

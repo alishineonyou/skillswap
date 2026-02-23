@@ -10,11 +10,10 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_PASSWORD_LENGTH = 8;
 
 export interface Step1AccountProps {
-  data: RegistrationData;
+   data: Pick<RegistrationData, 'email' | 'password'>;
   onUpdate: (data: Partial<RegistrationData>) => void;
   onNext: () => void;
   onBack?: () => void;
-  /** true, если при проверке выяснилось, что email уже занят */
   emailAlreadyUsed?: boolean;
 }
 
@@ -34,6 +33,7 @@ export const Step1Account = ({
 }: Step1AccountProps) => {
   const [emailTouched, setEmailTouched] = useState(false);
   const [passwordTouched, setPasswordTouched] = useState(false);
+  const [passwordFocused, setPasswordFocused] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const email = data.email ?? '';
@@ -112,19 +112,26 @@ export const Step1Account = ({
           placeholder="Придумайте надёжный пароль"
           value={password}
           onChange={(e) => onUpdate({ password: e.target.value })}
-          onBlur={() => setPasswordTouched(true)}
+          onFocus={() => setPasswordFocused(true)}
+          onBlur={() => {
+            setPasswordTouched(true);
+            setPasswordFocused(false);                 
+          }}
           error={passwordError ?? false}
           success={!passwordError && !!password && isValidPassword(password)}
           helperText={
-            !passwordError && password && isValidPassword(password)
-              ? 'Надёжный'
-              : undefined
+            passwordFocused && !passwordError           
+              ? `Пароль должен содержать не менее ${MIN_PASSWORD_LENGTH} знаков`
+              : !passwordError && password && isValidPassword(password)
+                ? 'Надёжный'
+                : undefined
           }
           autoComplete="new-password"
         />
       </div>
 
       <Button
+        className={styles.submitButton}
         type="submit"
         variant="primary"
         fullWidth

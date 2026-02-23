@@ -64,7 +64,7 @@
 
 /* Имя пользователя */
 .userName {
-  font-family: var(--font-family-base, 'Roboto');
+  font-family: var(--font-family-body, 'Roboto');
   font-size: var(--font-size-sm, 16px);
   font-weight: var(--font-weight-regular, 400);
   letter-spacing: 0.02em;

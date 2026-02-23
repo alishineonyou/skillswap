@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAvatar } from '@/shared/hooks/useAvatar';
 import { Button } from '@/shared/ui';
 import { AvatarGenerateIcon } from '@/shared/ui/icons/AvatarGenerateIcon';
@@ -29,26 +29,40 @@ export const AvatarUpload = ({
   avatarSize,
 }: AvatarUploadProps) => {
   const [refreshKey, setRefreshKey] = useState(0);
+  const [pendingSeed, setPendingSeed] = useState<string | null>(null);
   const previewSize = avatarSize ?? (variant === 'iconOnly' ? 244 : 120);
-  const fallbackSeed = `avatar-${email}-${refreshKey}`;
-  const normalizedSeed = typeof value === 'string' && value.trim().length > 0 ? value : null;
+  
+  // ✅ Если value нет, создаём начальный seed при монтировании
+  useEffect(() => {
+    if (!value) {
+      const initialSeed = `avatar-${email}-${Date.now()}`;
+      onChange(initialSeed);
+    }
+  }, []); // Только при монтировании!
 
-  // Генерируем DiceBear аватар: приоритет у сохраненного seed, иначе fallback
+  // Используем value если есть, иначе fallback с refreshKey
+  const effectiveSeed = value ?? `avatar-${email}-${refreshKey}`;
+
   const avatarUrl = useAvatar({
     email,
-    avatarSeed: normalizedSeed ?? fallbackSeed,
+    avatarSeed: effectiveSeed,
     gender,
     size: previewSize,
   });
 
-  // Генерация нового аватара
+  // ✅ Обработчик клика — только увеличиваем ключ
   const handleRefresh = () => {
-    setRefreshKey((prev) => {
-      const next = prev + 1;
-      onChange(`avatar-${email}-${Date.now()}-${next}`);
-      return next;
-    });
+    setRefreshKey(prev => prev + 1);
+    setPendingSeed(`avatar-${email}-${Date.now()}-${refreshKey + 1}`);
   };
+
+  // ✅ Отдельный эффект для вызова onChange после рендера
+  useEffect(() => {
+    if (pendingSeed) {
+      onChange(pendingSeed);
+      setPendingSeed(null);
+    }
+  }, [pendingSeed, onChange]);
 
   if (variant === 'iconOnly') {
     return (

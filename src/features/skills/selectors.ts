@@ -5,6 +5,7 @@ import type { Category, Subcategory } from '@/entities/category/types';
 import type { Skill } from '@/entities/skill/types';
 import type { User } from '@/entities/user/types';
 import { selectSearch, selectSelectedCategoryIds, selectGender, selectSelectedCityIds } from '@/features/filters/selectors';
+import { AuthService } from '@/features/auth';
 
 const selectSkills = (state: RootState): Skill[] => state.skills.items;
 const selectUsers = (state: RootState): User[] => state.users.items;
@@ -223,12 +224,11 @@ export const selectSimilarSkills = (skillId: EntityId) =>
     }
   );
 
-  export const selectFavoriteSkills = createSelector(
-    [selectSkills, (state: RootState) => state.auth.user?.id],
-    (skills, currentUserId) => {
-      if (!currentUserId) return [];
-
-      return skills.filter(skill => skill.likes.includes(currentUserId)
-      );
-    }
-  );
+export const selectFavoriteSkills = createSelector(
+  [selectSkills],
+  (skills): Skill[] => {
+    const currentUser = AuthService.getCurrentUser();  // ← прямо из сервиса
+    if (!currentUser) return [];
+    return skills.filter(skill => skill.likes.includes(currentUser.id));
+  }
+);

@@ -12,16 +12,8 @@ import styles from './Step3Skill.module.css';
 
 const DESCRIPTION_MAX_LENGTH = 500;
 
-interface TeachSkillData {
-  name: string;
-  categoryId: number;
-  subcategoryId: number;
-  description: string;
-  images: File[];
-}
-
 export interface Step3SkillProps {
-  data: { teachSkill: TeachSkillData };
+  data: Pick<RegistrationData, 'teachSkill'>;
   onUpdate: (data: Partial<RegistrationData>) => void;
   onNext: () => void;
   onBack: () => void;

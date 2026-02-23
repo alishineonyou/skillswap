@@ -49,7 +49,7 @@ export const useAvatar = ({
       if (gender === 'female') {
         genderOptions = {
           hair: ['long06', 'long07', 'long08', 'long09', 'long11', 'long12', 'long13', 'long16', 'long18', 'long19'],
-          mouth: ['variant01', 'variant02', 'variant05', 'variant06', 'variant10', 'variant12', 'variant13', 'variant17', 'variant18', 'variant19'],
+          mouth: ['variant01', 'variant02', 'variant05', 'variant06', 'variant10', 'variant12', 'variant17', 'variant18', 'variant19'],
           earrings: ['variant01', 'variant02'], 
           earringsProbability: 30,
         };

@@ -2,7 +2,7 @@
   display: flex;
   gap: 4px;
   align-items: center;
-  font-family: var(--font-family-base, 'Roboto');
+  font-family: var(--font-family-body, 'Roboto');
   font-size: var(--font-size-sm, 16px);
   font-weight: var(--font-weight-regular, 400);
   color: var(--text-color, #000);
