@@ -8,6 +8,7 @@ import { requestsReducer } from '@/features/requests/slice';
 import { skillsReducer } from '@/features/skills/slice';
 import { usersReducer } from '@/features/users/slice';
 import { uiReducer } from '@/features/ui/slice';
+import { exchangeRequestsReducer } from '@/features/exchangeRequests/slice';
 
 export const rootReducer = combineReducers({
   users: usersReducer,
@@ -19,6 +20,7 @@ export const rootReducer = combineReducers({
   requests: requestsReducer,
   exchanges: exchangesReducer,
   ui: uiReducer,
+  exchangeRequests: exchangeRequestsReducer,
 });
 
 const store = configureStore({
