@@ -10,6 +10,7 @@ import FavoritesPage from '@/pages/FavoritesPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { ServerErrorPage } from '@/pages/ServerErrorPage';
 import { AboutPage } from '@/pages/AboutPage';
+import { RegisterPage } from '@pages/RegisterPage';
 
 export const AppRouter = () => {
   return (
@@ -49,6 +50,14 @@ export const AppRouter = () => {
         element={
           <AuthLayout>
             <LoginPage />
+          </AuthLayout>
+        }
+      />
+      <Route
+        path="/register"
+        element={
+          <AuthLayout>
+            <RegisterPage />
           </AuthLayout>
         }
       />

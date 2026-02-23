@@ -57,6 +57,13 @@
   letter-spacing: 0.03em;
 }
 
+.errorMessage {
+  margin-top: 12px;
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-xs);
+  color: #c03d3d;
+}
+
 /** ------- КНОПКИ ------- */
 .buttons {
   display: flex;

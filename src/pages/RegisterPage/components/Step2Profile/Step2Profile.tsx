@@ -26,7 +26,17 @@ import type { StepProps } from '../../types';
 import styles from './Step2Profile.module.css';
 import userInfoIllustration from '@/assets/user-info.svg';
 
-export const Step2Profile = ({ data, onUpdate, onNext, onBack }: StepProps) => {
+type Step2ProfileProps = StepProps & {
+  embedded?: boolean;
+};
+
+export const Step2Profile = ({
+  data,
+  onUpdate,
+  onNext,
+  onBack,
+  embedded = false,
+}: Step2ProfileProps) => {
   const dispatch = useAppDispatch();
 
   const cities = useAppSelector(selectCities);
@@ -127,7 +137,7 @@ export const Step2Profile = ({ data, onUpdate, onNext, onBack }: StepProps) => {
   };
 
   return (
-    <div className={styles.wrapper}>
+    <div className={`${styles.wrapper} ${embedded ? styles.wrapperEmbedded : ''}`}>
       <div className={styles.left}>
         <AvatarUpload
           email={data.email}
@@ -221,19 +231,21 @@ export const Step2Profile = ({ data, onUpdate, onNext, onBack }: StepProps) => {
         </div>
       </div>
 
-      <div className={styles.right}>
-        <div className={styles.infoContainer}>
-          <img src={userInfoIllustration} className={styles.illustrationImage} alt="" />
-          <div className={styles.infoText}>
-            <h3 className={styles.infoTitle}>
-              Расскажите немного о себе
-            </h3>
-            <p className={styles.infoSubtitle}>
-              Это поможет другим людям лучше вас узнать, чтобы выбрать для обмена
-            </p>
+      {!embedded && (
+        <div className={styles.right}>
+          <div className={styles.infoContainer}>
+            <img src={userInfoIllustration} className={styles.illustrationImage} alt="" />
+            <div className={styles.infoText}>
+              <h3 className={styles.infoTitle}>
+                Расскажите немного о себе
+              </h3>
+              <p className={styles.infoSubtitle}>
+                Это поможет другим людям лучше вас узнать, чтобы выбрать для обмена
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };
