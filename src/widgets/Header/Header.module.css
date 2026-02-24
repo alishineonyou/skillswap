@@ -14,8 +14,7 @@
   font-weight: var(--font-weight-regular, 400);
   line-height: 1.5;
   color: var(--text-color, #253017);
-  background-color: #F9FAF7;
-
+  background-color: var(--bg-color, #f9faf7);
 }
 
 .nav {
@@ -42,7 +41,6 @@
   cursor: pointer;
 }
 
-
 .navLink {
   font-family: var(--font-family-base, Roboto, sans-serif);
   font-size: var(--font-size-sm, 16px);
@@ -67,7 +65,6 @@
   border: none;
 }
 
-
 .authButtons {
   display: flex;
   gap: 8px;
@@ -78,10 +75,10 @@
 .loginButton {
   width: 92px;
   color: #333;
-  border: 1px solid #ABD27A;
+  border: 1px solid var(--color-accent, #abd27a);
 }
 
 .registerButton {
-  background-color:#ABD27A;
+  background-color: var(--color-accent, #abd27a);
   border: none;
 }

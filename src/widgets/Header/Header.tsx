@@ -7,10 +7,12 @@ import { UserMenu } from './components/UserMenu/UserMenu';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import styles from './Header.module.css';
 import { useNavigate } from 'react-router-dom';
+import { useTheme } from '@/shared/hooks/useTheme';
 
 export const Header = () => {
   const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <header className={styles.header}>
@@ -33,9 +35,16 @@ export const Header = () => {
         </div>
         
         {/* Кнопка смены темы */}
-        <button className={styles.moonButton} aria-label="Переключить тему">
-          <img src="/src/assets/moon.svg" alt="" />
-        </button>
+        <button
+  className={styles.moonButton}
+  aria-label="Переключить тему"
+  onClick={toggleTheme}
+>
+  <img
+    src={theme === 'light' ? '/src/assets/moon.svg' : '/src/assets/sun.svg'}
+    alt=""
+  />
+</button>
 
         {/* Динамическая часть: кнопки входа или меню пользователя */}
         <div className={styles.authSection}>
