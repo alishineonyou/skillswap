@@ -1,0 +1,140 @@
+/* Смещение панели влево от кнопки */
+:global(:root) {
+  --notification-panel-offset-left: 300;
+}
+
+.panel {
+  position: absolute;
+  z-index: 200;
+  top: 3.5rem;
+  right: -9.6875rem;
+  width: 34.75rem;
+  padding: 3.4375rem 3.5625rem;
+  background: var(--base-color, #fff);
+  border: 0.0625rem solid #69735D;
+  border-radius: var(--border-modal-radius);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: panelIn 0.15s ease;
+}
+
+.section:not(:last-child) {
+  margin-bottom: 2.1875rem;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.8125rem;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-size: var(--heading-h2-font-size);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-color);
+}
+
+.actionBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-family-body);
+  font-size: var(--heading-h4-font-size);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-input-caret);
+  letter-spacing: 0.1em;
+}
+
+.actionBtn:hover {
+  text-decoration: underline;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.empty {
+  padding: 1.5rem 0;
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.itemRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.itemContent,
+.itemMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.itemContent {
+  margin-left: 0.3125rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.itemIcon {
+  width: 2.0625rem;
+  height: 2.0625rem;
+  flex-shrink: 0;
+  display: block;
+}
+
+.itemMain {
+  display: flex;
+  flex-direction: column;
+}
+
+.itemMessage,
+.itemHint,
+.itemDate {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+}
+
+.itemMessage {
+  font-size: var(--font-size-sm);
+  color: var(--text-color);
+}
+
+.itemHint {
+  font-size: var(--font-size-xs);
+  color: var(--text-color);
+}
+
+.itemDate {
+  font-size: var(--font-size-sm);
+  color: var(--color-input-border);
+  letter-spacing: 0.1em;
+}
+
+.goBtn {
+  width: 7.125rem;
+  letter-spacing: 0.06em;
+  background: var(--color-accent);
+  color: var(--text-color);
+}
+
+.goBtn:hover {
+  background: var(--color-input-caret, #508826);
+  color: var(--base-color, #fff);
+}
