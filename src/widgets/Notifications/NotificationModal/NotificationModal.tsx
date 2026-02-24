@@ -61,25 +61,21 @@ export const NotificationModal = forwardRef<HTMLDivElement, NotificationModalPro
     }, [isOpen, onClose]);
 
     const handleMarkAllRead = () => {
-      dispatch(markAllAsRead());
+      if (currentUserId) {
+        dispatch(markAllAsRead(currentUserId)); 
+      }
     };
 
     const handleClearRead = () => {
-      dispatch(clearRead());
+      if (currentUserId) {
+        dispatch(clearRead(currentUserId)); 
+      }
     };
 
     const handleGoClick = (notification: Notification) => {
-      // Простая логика:
-      // - Если это уведомление для получателя (текст начинается с имени)
-      //   то переходим на targetSkillId (навык отправителя)
-      // - Если это уведомление для отправителя (текст начинается с "Вы")
-      //   то переходим на skillId (навык получателя)
-      
       if (notification.message.startsWith('Вы')) {
-        // Это уведомление для отправителя - переходим на навык получателя
         navigate(`/skill/${notification.skillId}`);
       } else {
-        // Это уведомление для получателя - переходим на навык отправителя
         if (notification.targetSkillId) {
           navigate(`/skill/${notification.targetSkillId}`);
         } else {

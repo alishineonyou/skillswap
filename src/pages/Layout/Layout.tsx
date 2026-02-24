@@ -15,14 +15,14 @@ export const Layout = () => {
   const currentUser = storage.getCurrentUser();
   const currentUserId = currentUser?.id;
 
-  // 👇 Используем useMemo чтобы избежать лишних ререндеров
+  // Используем useMemo чтобы избежать лишних ререндеров
   const unread = useMemo(() => {
     return currentUserId 
       ? allUnread.filter(n => n.userId === currentUserId)
       : [];
   }, [allUnread, currentUserId]);
 
-  // 👇 useMemo для toastToShow
+  // useMemo для toast
   const toastToShow = useMemo(() => {
     return unread
       .filter((n) => !dismissedFromToastIds.includes(n.id))

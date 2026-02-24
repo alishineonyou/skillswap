@@ -5,8 +5,13 @@ import type { Notification } from './types';
 const selectNotificationItems = (state: RootState): Notification[] =>
   state.notifications?.items ?? [];
 
-export const selectUnreadCount = (state: RootState): number =>
-  state.notifications?.unreadCount ?? 0;
+export const selectUnreadCount = createSelector(
+  [selectNotificationItems, (_state: RootState, userId?: number) => userId],
+  (items, userId): number => {
+    if (!userId) return 0;
+    return items.filter((n) => !n.isRead && n.userId === userId).length;
+  }
+);
 
 export const selectUnreadNotifications = createSelector(
   [selectNotificationItems],

@@ -36,7 +36,6 @@ export const ExchangeModal = ({
   offeredSkillId,
   fromUserName = 'Пользователь',
   toUserName = 'Пользователь',
-  skillName = 'навык',
   proposerSkillId,
 }: ExchangeModalProps) => {
   const dispatch = useAppDispatch();
@@ -54,7 +53,7 @@ export const ExchangeModal = ({
         })
       );
 
-      // 👇 Уведомление для ПОЛУЧАТЕЛЯ (toUserId)
+      // Уведомление для ПОЛУЧАТЕЛЯ (toUserId)
       dispatch(
         addNotification({
           id: `notif-${Date.now()}-${toUserId}`,
@@ -70,7 +69,7 @@ export const ExchangeModal = ({
         })
       );
 
-      // 👇 Уведомление для ОТПРАВИТЕЛЯ (fromUserId)
+      // Уведомление для ОТПРАВИТЕЛЯ (fromUserId)
       dispatch(
         addNotification({
           id: `notif-${Date.now()}-${fromUserId}`,

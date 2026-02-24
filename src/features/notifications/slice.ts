@@ -63,10 +63,22 @@ const notificationsSlice = createSlice({
         saveToStorage(state.items);
       }
     },
-    markAllAsRead: (state) => {
-      state.items.forEach((n) => { n.isRead = true; });
-      state.unreadCount = 0;
-      saveToStorage(state.items);
+    // помечаем как прочитанные только уведомления указанного пользователя
+    markAllAsRead: (state, action: PayloadAction<number>) => {
+      const userId = action.payload;
+      let changed = false;
+      
+      state.items.forEach((n) => {
+        if (n.userId === userId && !n.isRead) {
+          n.isRead = true;
+          changed = true;
+        }
+      });
+      
+      if (changed) {
+        state.unreadCount = getUnreadCount(state.items);
+        saveToStorage(state.items);
+      }
     },
     removeNotification: (state, action: PayloadAction<string>) => {
       const n = state.items.find((i) => i.id === action.payload);
@@ -74,9 +86,17 @@ const notificationsSlice = createSlice({
       state.items = state.items.filter((i) => i.id !== action.payload);
       saveToStorage(state.items);
     },
-    clearRead: (state) => {
-      state.items = state.items.filter((n) => !n.isRead);
-      saveToStorage(state.items);
+    // очищаем только прочитанные уведомления указанного пользователя
+    clearRead: (state, action: PayloadAction<number>) => {
+      const userId = action.payload;
+      const previousLength = state.items.length;
+      
+      state.items = state.items.filter((n) => !(n.userId === userId && n.isRead));
+      
+      if (previousLength !== state.items.length) {
+        state.unreadCount = getUnreadCount(state.items);
+        saveToStorage(state.items);
+      }
     },
     setLoading: (state, action: PayloadAction<boolean>) => {
       state.isLoading = action.payload;

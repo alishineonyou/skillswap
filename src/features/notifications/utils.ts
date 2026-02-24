@@ -39,7 +39,7 @@ export function getNotificationDisplayMessage(n: Notification): string {
 export function getNotificationHint(n: Notification): string {
   switch (n.type) {
     case 'exchange_offer':
-      return 'Посмотрите обмен, чтобы обсудить детали';
+      return 'Перейдите в профиль, чтобы обсудить детали';
     case 'exchange_accepted':
     case 'exchange_rejected':
       return 'Перейдите в профиль, чтобы обсудить детали';
