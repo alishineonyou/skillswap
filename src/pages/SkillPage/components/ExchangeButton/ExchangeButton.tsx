@@ -32,7 +32,7 @@ export const ExchangeButton = ({ skillId, onClick }: Props) => {
         variant="secondary"
         size="large"
         fullWidth
-        className={styles.exchangeButton}
+        className={`${styles.exchangeButton} ${styles.requested}`}
         startIcon={<img src={ClockIcon} className={styles.clockIcon} alt="" />}
       >
         Обмен предложен

@@ -1,9 +1,12 @@
 .exchangeButton {
   cursor: default;
-  
-  opacity: 1;
   margin-top: auto;
   width: 100%;
+}
+
+.requested {
+  pointer-events: none;
+  opacity: 1;
 }
 
 .clockIcon {
