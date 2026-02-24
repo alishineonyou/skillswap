@@ -18,7 +18,6 @@ export const SkillTypeFilter = () => {
       value={skillType} 
       onChange={handleChange} 
       orientation="vertical"
-      label="Тип навыка" // 👈 Добавил label для группы (опционально)
     >
       <Radio value="all">
         Все
