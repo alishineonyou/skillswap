@@ -15,11 +15,10 @@ const getNextUserId = (items: User[]): number =>
 const getNextSkillId = (items: Skill[]): number =>
   items.length ? Math.max(...items.map((s) => s.id)) + 1 : 1;
 
-// ✅ Хелпер для преобразования категорий и подкатегорий в skillInterests
+// Хелпер для преобразования категорий и подкатегорий в skillInterests
 const convertToSkillInterests = (
   selectedCategories: number[],
-  selectedSubcategories: number[],
-  allSubcategories: any[]
+  selectedSubcategories: number[]
 ): number[] => {
   if (!selectedCategories.length || !selectedSubcategories.length) return [];
   
@@ -72,7 +71,7 @@ export const createUserWithSkill = createAsyncThunk<
       return rejectWithValue('Этот email уже занят');
     }
 
-    // ✅ Преобразуем выбранные категории и подкатегории в skillInterests
+    // Преобразуем выбранные категории и подкатегории в skillInterests
     const allSubcategories = state.categories.subcategories;
     const skillInterests = convertToSkillInterests(
       data.selectedCategories || [],
@@ -80,7 +79,7 @@ export const createUserWithSkill = createAsyncThunk<
       allSubcategories
     );
 
-    // ✅ Создаём объект с интересами для передачи в authService
+    // Создаём объект с интересами для передачи в authService
     const userDataForAuth = {
       ...data,
       skillInterests,
@@ -126,7 +125,8 @@ export const createUserWithSkill = createAsyncThunk<
         avatar: null,
       });
       storage.setToken(MOCK_TOKEN);
-    } catch (error) {
+    } catch {
+       // Игнорируем ошибки localStorage
     }
 
     return { user: newUser, skill: newSkill };

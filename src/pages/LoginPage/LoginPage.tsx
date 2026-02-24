@@ -198,9 +198,9 @@ export const LoginPage = () => {
       {/* Правая колонка — картинка и текст */}
       <div className={styles.right}>
         <img src={illustration} alt="Login illustration" />
-        <h2 className={styles.welcomeTitle}>Добро пожаловать в SkillSwap!</h2>
+        <h2 className={styles.welcomeTitle}>Добро пожаловать в SkillSwap!</h2>
         <p className={styles.description}>
-          Присоединяйтесь к SkillSwap и обменивайтесь знаниями и навыками с другими людьми
+        Присоединяйтесь к SkillSwap и обменивайтесь знаниями и навыками с другими людьми
         </p>
       </div>
     </div>

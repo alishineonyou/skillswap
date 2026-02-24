@@ -1,8 +1,8 @@
 .userMenu {
-  display: flex;
-  align-items: center;
-  gap: 20px;
   position: relative;
+  display: flex;
+  gap: 20px;
+  align-items: center;
   font-family: Roboto, sans-serif;
 }
 
@@ -24,23 +24,23 @@
   right: 1px;
   width: 12px;
   height: 12px;
-  border-radius: 50%;
-  background-color: #E0796E;
   pointer-events: none;
+  background-color: #E0796E;
+  border-radius: 50%;
 }
 
 /* Иконки (уведомления, избранное) */
 .iconButton {
-  background: transparent;
-  border: none;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 4px;
-  transition: background-color 0.2s ease;
   font-size: 18px;
   color: #253017;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
 }
 
 .iconButton:focus-visible {
@@ -60,16 +60,16 @@
 
 .userButton {
   display: flex;
-  align-items: center;
   gap: 8px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  border-radius: 4px;
-  transition: background-color 0.2s ease;
+  align-items: center;
   font-family: Roboto, sans-serif;
   font-size: 16px;
   color: #253017;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
 }
 
 .userButton:focus-visible {
@@ -79,10 +79,10 @@
 
 /* Аватар */
 .avatar {
-  border-radius: 50%;
-  object-fit: cover;
   width: 48px;
   height: 48px;
+  object-fit: cover;
+  border-radius: 50%;
 }
 
 /* Имя пользователя */
@@ -94,11 +94,12 @@
 }
 
 /* Анимация появления */
-@keyframes fadeIn {
+@keyframes fade-in {
   from {
     opacity: 0;
     transform: translateY(-10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);

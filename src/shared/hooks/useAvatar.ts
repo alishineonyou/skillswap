@@ -36,12 +36,12 @@ export const useAvatar = ({
       const seed = normalizedSeed ?? emailToSeed(email);
 
       // Базовые настройки для всех
-      const baseOptions: Record<string, any> = {
+      const baseOptions = {
         seed,
         size,
         radius: 50,
+        backgroundColor: ['#DEEBC5', '#EBE5C5'],
         skinColor: ['f2d3b1', 'ecad80'],
-        backgroundColor: ['DEEBC5', 'EBE5C5'],
       };
 
       // Добавляем настройки в зависимости от пола

@@ -2,6 +2,8 @@ import { useMemo, useState, useEffect } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import type { EntityId } from '@/entities/base';
+import type { RootState } from '@/app/store';
+import type { Skill } from '@/entities/skill/types';
 import { useAppSelector } from '@/app/store/hooks';
 
 import { 
@@ -48,29 +50,29 @@ export const SkillPage = () => {
   const similarSkills = useAppSelector(similarSkillsSelector);
 
   const fromUserSelector = useMemo(
-    () => (authUser ? (state: any) => selectUserById(state, authUser.id) : () => null),
-    [authUser]
-  );
+  () => (authUser ? (state: RootState) => selectUserById(state, authUser.id) : () => null),
+  [authUser]
+ );
   const fromUser = useAppSelector(fromUserSelector);
 
   const toUserSelector = useMemo(
-    () => (skill?.userId ? (state: any) => selectUserById(state, skill.userId) : () => null),
-    [skill?.userId]
+  () => (skill?.userId ? (state: RootState) => selectUserById(state, skill.userId) : () => null),
+  [skill?.userId]
   );
   const toUser = useAppSelector(toUserSelector);
 
-  // 👇 НОВОЕ: получаем первый навык пользователя напрямую из store
+  // получаем навык пользователя напрямую из store
   const proposerSkillId = useAppSelector(
-    useMemo(() => {
-      if (!authUser) return () => undefined;
-      return (state: any) => {
-        const userSkills = state.skills.items.filter(
-          (s: any) => s.userId === authUser.id
-        );
-        return userSkills[0]?.id;
-      };
-    }, [authUser])
-  );
+  useMemo(() => {
+    if (!authUser) return () => undefined;
+    return (state: RootState) => {
+      const userSkills = state.skills.items.filter(
+        (s: Skill) => s.userId === authUser.id
+      );
+      return userSkills[0]?.id;
+    };
+  }, [authUser])
+);
 
   const allRequests = useAppSelector(selectAllExchangeRequests);
 

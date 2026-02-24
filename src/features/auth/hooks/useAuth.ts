@@ -54,7 +54,7 @@ export const useAuth = (): UseAuthReturn => {
     setError(null);
 
     try {
-      const user = await AuthService.login(credentials); // ✅ без .user!
+      const user = await AuthService.login(credentials); 
       
       if (user) {
         setUser(user);

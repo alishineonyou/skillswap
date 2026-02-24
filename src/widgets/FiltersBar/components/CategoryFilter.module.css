@@ -28,7 +28,7 @@
 
 /* Стиль для открытого чекбокса (категория развернута, но ничего не выбрано) */
 .categoryCheckbox.categoryOpen input + span {
-  background: rgba(80, 136, 38, 0.1);
+  background: rgb(80 136 38 / 10%);
   border-color: var(--color-accent);
 }
 
@@ -57,31 +57,31 @@
 /* Контейнер категории */
 .categoryRow {
   position: relative;
-  width: 100%;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  width: 100%;
 }
 
 /* Чекбокс категории */
 .categoryRow .checkbox-root {
-  margin-right: 8px;
   flex-shrink: 0;
+  margin-right: 8px;
 }
 
 /* Текст категории (кликабельный для раскрытия) */
 .categoryNameButton {
   flex: 1;
-  text-align: left;
-  background: none;
-  border: none;
   padding: 0 8px;
   font-family: var(--font-family-body, 'Roboto');
   font-size: var(--font-size-sm, 16px);
   font-weight: var(--font-weight-regular, 400);
   color: var(--text-color, #253017);
+  text-align: left;
   letter-spacing: 0.02rem;
   cursor: pointer;
+  background: none;
+  border: none;
 }
 
 /* Текст категории (некликабельный, если нет подкатегорий) */
@@ -100,6 +100,7 @@
   position: absolute;
   top: 0.55rem;
   right: 0;
+  z-index: 1;
   width: 1.5rem;
   height: 1.5rem;
   pointer-events: none;
@@ -108,7 +109,6 @@
   transition:
     opacity 0.15s ease,
     transform 0.15s ease;
-  z-index: 1;
 }
 
 .categoryRow:hover .chevronIcon {
@@ -121,10 +121,10 @@
 
 /* Подкатегории */
 .subcategoriesWrapper {
-  width: 100%;
-  margin-left: 2rem;
   display: grid;
   grid-template-rows: 0fr;
+  width: 100%;
+  margin-left: 2rem;
   transition: grid-template-rows 0.15s ease;
 }
 

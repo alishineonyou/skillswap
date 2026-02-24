@@ -70,10 +70,10 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  gap: 16px;
   width: 100%;
   background: var(--base-color);
   border-radius: var(--border-modal-radius, 12px);
-  gap: 16px;
 }
 
 .row {
