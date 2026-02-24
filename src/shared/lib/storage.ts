@@ -1,4 +1,5 @@
 import type { AuthUser, StoredAuthUser } from '@/features/auth/types';
+import type { Skill } from '@/entities/skill/types'; // 👈 импортируем тип Skill
 
 export const USERS = 'USERS';
 export const SKILLS = 'SKILLS';
@@ -85,7 +86,7 @@ export const loadUsers = (): StoredAuthUser[] => {
 };
 
 // ========== SKILLS ==========
-export const saveSkills = (skills: any[]): void => {
+export const saveSkills = (skills: Skill[]): void => { 
   const storage = getStorage();
   if (!storage) return;
 
@@ -96,13 +97,13 @@ export const saveSkills = (skills: any[]): void => {
   }
 };
 
-export const loadSkills = (): any[] => {
+export const loadSkills = (): Skill[] => { 
   const storage = getStorage();
   if (!storage) return [];
 
   try {
     const parsed = safeParse<unknown>(storage.getItem(SKILLS), []);
-    return Array.isArray(parsed) ? parsed : [];
+    return Array.isArray(parsed) ? parsed as Skill[] : [];
   } catch {
     return [];
   }

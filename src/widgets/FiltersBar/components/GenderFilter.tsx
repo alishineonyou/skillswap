@@ -23,7 +23,7 @@ export const GenderFilter = () => {
       label="Пол автора" 
       value={selectedGender} 
       onChange={handleChange}
-      orientation="vertical" // 👈 явно указываем вертикальную ориентацию
+      orientation="vertical" 
     >
       {OPTIONS.map((option) => (
         <Radio 

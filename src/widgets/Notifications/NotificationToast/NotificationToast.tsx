@@ -9,6 +9,8 @@ import styles from './NotificationToast.module.css';
 
 const AUTO_CLOSE_MS = 30000;
 const HIDE_ANIMATION_MS = 350;
+// Вычисляем отступ слева, чтобы меню было прижато к левому краю layout
+const layoutLeftOffset = Math.max(0, (window.innerWidth - 1440) / 2);
 
 export interface NotificationToastProps {
   notification: Notification;
@@ -64,6 +66,9 @@ export function NotificationToast({ notification, onClose }: NotificationToastPr
     <div
       role="alert"
       className={clsx(styles.toast, visible && styles.visible, hiding && styles.hiding)}
+      style={{
+        left: layoutLeftOffset
+      }}
       onClick={handleClick}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {

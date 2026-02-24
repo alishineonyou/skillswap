@@ -5,17 +5,17 @@
 
 .panel {
   position: absolute;
-  z-index: 200;
   top: 3.5rem;
   right: -9.6875rem;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
   width: 34.75rem;
   padding: 3.4375rem 3.5625rem;
+  overflow: hidden;
   background: var(--base-color, #fff);
   border: 0.0625rem solid #69735D;
   border-radius: var(--border-modal-radius);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
   animation: panelIn 0.15s ease;
 }
 
@@ -39,14 +39,14 @@
 }
 
 .actionBtn {
-  background: none;
-  border: none;
-  cursor: pointer;
   font-family: var(--font-family-body);
   font-size: var(--heading-h4-font-size);
   font-weight: var(--font-weight-medium);
-  color: var(--color-input-caret);
-  letter-spacing: 0.1em;
+  color: var(--color-link-button);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  background: none;
+  border: none;
 }
 
 .actionBtn:hover {
@@ -61,9 +61,9 @@
 
 .empty {
   padding: 1.5rem 0;
-  text-align: center;
   font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
+  text-align: center;
 }
 
 .item {
@@ -75,6 +75,7 @@
 
 .itemRow {
   display: flex;
+  gap: 15px;
   align-items: flex-start;
   justify-content: space-between;
 }
@@ -86,17 +87,17 @@
 }
 
 .itemContent {
-  margin-left: 0.3125rem;
   display: flex;
-  align-items: center;
   gap: 0.75rem;
+  align-items: center;
+  margin-left: 0.3125rem;
 }
 
 .itemIcon {
+  display: block;
+  flex-shrink: 0;
   width: 2.0625rem;
   height: 2.0625rem;
-  flex-shrink: 0;
-  display: block;
 }
 
 .itemMain {
@@ -129,12 +130,12 @@
 
 .goBtn {
   width: 7.125rem;
+  color: var(--text-color);
   letter-spacing: 0.06em;
   background: var(--color-accent);
-  color: var(--text-color);
 }
 
 .goBtn:hover {
-  background: var(--color-input-caret, #508826);
   color: var(--base-color, #fff);
+  background: var(--color-input-caret, #508826);
 }

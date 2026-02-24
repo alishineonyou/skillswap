@@ -5,6 +5,7 @@ import { Button } from '@/shared/ui/Button';
 import { DatePicker } from '@/shared/ui/DatePicker/DatePicker';
 import { Input } from '@/shared/ui/Input';
 import { Select } from '@/shared/ui/Select';
+import { DropDownCity } from '@/shared/ui/DropDownCity'; 
 import { EditFieldIcon } from '@/shared/ui/icons/EditFieldIcon';
 import styles from './ProfileForm.module.css';
 
@@ -102,8 +103,6 @@ export const ProfileForm = ({
         <DatePicker
           className={[styles.rowField, styles.dateField].join(' ')}
           inputClassName={styles.rowField}
-          labelClassName={styles.dateFieldLabel}
-          inputTextClassName={styles.compactFieldValue}
           label="Дата рождения"
           value={data.dateOfBirth}
           onChange={(value) => onChange({ dateOfBirth: value })}
@@ -126,22 +125,18 @@ export const ProfileForm = ({
           ]}
         />
       </div>
-
-      <Select
-        size="long"
-        className={styles.cityField}
-        label="Город"
-        value={data.cityId ? String(data.cityId) : ''}
-        placeholder="Выберите город"
-        onChange={(value) => onChange({ cityId: value ? Number(value) : 0 })}
-        options={[
-          { value: '', label: 'Не указан' },
-          ...cities.map((city) => ({
-            value: String(city.id),
-            label: city.name,
-          })),
-        ]}
-      />
+   
+      <DropDownCity
+            label="Город"
+            value={data.cityId ? String(data.cityId) : ''}
+            onChange={(value) => onChange({ cityId: value ? Number(value) : 0 })}
+            options={cities.map((c) => ({
+              value: String(c.id),
+              label: c.name,
+            }))}
+            minSearchLength={1}
+            maxResults={50}
+          />
 
       <div className={styles.textareaGroup}>
         <label htmlFor="profile-about" className={styles.label}>

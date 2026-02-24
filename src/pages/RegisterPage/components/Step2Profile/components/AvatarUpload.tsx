@@ -32,13 +32,13 @@ export const AvatarUpload = ({
   const [pendingSeed, setPendingSeed] = useState<string | null>(null);
   const previewSize = avatarSize ?? (variant === 'iconOnly' ? 244 : 120);
   
-  // ✅ Если value нет, создаём начальный seed при монтировании
+  // Если value нет, создаём начальный seed при монтировании
   useEffect(() => {
     if (!value) {
       const initialSeed = `avatar-${email}-${Date.now()}`;
       onChange(initialSeed);
     }
-  }, []); // Только при монтировании!
+  }, [value, email, onChange]); 
 
   // Используем value если есть, иначе fallback с refreshKey
   const effectiveSeed = value ?? `avatar-${email}-${refreshKey}`;
@@ -50,13 +50,13 @@ export const AvatarUpload = ({
     size: previewSize,
   });
 
-  // ✅ Обработчик клика — только увеличиваем ключ
+  // Обработчик клика — только увеличиваем ключ
   const handleRefresh = () => {
     setRefreshKey(prev => prev + 1);
     setPendingSeed(`avatar-${email}-${Date.now()}-${refreshKey + 1}`);
   };
 
-  // ✅ Отдельный эффект для вызова onChange после рендера
+  // Отдельный эффект для вызова onChange после рендера
   useEffect(() => {
     if (pendingSeed) {
       onChange(pendingSeed);

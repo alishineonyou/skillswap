@@ -18,7 +18,7 @@ export function checkEmailUnique(users: User[], email: string): boolean {
 export async function buildCreateUserDto(data: RegistrationData): Promise<CreateUserDto> {
   const passwordHash = await hashPassword(data.password);
   
-  // ✅ Преобразуем выбранные категории и подкатегории в массив ID подкатегорий
+  // Преобразуем выбранные категории и подкатегории в массив ID подкатегорий
   const skillInterests = data.selectedSubcategories || [];
   
   return {

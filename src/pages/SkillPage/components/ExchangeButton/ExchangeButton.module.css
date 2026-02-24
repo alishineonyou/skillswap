@@ -1,7 +1,7 @@
 .exchangeButton {
-  cursor: default;
-  margin-top: auto;
   width: 100%;
+  margin-top: auto;
+  cursor: pointer;
 }
 
 .requested {

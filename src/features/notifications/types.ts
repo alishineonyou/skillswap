@@ -3,11 +3,12 @@ export type NotificationType = 'exchange_offer' | 'exchange_accepted' | 'exchang
 export interface Notification {
   id: string;
   type: NotificationType;
-  userId: number;
-  fromUserId: number;
-  fromUserName: string;
-  exchangeId?: string;
-  skillId?: number;
+  userId: number;           // Кому адресовано уведомление
+  fromUserId: number;       // От кого
+  fromUserName: string;     // Имя отправителя
+  exchangeId?: string;      // ID обмена (опционально)
+  skillId: number;          // ID навыка, на который предлагают обмен (навык получателя)
+  targetSkillId?: number;   // ID навыка, который предлагают в обмен (навык отправителя)
   message: string;
   isRead: boolean;
   createdAt: string;

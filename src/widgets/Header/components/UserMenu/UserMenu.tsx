@@ -26,7 +26,7 @@ export const UserMenu = ({ user }: UserMenuProps) => {
   const bellRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const persistedUser = useAppSelector((state) => selectUserById(state, user.id));
-  const unreadCount = useAppSelector(selectUnreadCount);
+  const unreadCount = useAppSelector((state) => selectUnreadCount(state, user.id));
   const hasUnread = unreadCount > 0;
 
   const handleNotificationsOpen = useCallback(() => {

@@ -1,4 +1,5 @@
 import { useEffect, forwardRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAppSelector, useAppDispatch } from '@/app/store/hooks';
 import {
   selectUnreadNotifications,
@@ -13,6 +14,7 @@ import type { Notification } from '@/features/notifications/types';
 import { Button } from '@/shared/ui/Button';
 import bulbIcon from '@/assets/bulb.svg';
 import styles from './NotificationModal.module.css';
+import { storage } from '@/shared/lib/storage';
 
 export interface NotificationModalSectionOptions {
   title: string;
@@ -32,8 +34,21 @@ export interface NotificationModalProps {
 export const NotificationModal = forwardRef<HTMLDivElement, NotificationModalProps>(
   function NotificationModal({ isOpen, onClose }, ref) {
     const dispatch = useAppDispatch();
-    const unread = useAppSelector(selectUnreadNotifications);
-    const read = useAppSelector(selectReadNotifications);
+    const navigate = useNavigate();
+    
+    const currentUser = storage.getCurrentUser();
+    const currentUserId = currentUser?.id;
+
+    const allUnread = useAppSelector(selectUnreadNotifications);
+    const allRead = useAppSelector(selectReadNotifications);
+    
+    const unread = currentUserId 
+      ? allUnread.filter(n => n.userId === currentUserId)
+      : [];
+      
+    const read = currentUserId
+      ? allRead.filter(n => n.userId === currentUserId)
+      : [];
 
     useEffect(() => {
       const handleEscape = (e: KeyboardEvent) => {
@@ -46,15 +61,28 @@ export const NotificationModal = forwardRef<HTMLDivElement, NotificationModalPro
     }, [isOpen, onClose]);
 
     const handleMarkAllRead = () => {
-      dispatch(markAllAsRead());
+      if (currentUserId) {
+        dispatch(markAllAsRead(currentUserId)); 
+      }
     };
 
     const handleClearRead = () => {
-      dispatch(clearRead());
+      if (currentUserId) {
+        dispatch(clearRead(currentUserId)); 
+      }
     };
 
-    const handleGoClick = () => {
-      // заглушка
+    const handleGoClick = (notification: Notification) => {
+      if (notification.message.startsWith('Вы')) {
+        navigate(`/skill/${notification.skillId}`);
+      } else {
+        if (notification.targetSkillId) {
+          navigate(`/skill/${notification.targetSkillId}`);
+        } else {
+          navigate(`/skill/${notification.skillId}`);
+        }
+      }
+      onClose();
     };
 
     function renderNotificationItem(n: Notification, showGoButton: boolean) {
@@ -82,7 +110,7 @@ export const NotificationModal = forwardRef<HTMLDivElement, NotificationModalPro
               type="button"
               variant="secondary"
               className={styles.goBtn}
-              onClick={handleGoClick}
+              onClick={() => handleGoClick(n)}
             >
               Перейти
             </Button>

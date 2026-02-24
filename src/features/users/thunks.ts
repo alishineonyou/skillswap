@@ -15,11 +15,10 @@ const getNextUserId = (items: User[]): number =>
 const getNextSkillId = (items: Skill[]): number =>
   items.length ? Math.max(...items.map((s) => s.id)) + 1 : 1;
 
-// ✅ Хелпер для преобразования категорий и подкатегорий в skillInterests
+// Хелпер для преобразования категорий и подкатегорий в skillInterests
 const convertToSkillInterests = (
   selectedCategories: number[],
-  selectedSubcategories: number[],
-  allSubcategories: any[]
+  selectedSubcategories: number[]
 ): number[] => {
   if (!selectedCategories.length || !selectedSubcategories.length) return [];
   
@@ -43,14 +42,6 @@ export const createUserWithSkill = createAsyncThunk<
 >(
   'users/createUserWithSkill',
   async (data, { getState, rejectWithValue }) => {
-    console.log('🎯 [THUNK] Received data:', {
-      email: data.email,
-      name: data.name,
-      dateOfBirth: data.dateOfBirth,
-      selectedCategories: data.selectedCategories,
-      selectedSubcategories: data.selectedSubcategories,
-      teachSkill: data.teachSkill
-    });
 
     const state = getState();
     const users = state.users.items;
@@ -80,24 +71,16 @@ export const createUserWithSkill = createAsyncThunk<
       return rejectWithValue('Этот email уже занят');
     }
 
-    // ✅ Преобразуем выбранные категории и подкатегории в skillInterests
-    const allSubcategories = state.categories.subcategories;
     const skillInterests = convertToSkillInterests(
       data.selectedCategories || [],
-      data.selectedSubcategories || [],
-      allSubcategories
+      data.selectedSubcategories || []
     );
 
-    // ✅ Создаём объект с интересами для передачи в authService
+    // Создаём объект с интересами для передачи в authService
     const userDataForAuth = {
       ...data,
       skillInterests,
     };
-
-    console.log('📤 [THUNK] Sending to authService:', {
-      dateOfBirth: userDataForAuth.dateOfBirth,
-      skillInterests: userDataForAuth.skillInterests
-    });
 
     const userDto = await authService.buildCreateUserDto(userDataForAuth);
 
@@ -106,13 +89,6 @@ export const createUserWithSkill = createAsyncThunk<
       id: userId,
       ...userDto,
     };
-
-    console.log('👤 [THUNK] New user created:', {
-      id: newUser.id,
-      name: newUser.name,
-      dateOfBirth: newUser.dateOfBirth,
-      skillInterests: newUser.skillInterests
-    });
 
     let imageUrls: string[] = [];
     const files = data.teachSkill?.images ?? [];
@@ -138,12 +114,6 @@ export const createUserWithSkill = createAsyncThunk<
       ...skillDto,
     };
 
-    console.log('💡 [THUNK] New skill created:', {
-      id: newSkill.id,
-      name: newSkill.name,
-      images: newSkill.images.length
-    });
-
     try {
       storage.setCurrentUser({
         id: newUser.id,
@@ -152,7 +122,8 @@ export const createUserWithSkill = createAsyncThunk<
         avatar: null,
       });
       storage.setToken(MOCK_TOKEN);
-    } catch (error) {
+    } catch {
+       // Игнорируем ошибки localStorage
     }
 
     return { user: newUser, skill: newSkill };

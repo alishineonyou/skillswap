@@ -121,7 +121,7 @@ export const Step1Account = ({
           success={!passwordError && !!password && isValidPassword(password)}
           helperText={
             passwordFocused && !passwordError           
-              ? `Пароль должен содержать не менее ${MIN_PASSWORD_LENGTH} знаков`
+              ? `Пароль должен содержать не менее ${MIN_PASSWORD_LENGTH} знаков`
               : !passwordError && password && isValidPassword(password)
                 ? 'Надёжный'
                 : undefined

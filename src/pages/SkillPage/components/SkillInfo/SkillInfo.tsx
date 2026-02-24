@@ -13,9 +13,10 @@ import style from './SkillInfo.module.css';
 type SkillInfoProps = {
   skillId: EntityId;
   onExchangeClick: () => void;
+  onIncomingClick?: () => void; // Добавляем обработчик для входящих заявок
 };
 
-export const SkillInfo = ({ skillId, onExchangeClick }: SkillInfoProps) => {
+export const SkillInfo = ({ skillId, onExchangeClick, onIncomingClick }: SkillInfoProps) => {
   const skillSelector = useMemo(() => selectSkillWithDetails(skillId), [skillId]);
   const skill = useAppSelector(skillSelector);
 
@@ -39,7 +40,7 @@ export const SkillInfo = ({ skillId, onExchangeClick }: SkillInfoProps) => {
 
           <ExchangeButton
             skillId={skillId}
-            onClick={onExchangeClick}
+            onClick={onIncomingClick || onExchangeClick}
           />
         </div>
 
