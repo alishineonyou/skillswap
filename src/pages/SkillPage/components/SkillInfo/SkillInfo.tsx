@@ -3,9 +3,10 @@ import { useMemo } from 'react';
 import type { EntityId } from '@/entities/base';
 import { useAppSelector } from '@/app/store/hooks';
 import { selectSkillWithDetails } from '@/features/skills/selectors';
-import { Button, Headline } from '@/shared/ui';
+import { Headline } from '@/shared/ui';
 import { ActionButtons } from '../ActionButtons/ActionButtons';
 import SkillGallery from '../SkillGallery';
+import { ExchangeButton } from '../ExchangeButton/ExchangeButton';
 
 import style from './SkillInfo.module.css';
 
@@ -36,14 +37,10 @@ export const SkillInfo = ({ skillId, onExchangeClick }: SkillInfoProps) => {
             <p className={style.description}>{skill.description}</p>
           </div>
 
-          <Button
-            variant="primary"
-            size="large"
-            className={style.exchangeButton}
+          <ExchangeButton
+            skillId={skillId}
             onClick={onExchangeClick}
-          >
-            Предложить обмен
-          </Button>
+          />
         </div>
 
         <div className={style.right}>

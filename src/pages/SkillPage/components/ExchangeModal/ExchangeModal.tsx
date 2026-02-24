@@ -1,18 +1,41 @@
 import { Modal } from '@/shared/ui/Modal/Modal';
 import NotificationIcon from '@/assets/notification.svg';
-import styles from './ExchangeModal.module.css'; // ← вернули
+import { useAppDispatch } from '@/app/store/hooks';
+
+import { createExchangeRequest } from '@/features/exchangeRequests/slice';
+import styles from './ExchangeModal.module.css';
 
 export type ExchangeModalProps = {
   isOpen: boolean;
   onClose: () => void;
-  onConfirm: () => void;
+
+  skillId: number;
+  fromUserId: number;
+  toUserId: number;
 };
 
 export const ExchangeModal = ({
   isOpen,
   onClose,
-  onConfirm,
+  skillId,
+  fromUserId,
+  toUserId,
 }: ExchangeModalProps) => {
+  const dispatch = useAppDispatch();
+
+  const handleConfirm = () => {
+    dispatch(
+      createExchangeRequest({
+        skillId,
+        fromUserId,
+        toUserId,
+        status: 'pending',
+      })
+    );
+
+    onClose();
+  };
+
   return (
     <Modal
       isOpen={isOpen}
@@ -24,10 +47,7 @@ export const ExchangeModal = ({
       buttonText="Готово"
       buttonVariant="primary"
       buttonFullWidth
-      onButtonClick={() => {
-        onConfirm();
-        onClose();
-      }}
+      onButtonClick={handleConfirm}
     />
   );
 };

@@ -5,7 +5,7 @@ import type { EntityId } from '@/entities/base';
 import { useAppSelector } from '@/app/store/hooks';
 
 import { selectSkillWithDetails, selectSimilarSkills } from '@/features/skills/selectors';
-import { selectIsAuthenticated } from '@/features/users/selectors';
+import { useAuth } from '@/features/auth';
 
 import { UserSidebar } from './components/UserSidebar';
 import { SkillInfo } from './components/SkillInfo';
@@ -15,59 +15,48 @@ import { ExchangeModal } from './components/ExchangeModal';
 import styles from './SkillPage.module.css';
 
 export const SkillPage = () => {
-   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []); 
-
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const location = useLocation();
 
+  const { user: authUser } = useAuth();
   const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const isAuthenticated = useAppSelector(selectIsAuthenticated);
 
   const skillId: EntityId | null = useMemo(() => {
     const num = Number(id);
     return id && !Number.isNaN(num) ? (num as EntityId) : null;
   }, [id]);
 
-  // 
   const skillSelector = useMemo(
     () => (skillId ? selectSkillWithDetails(skillId) : null),
     [skillId]
   );
-
   const similarSelector = useMemo(
-  () => (skillId ? selectSimilarSkills(skillId) : null),  // без limit
-  [skillId]
-);
-  // 
+    () => (skillId ? selectSimilarSkills(skillId) : null),
+    [skillId]
+  );
+
   const skill = useAppSelector(skillSelector ?? (() => null));
   const similarSkills = useAppSelector(similarSelector ?? (() => []));
 
-  if (skillId == null) {
-    return <div>Некорректный id</div>;
-  }
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
-  if (!skill) {
-    return <div>Навык не найден</div>;
-  }
+  if (skillId == null) return <div>Некорректный id</div>;
+  if (!skill) return <div>Навык не найден</div>;
 
-  const handleExchange = () => {
-    if (!isAuthenticated) {
+  const handleExchangeClick = () => {
+    if (!authUser) {
+      
       navigate('/login', { state: { from: location.pathname } });
       return;
     }
+
     setIsModalOpen(true);
   };
 
   const handleCloseModal = () => setIsModalOpen(false);
-
-  const handleConfirm = () => {
-    setIsModalOpen(false);
-    navigate('/');
-  };
 
   return (
     <div className={styles.page}>
@@ -77,7 +66,7 @@ export const SkillPage = () => {
         </aside>
 
         <main className={styles.main}>
-          <SkillInfo skillId={skillId} onExchangeClick={handleExchange} />
+          <SkillInfo skillId={skillId} onExchangeClick={handleExchangeClick} />
         </main>
       </section>
 
@@ -85,7 +74,15 @@ export const SkillPage = () => {
         <SimilarSkills skills={similarSkills} />
       </section>
 
-      <ExchangeModal isOpen={isModalOpen} onClose={handleCloseModal} onConfirm={handleConfirm} />
+      {authUser && (
+        <ExchangeModal
+          isOpen={isModalOpen}
+          onClose={handleCloseModal}
+          skillId={skillId}
+          fromUserId={authUser.id}
+          toUserId={skill.userId}
+        />
+      )}
     </div>
   );
 };
