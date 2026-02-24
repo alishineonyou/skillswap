@@ -3,19 +3,13 @@ import type { InputHTMLAttributes } from 'react';
 
 import styles from './checkbox.module.css';
 
-export type CheckboxVariant = 'category' | 'subcategory';
-
 export type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
-  variant?: CheckboxVariant;
   indeterminate?: boolean;
-  label?: string; 
 };
 
 export const Checkbox = ({
-  variant = 'subcategory',
   className,
   indeterminate = false,
-  label: _labelText, 
   children,
   ...props
 }: CheckboxProps) => {
@@ -27,40 +21,20 @@ export const Checkbox = ({
     }
   }, [indeterminate]);
 
-  const label = (
-    <label
-      className={`${styles.clickArea} ${className ?? ''}`.trim()}
-      data-variant={variant}
-      data-indeterminate={indeterminate || undefined}
-    >
-      <input
-        ref={inputRef}
-        type="checkbox"
-        className={styles.input}
-        {...props}
-      />
-      <span className={styles.box} aria-hidden="true">
-        <span className={styles.icon} />
+  return (
+    <label className={`${styles.root} ${className ?? ''}`.trim()}>
+      <span className={styles.clickArea}>
+        <input
+          ref={inputRef}
+          type="checkbox"
+          className={styles.input}
+          {...props}
+        />
+        <span className={styles.box} aria-hidden="true">
+          <span className={styles.icon} />
+        </span>
       </span>
+      {children && <span className={styles.content}>{children}</span>}
     </label>
   );
-
-  if (children != null) {
-    return (
-      <div className={styles.root}>
-        {label}
-        <span className={styles.content}>{children}</span>
-      </div>
-    );
-  }
-
-  return label;
-};
-
-export const CategoryCheckbox = (props: Omit<CheckboxProps, 'variant'>) => {
-  return <Checkbox variant="category" {...props} />;
-};
-
-export const SubcategoryCheckbox = (props: Omit<CheckboxProps, 'variant'>) => {
-  return <Checkbox variant="subcategory" {...props} />;
 };

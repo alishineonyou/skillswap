@@ -40,47 +40,45 @@ export const CategoryFilter = () => {
     }
   }, [selectedIds]);
 
-  // АВТОМАТИЧЕСКОЕ РАСКРЫТИЕ КАТЕГОРИЙ ПРИ ВЫБОРЕ ПОДКАТЕГОРИИ
-  useEffect(() => {
-    const categoriesWithSelection = new Set<number>();
-    
-    // Находим все категории, у которых есть выбранные подкатегории
-    selectedIds.forEach(id => {
-      const sub = subcategories.find(s => s.id === id);
-      if (sub) {
-        categoriesWithSelection.add(sub.categoryId);
-      }
-    });
-
-    // Раскрываем категории с выбранными подкатегориями
-    setExpandedCategoryIds(prev => {
-      const next = new Set(prev);
-      categoriesWithSelection.forEach(id => next.add(id));
-      return next;
-    });
-  }, [selectedIds, subcategories]);
-
-  // ЗАКРЫВАЕМ КАТЕГОРИИ, В КОТОРЫХ НИЧЕГО НЕ ВЫБРАНО
+  // УПРАВЛЕНИЕ РАСКРЫТИЕМ КАТЕГОРИЙ НА ОСНОВЕ ВЫБРАННЫХ ПОДКАТЕГОРИЙ
   useEffect(() => {
     // Находим все категории, у которых есть выбранные подкатегории
-    const categoriesWithSelection = new Set<number>();
+    const categoriesWithSelectedSubs = new Set<number>();
     
     selectedIds.forEach(id => {
       const sub = subcategories.find(s => s.id === id);
       if (sub) {
-        categoriesWithSelection.add(sub.categoryId);
+        categoriesWithSelectedSubs.add(sub.categoryId);
       }
     });
 
-    // Закрываем категории, в которых ничего не выбрано
+    // Обновляем раскрытые категории
     setExpandedCategoryIds(prev => {
       const next = new Set(prev);
-      // Удаляем все категории, которых нет в categoriesWithSelection
+      
+      // Добавляем все категории с выбранными подкатегориями
+      categoriesWithSelectedSubs.forEach(id => {
+        next.add(id);
+      });
+      
+      // Удаляем категории, в которых нет выбранных подкатегорий
+      const toDelete: number[] = [];
       for (const catId of next) {
-        if (!categoriesWithSelection.has(catId)) {
-          next.delete(catId);
+        // Проверяем, есть ли у этой категории выбранные подкатегории
+        const hasSelectedSub = selectedIds.some(id => {
+          const sub = subcategories.find(s => s.id === id);
+          return sub?.categoryId === catId;
+        });
+        
+        // Если нет выбранных подкатегорий - помечаем на удаление
+        if (!hasSelectedSub) {
+          toDelete.push(catId);
         }
       }
+      
+      // Удаляем все помеченные категории
+      toDelete.forEach(id => next.delete(id));
+      
       return next;
     });
   }, [selectedIds, subcategories]);
@@ -133,6 +131,20 @@ export const CategoryFilter = () => {
     dispatch(toggleSubcategorySelection(subcategoryId));
   };
 
+  const toggleExpand = (categoryId: number, e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    
+    setExpandedCategoryIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(categoryId)) {
+        next.delete(categoryId);
+      } else {
+        next.add(categoryId);
+      }
+      return next;
+    });
+  };
+
   const renderCategoryRow = (category: Category) => {
     const categorySubs = subcategoriesByCategory.get(category.id) || [];
     const hasSubcategories = categorySubs.length > 0;
@@ -148,16 +160,17 @@ export const CategoryFilter = () => {
       !allSubsSelected;
     const isExpanded = expandedCategoryIds.has(category.id);
 
-    const toggleExpand = () => {
-      setExpandedCategoryIds((prev) => {
-        const next = new Set(prev);
-        if (next.has(category.id)) {
-          next.delete(category.id);
-        } else {
-          next.add(category.id);
-        }
-        return next;
-      });
+    // Функция для определения класса чекбокса
+    const getCheckboxClassName = () => {
+      let className = styles.categoryCheckbox;
+      
+      if (isIndeterminate) {
+        className += ` ${styles.categoryIndeterminate}`;
+      } else if (isExpanded && !isCategoryChecked) {
+        className += ` ${styles.categoryOpen}`;
+      }
+      
+      return className;
     };
 
     return (
@@ -173,31 +186,32 @@ export const CategoryFilter = () => {
             aria-hidden="true"
           />
         )}
+        
+        {/* Чекбокс категории с динамическим классом */}
         <Checkbox
-          className={
-            isIndeterminate ? styles.categoryCheckbox : undefined
-          }
-          variant="category"
+          className={getCheckboxClassName()}
           name={`category-${category.id}`}
           value={String(category.id)}
           checked={isCategoryChecked}
           indeterminate={isIndeterminate}
           onChange={() => handleCategoryToggle(category.id)}
-        >
-          <span
-            onClick={toggleExpand}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                toggleExpand();
-              }
-            }}
+        />
+
+        {/* Текст категории - отдельный кликабельный элемент для раскрытия */}
+        {hasSubcategories ? (
+          <button
+            type="button"
+            className={styles.categoryNameButton}
+            onClick={(e) => toggleExpand(category.id, e)}
           >
             {category.name}
+          </button>
+        ) : (
+          <span className={styles.categoryNameText}>
+            {category.name}
           </span>
-        </Checkbox>
+        )}
+
         {hasSubcategories && (
           <div
             className={`${styles.subcategoriesWrapper} ${isExpanded ? styles.expanded : ''}`}
@@ -207,7 +221,6 @@ export const CategoryFilter = () => {
                 {categorySubs.map((sub) => (
                   <Checkbox
                     key={sub.id}
-                    variant="subcategory"
                     name={`subcategory-${sub.id}`}
                     value={String(sub.id)}
                     checked={selectedIds.includes(sub.id)}
@@ -224,13 +237,42 @@ export const CategoryFilter = () => {
     );
   };
 
+  // Функция для обработки изменений в CheckboxGroup
+  const handleGroupChange = (values: string[]) => {
+    const numberValues = values.map(Number);
+    
+    const prevSet = new Set(effectiveSelectedIds);
+    const newSet = new Set(numberValues);
+    
+    const removed = effectiveSelectedIds.filter(id => !newSet.has(id));
+    const added = numberValues.filter(id => !prevSet.has(id));
+    
+    added.forEach(id => {
+      const isCategory = categories.some(c => c.id === id);
+      if (isCategory) {
+        handleCategoryToggle(id);
+      } else {
+        handleSubcategoryToggle(id);
+      }
+    });
+    
+    removed.forEach(id => {
+      const isCategory = categories.some(c => c.id === id);
+      if (isCategory) {
+        handleCategoryToggle(id);
+      } else {
+        handleSubcategoryToggle(id);
+      }
+    });
+  };
+
   return (
     <div>
       <CheckboxGroup
         name="categories"
         label="Навыки"
         value={effectiveSelectedIds.map(String)}
-        onChange={() => {}}
+        onChange={handleGroupChange}
         orientation="vertical"
       >
         {initialCategories.map(renderCategoryRow)}

@@ -18,7 +18,7 @@
 
 /* Зеленая ссылка (фильтры, действия) */
 .primary {
-  color: var(--color-input-caret);
+  color: var(--color-link-button);
 }
 
 /* Обычная навигация */

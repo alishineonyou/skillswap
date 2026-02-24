@@ -58,7 +58,7 @@
   font-family: var(--font-family-body, 'Roboto');
   font-size: var(--font-size-sm, 16px);
   color: var(--text-color, #253017);
-  caret-color: var(--color-input-caret, #508826);
+  caret-color: var(--color-link-button, #508826);
   outline: none;
   background: transparent;
   border: none;
@@ -128,7 +128,7 @@
 }
 
 .helperSuccess {
-  color: var(--color-input-caret);
+  color: var(--color-link-button);
 }
 
 .inputIcon {

@@ -4,8 +4,8 @@
     right: 0;
     margin-top: 20px;
     background-color: var(--base-color, #fff);
-    border: 1px solid #B2B9A9;
-    border-radius: 12px;
+    border: 1px solid var(--color-toggle, #B2B9A9) ;
+    border-radius: var(--border-modal-radius, 12px);
     z-index: 1000;
     animation: _fadeIn_1vjbt_1 0.2s ease;
     overflow: hidden;

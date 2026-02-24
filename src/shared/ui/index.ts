@@ -1,5 +1,5 @@
 export { Button } from './Button/index';
-export { Checkbox, CategoryCheckbox, SubcategoryCheckbox } from './Checkbox/index';
+export { Checkbox } from './Checkbox/index';
 export { Logo } from './Logo/index';
 export { Input } from './Input/index';
 export { Tag } from './Tag/index';

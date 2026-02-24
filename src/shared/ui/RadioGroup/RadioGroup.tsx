@@ -8,6 +8,7 @@ type RadioChildProps = {
   name?: string;
   checked?: boolean;
   onChange?: (value: string, event: ChangeEvent<HTMLInputElement>) => void;
+  disabled?: boolean;
   children?: ReactNode;
 };
 
@@ -20,6 +21,7 @@ type RadioGroupBaseProps = {
   children?: ReactNode;
   orientation?: 'vertical' | 'horizontal';
   required?: boolean;
+  disabled?: boolean;
 };
 
 export type RadioGroupProps =
@@ -40,6 +42,7 @@ export const RadioGroup = ({
   children,
   orientation = 'vertical',
   required = false,
+  disabled = false,
 }: RadioGroupProps) => {
   const [internalValue, setInternalValue] = useState(defaultValue ?? '');
   const errorId = useId();
@@ -48,6 +51,8 @@ export const RadioGroup = ({
   const selectedValue = isControlled ? valueProp : internalValue;
 
   const handleChange = (childValue: string, event: ChangeEvent<HTMLInputElement>) => {
+    if (disabled) return; // Не даем изменять если группа отключена
+    
     if (!isControlled) setInternalValue(childValue);
     onChange?.(childValue, event);
   };
@@ -70,6 +75,7 @@ export const RadioGroup = ({
     return cloneElement(element, {
       name,
       checked: selectedValue === childValue,
+      disabled: disabled || element.props.disabled, // Наследуем disabled от группы
       onChange: (_value: string, event: ChangeEvent<HTMLInputElement>) =>
         handleChange(childValue, event),
     });
@@ -84,18 +90,21 @@ export const RadioGroup = ({
       aria-required={required}
       aria-invalid={!!error}
       aria-describedby={error ? errorId : undefined}
+      disabled={disabled} // HTML-атрибут для fieldset
     >
       {label && (
         <legend className={styles.legend}>
           {label}
-          {required && <span className={styles.required}> *</span>}
+          {required && <span className={styles.required}>*</span>}
         </legend>
       )}
 
-      <div className={styles.options}>{childrenWithProps}</div>
+      <div className={styles.options}>
+        {childrenWithProps}
+      </div>
 
       {error && (
-        <span id={errorId} className={styles.error}>
+        <span id={errorId} className={styles.error} role="alert">
           {error}
         </span>
       )}

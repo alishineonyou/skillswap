@@ -41,7 +41,7 @@ export const useAvatar = ({
         size,
         radius: 50,
         skinColor: ['f2d3b1', 'ecad80'],
-        backgroundColor: ['ffdfbf', 'b6e3f4'],
+        backgroundColor: ['DEEBC5', 'EBE5C5'],
       };
 
       // Добавляем настройки в зависимости от пола

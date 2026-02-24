@@ -1,62 +1,47 @@
-import { useId } from 'react';
-
+import { InputHTMLAttributes, forwardRef } from 'react';
 import styles from './Radio.module.css';
 
-export interface RadioProps {
-  name?: string;
-  value: string;
-  checked?: boolean;
-  defaultChecked?: boolean;
-  onChange?: (value: string, event: React.ChangeEvent<HTMLInputElement>) => void;
-  label?: string;
+export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
+  /** Содержимое (текст рядом с радио) */
+  children?: React.ReactNode;
+  /** Дополнительное описание */
   description?: string;
+  /** Отключен ли радио */
+  disabled?: boolean;
+  /** Класс для обертки */
   className?: string;
-  id?: string;
+  /** Показывать ли ошибку */
+  error?: boolean;
 }
 
-export const Radio = ({
-  name,
-  value,
-  checked,
-  defaultChecked,
-  onChange,
-  label,
+export const Radio = forwardRef<HTMLInputElement, RadioProps>(({
+  children,
   description,
+  disabled = false,
   className,
-  id: idProp,
-}: RadioProps) => {
-  const generatedId = useId();
-  const id = idProp ?? generatedId;
-
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    onChange?.(value, event);
-  };
+  error = false,
+  id,
+  ...props
+}, ref) => {
+  const radioId = id || `radio-${Math.random().toString(36).substr(2, 9)}`;
 
   return (
-    <div className={`${styles.root} ${className ?? ''}`.trim()}>
-      <label className={styles.clickArea} htmlFor={id}>
+    <div className={`${styles.root} ${disabled ? styles.disabled : ''} ${className || ''}`.trim()}>
+      <label htmlFor={radioId} className={styles.label}>
         <input
+          ref={ref}
           type="radio"
-          id={id}
-          name={name}
-          value={value}
-          checked={checked}
-          defaultChecked={defaultChecked}
-          onChange={handleChange}
-          className={styles.input}
-          aria-label={label ?? value}
-          aria-describedby={description ? `${id}-description` : undefined}
+          id={radioId}
+          className={`${styles.input} ${error ? styles.error : ''}`.trim()}
+          disabled={disabled}
+          {...props}
         />
-        <span className={styles.indicator} aria-hidden="true" />
+        <span className={styles.radio} aria-hidden="true" />
+        {children && <span className={styles.content}>{children}</span>}
       </label>
-      <span className={styles.content}>
-        {(label ?? value) && <span className={styles.labelText}>{label ?? value}</span>}
-        {description && (
-          <span id={`${id}-description`} className={styles.description}>
-            {description}
-          </span>
-        )}
-      </span>
+      {description && <p className={styles.description}>{description}</p>}
     </div>
   );
-};
+});
+
+Radio.displayName = 'Radio';

@@ -34,7 +34,7 @@
   width: 100% !important;
   height: 100% !important;
   max-height: none !important;
-  border-radius: 12px;
+  border-radius: var(--border-modal-radius, 12px);
 }
 
 .customGallery :global(.image-gallery-slide) {
@@ -72,7 +72,7 @@
   height: 2rem;
   padding: 0;
   cursor: pointer;
-  background-color: var(--color-button-muted, #E4E8DF);
+  background-color: var(--color-disabled, #E4E8DF);
   border: none;
   border-radius: 50%;
   transform: translateY(-50%);

@@ -72,11 +72,8 @@
   flex-direction: column;
   width: 100%;
   background: var(--base-color);
-  border-radius: 12px;
-}
-
-.formContainer > :not(:first-child, :nth-child(2)) {
-  margin-top: 16px;
+  border-radius: var(--border-modal-radius, 12px);
+  gap: 16px;
 }
 
 .row {
@@ -106,8 +103,8 @@
 /* Кнопки */
 .buttons {
   display: flex;
-  gap: 1rem;
-  margin-top: 0.5rem;
+  gap: 20px;
+  margin-top: 16px;
 }
 
 /* Правая колонка */
@@ -117,8 +114,8 @@
   align-items: center;
   justify-content: center;
   width: 556px;
-  background: var(--base-color);
-  border-radius: 12px;
+  background: var(--base-color, #fff);
+  border-radius: var(--border-modal-radius, 12px);
 }
 
 /* Белая карточка справа */

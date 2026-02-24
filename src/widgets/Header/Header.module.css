@@ -20,14 +20,14 @@
 
 .nav {
   display: flex;
-  gap: 32px;
+  gap: 34px;
   align-items: center;
   justify-content: space-between;
 }
 
 .navList {
   display: flex;
-  gap: 32px; /* По макету 24px */
+  gap: 26px;
   align-items: center;
   padding: 0;
   margin: 0;

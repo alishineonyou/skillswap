@@ -24,12 +24,12 @@
   cursor: pointer;
   background: var(--base-color);
   border: 1px solid var(--color-input-border);
-  border-radius: 12px;
+  border-radius: var(--border-modal-radius, 12px);
 }
 
 .input:focus-visible {
   outline: none;
-  border-color: var(--color-input-caret);
+  border-color: var(--color-link-button);
   box-shadow: 0 0 0 2px rgb(80 136 38 / 15%);
 }
 
@@ -58,7 +58,7 @@
   width: 280px;
   background: var(--base-color);
   border: 1px solid var(--color-input-border);
-  border-radius: 12px;
+  border-radius: var(--border-modal-radius, 12px);
 }
 
 .header {
@@ -108,7 +108,7 @@
   overflow-y: auto;
   background: var(--base-color);
   border: 1px solid var(--color-input-border);
-  border-radius: 12px;
+  border-radius: var(--border-modal-radius, 12px);
 }
 
 .popupItem {
@@ -123,12 +123,12 @@
 }
 
 .popupItem:hover {
-  background: var(--color-button-muted);
+  background: var(--color-disabled);
 }
 
 .popupItem:focus-visible {
   outline: none;
-  background: var(--color-button-muted);
+  background: var(--color-disabled);
 }
 
 .weekRow {
@@ -142,7 +142,7 @@
   padding: 4px 0;
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-regular);
-  color: var(--color-input-caret);
+  color: var(--color-link-button);
   text-align: center;
   letter-spacing: 0.02em;
 }
@@ -170,7 +170,7 @@
 }
 
 .day:hover:not(:disabled) {
-  background: var(--color-button-muted);
+  background: var(--color-disabled);
 }
 
 .inside {
@@ -198,7 +198,7 @@
   height: 48px;
   font-size: var(--font-size-sm);
   cursor: pointer;
-  border-radius: 12px;
+  border-radius: var(--border-modal-radius, 12px);
 }
 
 .cancelBtn {
