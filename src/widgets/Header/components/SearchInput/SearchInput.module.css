@@ -1,6 +1,7 @@
 .searchInput {
   border: none;
   box-shadow: none;
+  padding: 12px 12px;
 }
 
 .searchInput input {
