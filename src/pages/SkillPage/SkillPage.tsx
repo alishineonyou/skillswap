@@ -6,6 +6,7 @@ import { useAppSelector } from '@/app/store/hooks';
 
 import { selectSkillWithDetails, selectSimilarSkills } from '@/features/skills/selectors';
 import { useAuth } from '@/features/auth';
+import { selectAllExchangeRequests } from '@/features/exchangeRequests/selectors';
 
 import { UserSidebar } from './components/UserSidebar';
 import { SkillInfo } from './components/SkillInfo';
@@ -21,6 +22,8 @@ export const SkillPage = () => {
 
   const { user: authUser } = useAuth();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalMode, setModalMode] = useState<'create' | 'incoming'>('create');
+  const [offeredSkillId, setOfferedSkillId] = useState<number | undefined>();
 
   const skillId: EntityId | null = useMemo(() => {
     const num = Number(id);
@@ -39,6 +42,31 @@ export const SkillPage = () => {
   const skill = useAppSelector(skillSelector ?? (() => null));
   const similarSkills = useAppSelector(similarSelector ?? (() => []));
 
+  // Все заявки
+  const allRequests = useAppSelector(selectAllExchangeRequests);
+  
+  console.log('SkillPage - allRequests:', allRequests);
+  console.log('SkillPage - authUser:', authUser);
+  console.log('SkillPage - skillId:', skillId);
+  console.log('SkillPage - skill owner:', skill?.userId);
+
+  // Проверяем, есть ли входящая заявка для текущего пользователя на этот навык
+  const incomingRequest = authUser && skillId ? allRequests.find(
+    req => req.toUserId === authUser.id && req.skillId === skillId && req.status === 'pending'
+  ) : null;
+
+  // Находим навык пользователя, который предложил обмен
+  const proposerSkill = useMemo(() => {
+    if (!incomingRequest) return null;
+    // Здесь нужно получить навык пользователя fromUserId
+    // Пока просто вернем первый попавшийся навык этого пользователя
+    // В реальном приложении нужно будет получать из store
+    return incomingRequest.fromUserId;
+  }, [incomingRequest]);
+
+  console.log('SkillPage - incomingRequest:', incomingRequest);
+  console.log('SkillPage - proposerSkill:', proposerSkill);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -48,11 +76,22 @@ export const SkillPage = () => {
 
   const handleExchangeClick = () => {
     if (!authUser) {
-      
       navigate('/login', { state: { from: location.pathname } });
       return;
     }
 
+    setModalMode('create');
+    setIsModalOpen(true);
+  };
+
+  const handleIncomingClick = () => {
+    if (!authUser || !incomingRequest) return;
+    
+    // Для входящей заявки передаем ID навыка, который предложили
+    // Это навык пользователя fromUserId
+    // Пока используем fromUserId как временное решение
+    setOfferedSkillId(incomingRequest.fromUserId);
+    setModalMode('incoming');
     setIsModalOpen(true);
   };
 
@@ -66,7 +105,11 @@ export const SkillPage = () => {
         </aside>
 
         <main className={styles.main}>
-          <SkillInfo skillId={skillId} onExchangeClick={handleExchangeClick} />
+          <SkillInfo 
+            skillId={skillId} 
+            onExchangeClick={handleExchangeClick}
+            onIncomingClick={incomingRequest ? handleIncomingClick : undefined}
+          />
         </main>
       </section>
 
@@ -81,6 +124,8 @@ export const SkillPage = () => {
           skillId={skillId}
           fromUserId={authUser.id}
           toUserId={skill.userId}
+          mode={modalMode}
+          offeredSkillId={offeredSkillId}
         />
       )}
     </div>

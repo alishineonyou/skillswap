@@ -181,7 +181,6 @@
 .optionSelected {
   color: #508826;
   font-weight: 500;
-  background-color: #f0f7e7;
 }
 
 .noResults {
@@ -196,4 +195,6 @@
   line-height: 16px;
   color: #BF3920;
 }
+
+
 

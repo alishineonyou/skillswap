@@ -103,8 +103,6 @@ export const ProfileForm = ({
         <DatePicker
           className={[styles.rowField, styles.dateField].join(' ')}
           inputClassName={styles.rowField}
-          labelClassName={styles.dateFieldLabel}
-          inputTextClassName={styles.compactFieldValue}
           label="Дата рождения"
           value={data.dateOfBirth}
           onChange={(value) => onChange({ dateOfBirth: value })}
@@ -136,7 +134,6 @@ export const ProfileForm = ({
               value: String(c.id),
               label: c.name,
             }))}
-            placeholder="Не указан"
             minSearchLength={1}
             maxResults={50}
           />
