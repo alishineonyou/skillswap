@@ -232,3 +232,11 @@ export const selectFavoriteSkills = createSelector(
     return skills.filter(skill => skill.likes.includes(currentUser.id));
   }
 );
+
+// 
+export const selectSkillsByUserId = createSelector(
+  [selectSkills, (_state: RootState, userId: EntityId) => userId],
+  (skills, userId): Skill[] => {
+    return skills.filter(skill => skill.userId === userId);
+  }
+);

@@ -1,4 +1,5 @@
 import { useEffect, forwardRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAppSelector, useAppDispatch } from '@/app/store/hooks';
 import {
   selectUnreadNotifications,
@@ -13,6 +14,7 @@ import type { Notification } from '@/features/notifications/types';
 import { Button } from '@/shared/ui/Button';
 import bulbIcon from '@/assets/bulb.svg';
 import styles from './NotificationModal.module.css';
+import { storage } from '@/shared/lib/storage';
 
 export interface NotificationModalSectionOptions {
   title: string;
@@ -32,8 +34,21 @@ export interface NotificationModalProps {
 export const NotificationModal = forwardRef<HTMLDivElement, NotificationModalProps>(
   function NotificationModal({ isOpen, onClose }, ref) {
     const dispatch = useAppDispatch();
-    const unread = useAppSelector(selectUnreadNotifications);
-    const read = useAppSelector(selectReadNotifications);
+    const navigate = useNavigate();
+    
+    const currentUser = storage.getCurrentUser();
+    const currentUserId = currentUser?.id;
+
+    const allUnread = useAppSelector(selectUnreadNotifications);
+    const allRead = useAppSelector(selectReadNotifications);
+    
+    const unread = currentUserId 
+      ? allUnread.filter(n => n.userId === currentUserId)
+      : [];
+      
+    const read = currentUserId
+      ? allRead.filter(n => n.userId === currentUserId)
+      : [];
 
     useEffect(() => {
       const handleEscape = (e: KeyboardEvent) => {
@@ -53,8 +68,25 @@ export const NotificationModal = forwardRef<HTMLDivElement, NotificationModalPro
       dispatch(clearRead());
     };
 
-    const handleGoClick = () => {
-      // заглушка
+    const handleGoClick = (notification: Notification) => {
+      // Простая логика:
+      // - Если это уведомление для получателя (текст начинается с имени)
+      //   то переходим на targetSkillId (навык отправителя)
+      // - Если это уведомление для отправителя (текст начинается с "Вы")
+      //   то переходим на skillId (навык получателя)
+      
+      if (notification.message.startsWith('Вы')) {
+        // Это уведомление для отправителя - переходим на навык получателя
+        navigate(`/skill/${notification.skillId}`);
+      } else {
+        // Это уведомление для получателя - переходим на навык отправителя
+        if (notification.targetSkillId) {
+          navigate(`/skill/${notification.targetSkillId}`);
+        } else {
+          navigate(`/skill/${notification.skillId}`);
+        }
+      }
+      onClose();
     };
 
     function renderNotificationItem(n: Notification, showGoButton: boolean) {
@@ -82,7 +114,7 @@ export const NotificationModal = forwardRef<HTMLDivElement, NotificationModalPro
               type="button"
               variant="secondary"
               className={styles.goBtn}
-              onClick={handleGoClick}
+              onClick={() => handleGoClick(n)}
             >
               Перейти
             </Button>

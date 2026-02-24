@@ -7,6 +7,8 @@ import { useAppSelector } from '@/app/store/hooks';
 import { selectSkillWithDetails, selectSimilarSkills } from '@/features/skills/selectors';
 import { useAuth } from '@/features/auth';
 import { selectAllExchangeRequests } from '@/features/exchangeRequests/selectors';
+import { selectUserById } from '@/features/users/slice';
+import { selectSkillsByUserId } from '@/features/skills/selectors'; 
 
 import { UserSidebar } from './components/UserSidebar';
 import { SkillInfo } from './components/SkillInfo';
@@ -42,6 +44,21 @@ export const SkillPage = () => {
   const skill = useAppSelector(skillSelector ?? (() => null));
   const similarSkills = useAppSelector(similarSelector ?? (() => []));
 
+  // Получаем данные пользователей для уведомлений
+  const fromUser = useAppSelector((state) => 
+    authUser ? selectUserById(state, authUser.id) : null
+  );
+  
+  const toUser = useAppSelector((state) => 
+    skill?.userId ? selectUserById(state, skill.userId) : null
+  );
+
+  // Получаем первый навык отправителя (для proposerSkillId)
+  const proposerSkills = useAppSelector((state) => 
+    authUser ? selectSkillsByUserId(state, authUser.id) : []
+  );
+  const proposerSkillId = proposerSkills[0]?.id;
+
   // Все заявки
   const allRequests = useAppSelector(selectAllExchangeRequests);
   
@@ -49,6 +66,7 @@ export const SkillPage = () => {
   console.log('SkillPage - authUser:', authUser);
   console.log('SkillPage - skillId:', skillId);
   console.log('SkillPage - skill owner:', skill?.userId);
+  console.log('SkillPage - proposerSkillId:', proposerSkillId);
 
   // Проверяем, есть ли входящая заявка для текущего пользователя на этот навык
   const incomingRequest = authUser && skillId ? allRequests.find(
@@ -60,7 +78,6 @@ export const SkillPage = () => {
     if (!incomingRequest) return null;
     // Здесь нужно получить навык пользователя fromUserId
     // Пока просто вернем первый попавшийся навык этого пользователя
-    // В реальном приложении нужно будет получать из store
     return incomingRequest.fromUserId;
   }, [incomingRequest]);
 
@@ -88,8 +105,6 @@ export const SkillPage = () => {
     if (!authUser || !incomingRequest) return;
     
     // Для входящей заявки передаем ID навыка, который предложили
-    // Это навык пользователя fromUserId
-    // Пока используем fromUserId как временное решение
     setOfferedSkillId(incomingRequest.fromUserId);
     setModalMode('incoming');
     setIsModalOpen(true);
@@ -117,7 +132,7 @@ export const SkillPage = () => {
         <SimilarSkills skills={similarSkills} />
       </section>
 
-      {authUser && (
+      {authUser && skill && (
         <ExchangeModal
           isOpen={isModalOpen}
           onClose={handleCloseModal}
@@ -126,6 +141,10 @@ export const SkillPage = () => {
           toUserId={skill.userId}
           mode={modalMode}
           offeredSkillId={offeredSkillId}
+          fromUserName={fromUser?.name}
+          toUserName={toUser?.name}
+          skillName={skill.name}
+          proposerSkillId={proposerSkillId}
         />
       )}
     </div>
