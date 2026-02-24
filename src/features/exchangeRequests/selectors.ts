@@ -20,15 +20,18 @@ export const selectUserExchangeRequests = (userId: EntityId) =>
     )
   );
 
-// Проверка: отправил ли пользователь заявку на конкретный навык
-export const selectExchangeRequestBySkill = (userId: EntityId, skillId: EntityId) =>
-  createSelector(selectAllExchangeRequests, (items) =>
-    items.find(
-      (req) =>
-        req.fromUserId === userId &&
-        req.skillId === skillId
+export const selectExchangeRequestBySkill = (
+  userId: EntityId | null,
+  skillId: EntityId | null
+) => (state: RootState) => {
+  if (!userId || !skillId) return null;
+
+  return (
+    state.exchangeRequests.items.find(
+      (req) => req.fromUserId === userId && req.skillId === skillId
     ) ?? null
   );
+};
 
 // Все заявки со статусом pending
 export const selectPendingExchangeRequests = createSelector(

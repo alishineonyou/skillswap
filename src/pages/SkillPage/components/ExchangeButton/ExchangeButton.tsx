@@ -1,8 +1,7 @@
 import { useAppSelector } from '@/app/store/hooks';
 import { useAuth } from '@/features/auth';
-import {
-  selectExchangeRequestBySkill,
-} from '@/features/exchangeRequests/selectors';
+import { selectExchangeRequestBySkill } from '@/features/exchangeRequests/selectors';
+import { selectSkillById } from '@/features/skills/selectors';
 
 import { Button } from '@/shared/ui/Button';
 import ClockIcon from '@/assets/clock.svg';
@@ -18,13 +17,31 @@ export const ExchangeButton = ({ skillId, onClick }: Props) => {
   const { user: authUser } = useAuth();
   const currentUserId = authUser?.id ?? null;
 
+  const skill = useAppSelector(selectSkillById(skillId));
+  const ownerId = skill?.userId ?? null;
+
+  // Нельзя предложить обмен самому себе
+  const isOwnSkill = currentUserId !== null && ownerId === currentUserId;
+
   const hasRequest = useAppSelector(
-    currentUserId
-      ? selectExchangeRequestBySkill(currentUserId, skillId)
-      : () => null
+    selectExchangeRequestBySkill(currentUserId, skillId)
   );
 
   const isRequested = Boolean(hasRequest);
+
+  if (isOwnSkill) {
+    return (
+      <Button
+        variant="secondary"
+        size="large"
+        fullWidth
+        disabled
+        className={styles.exchangeButton}
+      >
+        Это ваш навык
+      </Button>
+    );
+  }
 
   if (isRequested) {
     return (
@@ -32,6 +49,7 @@ export const ExchangeButton = ({ skillId, onClick }: Props) => {
         variant="secondary"
         size="large"
         fullWidth
+        disabled
         className={`${styles.exchangeButton} ${styles.requested}`}
         startIcon={<img src={ClockIcon} className={styles.clockIcon} alt="" />}
       >
