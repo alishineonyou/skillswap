@@ -71,12 +71,9 @@ export const createUserWithSkill = createAsyncThunk<
       return rejectWithValue('Этот email уже занят');
     }
 
-    // Преобразуем выбранные категории и подкатегории в skillInterests
-    const allSubcategories = state.categories.subcategories;
     const skillInterests = convertToSkillInterests(
       data.selectedCategories || [],
-      data.selectedSubcategories || [],
-      allSubcategories
+      data.selectedSubcategories || []
     );
 
     // Создаём объект с интересами для передачи в authService
