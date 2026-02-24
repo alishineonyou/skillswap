@@ -22,7 +22,7 @@
     "dateOfBirth": "1998-02-06",
     "gender": "female",
     "registrationDate": "2025-02-18",
-    "skillInterests": [36, 37, 40],
+    "skillInterests": [35, 37, 40],
     "passwordHash": "$2b$10$kD3QLL4tdOvEgtDu2SfDYO6zi4HSG5oNtr7uKyTCE4111SmES8Kw2"
   },
   {
@@ -74,7 +74,7 @@
     "dateOfBirth": "2000-02-06",
     "gender": "male",
     "registrationDate": "2025-05-20",
-    "skillInterests": [22, 51, 36],
+    "skillInterests": [22, 50, 36],
     "passwordHash": "$2b$10$epL8V4rwvmkNpGx694WBMu8gmKey2oCnlXFdvq5VzjtWwSMoDakwC"
   },
   {
@@ -165,14 +165,14 @@
     "dateOfBirth": "1990-03-22",
     "gender": "female",
     "registrationDate": "2025-03-17",
-    "skillInterests": [22, 57, 55],
+    "skillInterests": [22, 50, 55],
     "passwordHash": "$2b$10$3JKCQdLxKngL7cd7wjDDvO0XXmddc2QKomXD6E/dkByBuGHoavCiu"
   },
   {
     "id": 14,
     "name": "Алексей",
     "email": "alexey.efimov@gmail.com",
-    "avatarSeed": "avatar-alexeyefimov-0n1o2p",
+    "avatarSeed": "avatar-alexeyefimov-0n9k2p",
     "about": "Инженер-строитель, который устал от типовых решений. Сейчас проектирую и строю небольшие архитектурные объекты из дерева. Готов поделиться знаниями о материалах, технологиях и о том, как построить дом своей мечты без лишних затрат.",
     "cityId": 44,
     "dateOfBirth": "1985-11-30",
@@ -217,7 +217,7 @@
     "dateOfBirth": "1991-12-03",
     "gender": "female",
     "registrationDate": "2025-07-14",
-    "skillInterests": [36, 37, 40],
+    "skillInterests": [35, 37, 40],
     "passwordHash": "$2b$10$iIVcGq2VlwD0u5jAROdQPO6f78KTF0UF3BpsNoQTgbubi0XoHXcde"
   },
   {
@@ -230,7 +230,7 @@
     "dateOfBirth": "1982-04-25",
     "gender": "male",
     "registrationDate": "2025-08-08",
-    "skillInterests": [101, 23, 106],
+    "skillInterests": [17, 23, 106],
     "passwordHash": "$2b$10$iQD1W9ooevE9NSzvnKjpBe8c7P5lOEpQUS3y5v4QlEIFad37MBPZe"
   },
   {
@@ -243,7 +243,7 @@
     "dateOfBirth": "1975-06-17",
     "gender": "female",
     "registrationDate": "2025-09-19",
-    "skillInterests": [18, 21, 29],
+    "skillInterests": [18, 35, 29],
     "passwordHash": "$2b$10$pV7YU.XWJ4RrbIyxo.Y5bOLA4pxOsHg4/XhHcGcad.hQC.XF8RhRO"
   },
   {
@@ -256,7 +256,7 @@
     "dateOfBirth": "1989-10-08",
     "gender": "male",
     "registrationDate": "2025-10-25",
-    "skillInterests": [18, 21, 36],
+    "skillInterests": [45, 21, 36],
     "passwordHash": "$2b$10$4Pk5fL4vsmbGWb5XRGG0j.RyhYtZ18DRJu81LGLEnWHiSm7x/X9s2"
   },
   {
@@ -282,7 +282,7 @@
     "dateOfBirth": "1972-12-01",
     "gender": "male",
     "registrationDate": "2025-12-01",
-    "skillInterests": [12, 26, 57],
+    "skillInterests": [20, 26, 57],
     "passwordHash": "$2b$10$t/lvDJTIywz/24HFhBGGx.uJPMEyfoxLksXVQu9o9u7ouXsNNn70q"
   },
   {
@@ -321,7 +321,7 @@
     "dateOfBirth": "1987-09-18",
     "gender": "female",
     "registrationDate": "2026-01-15",
-    "skillInterests": [36, 37, 51],
+    "skillInterests": [20, 37, 51],
     "passwordHash": "$2b$10$PDSGuT48xcBhpNkF3oMkK.rFMeJe/HuVrT3P6i11B9MJ3L8vv25JW"
   },
   {
@@ -347,7 +347,7 @@
     "dateOfBirth": "1993-04-03",
     "gender": "female",
     "registrationDate": "2025-09-12",
-    "skillInterests": [36, 37, 40],
+    "skillInterests": [36, 12, 40],
     "passwordHash": "$2b$10$ylUbrKbH3qb7ScVMMlxFle8effO1RwQd0u5Vv8KwD6UApcI9Xxtt6"
   },
   {
@@ -373,7 +373,7 @@
     "dateOfBirth": "1990-12-27",
     "gender": "female",
     "registrationDate": "2025-10-18",
-    "skillInterests": [36, 25, 51],
+    "skillInterests": [36, 20, 51],
     "passwordHash": "$2b$10$bUJWATT4kkJDUFvKkBTc8uueNRgEzYTPUNZPjf5kJddICDSTiVUJa"
   },
   {
@@ -399,7 +399,7 @@
     "dateOfBirth": "1986-06-06",
     "gender": "female",
     "registrationDate": "2025-12-09",
-    "skillInterests": [36, 37, 40],
+    "skillInterests": [25, 37, 40],
     "passwordHash": "$2b$10$j9NLgu/qqRp4sgKcPNyqsOJRWqtsNug5L6Mowj6jgkjGb1C9cW0yu"
   },
   {
@@ -425,7 +425,7 @@
     "dateOfBirth": "1992-01-15",
     "gender": "female",
     "registrationDate": "2025-04-30",
-    "skillInterests": [36, 37, 55],
+    "skillInterests": [36, 28, 55],
     "passwordHash": "$2b$10$Sd/DijtKAG3P7NgFKyV9.esDw39uIZqwD3A430XoA9./5v9cGTOjq"
   },
   {
@@ -451,7 +451,7 @@
     "dateOfBirth": "1987-07-07",
     "gender": "female",
     "registrationDate": "2025-03-25",
-    "skillInterests": [36, 37, 40],
+    "skillInterests": [36, 11, 40],
     "passwordHash": "$2b$10$gXhuuSOlh9AM4A7.94M/x.f8tk8TQjZG1.oddlFqTgOzYlpxDnTny"
   },
   {
@@ -477,7 +477,7 @@
     "dateOfBirth": "1989-04-04",
     "gender": "female",
     "registrationDate": "2025-10-07",
-    "skillInterests": [36, 37, 51],
+    "skillInterests": [36, 28, 51],
     "passwordHash": "$2b$10$N.ex9skKo.RIACNg2PCzc.f8Ctm2Gc/gWrRXg9/H0OKJ3LY5iOJxe"
   },
   {
@@ -490,7 +490,7 @@
     "dateOfBirth": "1984-08-08",
     "gender": "male",
     "registrationDate": "2025-07-19",
-    "skillInterests": [34, 45, 57],
+    "skillInterests": [34, 35, 57],
     "passwordHash": "$2b$10$Xa2UMghqILTqMSvcfRJraOROuMWMdpzEMS/CGMUsBA0od4K/e44um"
   },
   {
@@ -503,7 +503,7 @@
     "dateOfBirth": "1993-02-02",
     "gender": "female",
     "registrationDate": "2025-08-28",
-    "skillInterests": [36, 37, 55],
+    "skillInterests": [36, 39, 55],
     "passwordHash": "$2b$10$gf1NdrtvMTWIjwvLEqXGs.xY6VSrxjESoupFoVV6Bk3Y9u.fu/9WW"
   },
   {
@@ -529,7 +529,7 @@
     "dateOfBirth": "1990-05-05",
     "gender": "female",
     "registrationDate": "2026-01-20",
-    "skillInterests": [22, 20, 55],
+    "skillInterests": [22, 50, 55],
     "passwordHash": "$2b$10$QbQQn1aZDQryaikXjDB9suuW76QHLm89/wDH08.XYk2ZCZfshNvXK"
   },
   {
@@ -542,7 +542,7 @@
     "dateOfBirth": "1982-06-06",
     "gender": "male",
     "registrationDate": "2025-05-05",
-    "skillInterests": [23, 34, 46],
+    "skillInterests": [50, 34, 46],
     "passwordHash": "$2b$10$DLk9WN60NnsxA21sEKcq4.0xpy2As.0r.L0ixnbIa/WLTv1C3QMt6"
   },
   {
@@ -555,7 +555,7 @@
     "dateOfBirth": "1978-09-09",
     "gender": "female",
     "registrationDate": "2025-06-12",
-    "skillInterests": [36, 37, 51],
+    "skillInterests": [14, 37, 51],
     "passwordHash": "$2b$10$VwdVhxQ1IqShAnoeWVi9ZOT93FWtrYWPy6.IzdFSBazEiy3B8b.ze"
   },
   {
@@ -685,7 +685,7 @@
     "dateOfBirth": "1982-11-11",
     "gender": "female",
     "registrationDate": "2025-11-11",
-    "skillInterests": [36, 37, 51],
+    "skillInterests": [55, 37, 51],
     "passwordHash": "$2b$10$DQNKRJPaw1Tww1ljT8qrZe0bIlxigxdmFDL3Q0unClgiMk8pfeZVy"
   },
   {
@@ -711,7 +711,7 @@
     "dateOfBirth": "1986-01-01",
     "gender": "female",
     "registrationDate": "2026-01-01",
-    "skillInterests": [36, 37, 55],
+    "skillInterests": [36, 57, 55],
     "passwordHash": "$2b$10$Mfd.kSadwTHpPfsGyNBGAuiryyWqOTXkk0CmCcaw5u7Pz6Fj3jCau"
   },
   {
@@ -724,7 +724,7 @@
     "dateOfBirth": "1977-02-02",
     "gender": "male",
     "registrationDate": "2025-02-02",
-    "skillInterests": [14, 34, 44],
+    "skillInterests": [14, 52, 44],
     "passwordHash": "$2b$10$krXp2rbmfTNQW6Wt5AU.s.LyUUj.8UvyWbrKqQWB09tTbztimTjYG"
   },
   {
@@ -776,7 +776,7 @@
     "dateOfBirth": "1974-06-06",
     "gender": "male",
     "registrationDate": "2025-06-06",
-    "skillInterests": [34, 23, 57],
+    "skillInterests": [48, 23, 57],
     "passwordHash": "$2b$10$ppAErL3okeloJpCvpKGlaee8Us5e4Xl3LE0vV0TX4iONpdifff5zq"
   },
   {
@@ -802,7 +802,7 @@
     "dateOfBirth": "1979-08-08",
     "gender": "male",
     "registrationDate": "2025-08-08",
-    "skillInterests": [101, 13, 46],
+    "skillInterests": [101, 55, 46],
     "passwordHash": "$2b$10$rHMGg8kqI6KJYARTkz28PejpBDwQxSQl2Z.5kDOdKaNIaT9THvFuO"
   },
   {
@@ -815,7 +815,7 @@
     "dateOfBirth": "1968-09-09",
     "gender": "female",
     "registrationDate": "2025-09-09",
-    "skillInterests": [36, 37, 40],
+    "skillInterests": [23, 37, 40],
     "passwordHash": "$2b$10$vCuOxM.L049oLHHKncboBeCuGrfmwv1cHuGnAza34ZVRtkV014E.u"
   },
   {
@@ -841,7 +841,7 @@
     "dateOfBirth": "1962-11-11",
     "gender": "female",
     "registrationDate": "2025-11-11",
-    "skillInterests": [18, 21, 29],
+    "skillInterests": [33, 21, 29],
     "passwordHash": "$2b$10$GkAuQziGTEvE0.EAtSoRcuKdmzG4Kve45hzuzgMS1qRTx1IUTpfDq"
   },
   {
@@ -880,7 +880,7 @@
     "dateOfBirth": "1980-02-02",
     "gender": "male",
     "registrationDate": "2025-02-02",
-    "skillInterests": [22, 35, 46],
+    "skillInterests": [22, 50, 46],
     "passwordHash": "$2b$10$moJRxFohGTohIDAFg2KC1OConO6wqRE8H5Ah5qXHdWhWlNFhph6T2"
   },
   {
@@ -893,7 +893,7 @@
     "dateOfBirth": "1989-03-03",
     "gender": "female",
     "registrationDate": "2025-03-03",
-    "skillInterests": [36, 37, 40],
+    "skillInterests": [35, 37, 40],
     "passwordHash": "$2b$10$ZeQmi6Zs7T7CG9PHkwOZ9elFodCKKVNBvgcXACwUqpA72onus9rBO"
   },
   {
@@ -919,7 +919,7 @@
     "dateOfBirth": "1991-05-05",
     "gender": "female",
     "registrationDate": "2025-05-05",
-    "skillInterests": [106, 37, 51],
+    "skillInterests": [106, 35, 51],
     "passwordHash": "$2b$10$HKs7mSycqoe9Cajf1zP/8.bMdrsdmIzPQT76Q6qwYqzjoeTvvWs9K"
   },
   {
@@ -945,7 +945,7 @@
     "dateOfBirth": "1964-07-07",
     "gender": "female",
     "registrationDate": "2025-07-07",
-    "skillInterests": [108, 23, 28],
+    "skillInterests": [108, 51, 28],
     "passwordHash": "$2b$10$q.M2RZWoABRJwC/au5lnDOCtaBT8NAiOhOfkpPWo8Q7t79FgQEP.q"
   },
   {
@@ -1023,7 +1023,7 @@
     "dateOfBirth": "1985-01-01",
     "gender": "female",
     "registrationDate": "2026-01-01",
-    "skillInterests": [36, 37, 55],
+    "skillInterests": [35, 37, 55],
     "passwordHash": "$2b$10$ePPevVJMlaSCUh2rtSYt.u6dwYwhvprFcyxbMmElPOXiArkC9YJ/O"
   },
   {
@@ -1049,7 +1049,7 @@
     "dateOfBirth": "1992-03-03",
     "gender": "female",
     "registrationDate": "2025-03-03",
-    "skillInterests": [36, 37, 40],
+    "skillInterests": [35, 37, 40],
     "passwordHash": "$2b$10$SkoDHyauaLNDPNYJvtjQveBSv10JCpPWIRUOTbm514facgy80V/V2"
   },
   {
@@ -1062,7 +1062,7 @@
     "dateOfBirth": "1994-04-04",
     "gender": "male",
     "registrationDate": "2025-04-04",
-    "skillInterests": [101, 57, 106],
+    "skillInterests": [101, 47, 106],
     "passwordHash": "$2b$10$uvEOOJyDAxe9rh6Dqa3IN.7dGLHKRJgC.pnax8pR6QuJ.mRvAcjpC"
   },
   {
@@ -1127,7 +1127,7 @@
     "dateOfBirth": "1958-09-09",
     "gender": "female",
     "registrationDate": "2025-09-09",
-    "skillInterests": [36, 37, 40],
+    "skillInterests": [36, 20, 40],
     "passwordHash": "$2b$10$rR3Ug/M.b0f1cH6at65xYuH9XDdj/z3KRlihx3JGJ3jOwYo0ybCw6"
   },
   {
@@ -1140,7 +1140,7 @@
     "dateOfBirth": "1988-10-10",
     "gender": "male",
     "registrationDate": "2025-10-10",
-    "skillInterests": [13, 103, 105],
+    "skillInterests": [35, 103, 105],
     "passwordHash": "$2b$10$VvwwKWG7IK2RmtJpzQz1d.Z2kLKPHp/lfa6vjS2jYjL7o52hFetVm"
   },
   {
@@ -1153,7 +1153,7 @@
     "dateOfBirth": "1991-11-11",
     "gender": "female",
     "registrationDate": "2025-11-11",
-    "skillInterests": [36, 37, 51],
+    "skillInterests": [13, 37, 51],
     "passwordHash": "$2b$10$ZZ/C9VTGzFS.DV4YDafp6OdxTb9Fl2oiut9oLKnzvwfobmwJqxmXa"
   },
   {
@@ -1179,7 +1179,7 @@
     "dateOfBirth": "1987-01-01",
     "gender": "female",
     "registrationDate": "2026-01-01",
-    "skillInterests": [36, 37, 40],
+    "skillInterests": [35, 37, 40],
     "passwordHash": "$2b$10$2oWrll1xXoAJ.arWvmbmZ.EwT6VTsuzUjaKYJLBwHEiUDk6BuUNMO"
   },
   {
@@ -1231,7 +1231,7 @@
     "dateOfBirth": "1980-05-05",
     "gender": "female",
     "registrationDate": "2025-05-05",
-    "skillInterests": [36, 37, 51],
+    "skillInterests": [12, 37, 51],
     "passwordHash": "$2b$10$F9w1hYFB3is5DKmDNW6F5eNvQTuCpjfsnO5gaxVmeEdHwdR3RgT/O"
   },
   {
@@ -1257,7 +1257,7 @@
     "dateOfBirth": "1984-07-07",
     "gender": "female",
     "registrationDate": "2025-07-07",
-    "skillInterests": [36, 37, 40],
+    "skillInterests": [10, 37, 40],
     "passwordHash": "$2b$10$KsXjr./j0YKyYnTfTwhGq.DJqUJtYejhaJfifVTzGOFyRJQT57ozm"
   },
   {
@@ -1270,7 +1270,7 @@
     "dateOfBirth": "1990-08-08",
     "gender": "male",
     "registrationDate": "2025-08-08",
-    "skillInterests": [12, 22, 42],
+    "skillInterests": [12, 17, 42],
     "passwordHash": "$2b$10$5TfTya.XOjM.GnABqBnaI.cww.vSuYAaCa0oAKurhIOVvscTeNXzS"
   },
   {
@@ -1283,7 +1283,7 @@
     "dateOfBirth": "1986-09-09",
     "gender": "female",
     "registrationDate": "2025-09-09",
-    "skillInterests": [36, 37, 55],
+    "skillInterests": [35, 37, 55],
     "passwordHash": "$2b$10$NO7C2GCqqP7X1L/Ui8xQQOpDLIEpRzPb9iPsoZk65ALcOvktxWgn2"
   },
   {
