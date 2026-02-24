@@ -43,14 +43,6 @@ export const createUserWithSkill = createAsyncThunk<
 >(
   'users/createUserWithSkill',
   async (data, { getState, rejectWithValue }) => {
-    console.log('🎯 [THUNK] Received data:', {
-      email: data.email,
-      name: data.name,
-      dateOfBirth: data.dateOfBirth,
-      selectedCategories: data.selectedCategories,
-      selectedSubcategories: data.selectedSubcategories,
-      teachSkill: data.teachSkill
-    });
 
     const state = getState();
     const users = state.users.items;
@@ -94,11 +86,6 @@ export const createUserWithSkill = createAsyncThunk<
       skillInterests,
     };
 
-    console.log('📤 [THUNK] Sending to authService:', {
-      dateOfBirth: userDataForAuth.dateOfBirth,
-      skillInterests: userDataForAuth.skillInterests
-    });
-
     const userDto = await authService.buildCreateUserDto(userDataForAuth);
 
     const userId = getNextUserId(persistedUsers);
@@ -106,13 +93,6 @@ export const createUserWithSkill = createAsyncThunk<
       id: userId,
       ...userDto,
     };
-
-    console.log('👤 [THUNK] New user created:', {
-      id: newUser.id,
-      name: newUser.name,
-      dateOfBirth: newUser.dateOfBirth,
-      skillInterests: newUser.skillInterests
-    });
 
     let imageUrls: string[] = [];
     const files = data.teachSkill?.images ?? [];
@@ -137,12 +117,6 @@ export const createUserWithSkill = createAsyncThunk<
       id: skillId,
       ...skillDto,
     };
-
-    console.log('💡 [THUNK] New skill created:', {
-      id: newSkill.id,
-      name: newSkill.name,
-      images: newSkill.images.length
-    });
 
     try {
       storage.setCurrentUser({

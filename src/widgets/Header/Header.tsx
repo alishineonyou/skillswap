@@ -6,11 +6,21 @@ import { SkillsDropdownMenu } from './components/SkillsDropdownMenu';
 import { UserMenu } from './components/UserMenu/UserMenu';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import styles from './Header.module.css';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom'; 
 
 export const Header = () => {
   const navigate = useNavigate();
+  const location = useLocation(); 
   const { user, isAuthenticated } = useAuth();
+
+  const handleLoginClick = () => {
+    // Передаем текущий путь в state
+    navigate('/login', { state: { from: location.pathname } });
+  };
+
+  const handleRegisterClick = () => {
+    navigate('/register');
+  };
 
   return (
     <header className={styles.header}>
@@ -46,14 +56,14 @@ export const Header = () => {
               <Button 
                 variant="secondary" 
                 className={styles.loginButton}
-                onClick={() => navigate('/login')}
+                onClick={handleLoginClick} 
               >
                 Войти
               </Button>
               <Button 
                 variant="primary" 
                 className={styles.registerButton}
-                onClick={() => navigate('/register')}
+                onClick={handleRegisterClick}
               >
                 Зарегистрироваться
               </Button>

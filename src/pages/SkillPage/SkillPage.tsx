@@ -61,12 +61,6 @@ export const SkillPage = () => {
 
   // Все заявки
   const allRequests = useAppSelector(selectAllExchangeRequests);
-  
-  console.log('SkillPage - allRequests:', allRequests);
-  console.log('SkillPage - authUser:', authUser);
-  console.log('SkillPage - skillId:', skillId);
-  console.log('SkillPage - skill owner:', skill?.userId);
-  console.log('SkillPage - proposerSkillId:', proposerSkillId);
 
   // Проверяем, есть ли входящая заявка для текущего пользователя на этот навык
   const incomingRequest = authUser && skillId ? allRequests.find(
@@ -80,9 +74,6 @@ export const SkillPage = () => {
     // Пока просто вернем первый попавшийся навык этого пользователя
     return incomingRequest.fromUserId;
   }, [incomingRequest]);
-
-  console.log('SkillPage - incomingRequest:', incomingRequest);
-  console.log('SkillPage - proposerSkill:', proposerSkill);
 
   useEffect(() => {
     window.scrollTo(0, 0);
