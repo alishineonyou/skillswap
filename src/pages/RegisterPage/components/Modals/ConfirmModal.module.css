@@ -93,7 +93,7 @@
 .confirmButton {
   height: 48px;
   padding: 0 24px;
-  border-radius: 12px;
+  border-radius: var(--border-modal-radius, 12px);
 }
 
 /** ------- ПРАВАЯ КОЛОНКА ------- */
@@ -106,7 +106,7 @@
   width: 324px;
   height: 324px;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: var(--border-modal-radius, 12px);
 }
 
 .extraColumn {
@@ -119,7 +119,7 @@
   width: 92px;
   height: 92px;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: var(--border-modal-radius, 12px);
 }
 
 /* Контейнер для блюра */
@@ -128,7 +128,7 @@
   width: 92px;
   height: 92px;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: var(--border-modal-radius, 12px);
 }
 
 /* Само изображение - только blur */

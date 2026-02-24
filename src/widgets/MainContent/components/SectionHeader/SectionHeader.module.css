@@ -27,7 +27,7 @@
   white-space: nowrap;
   background-color: var(--base-color);
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: var(--border-modal-radius, 12px);
 }
 
 .actionButtonFiltered {

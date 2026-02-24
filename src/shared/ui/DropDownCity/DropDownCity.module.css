@@ -37,7 +37,7 @@
   min-height: 48px;
   background-color: #ffffff;
   border: 1px solid #69735D;
-  border-radius: 12px;
+  border-radius: var(--border-modal-radius, 12px);
   transition: all 0.2s ease;
 }
 
@@ -175,7 +175,7 @@
 
 .option:hover,
 .optionHighlighted {
-  background-color: #f5f5f5;
+  background-color: #E4E8DF;
 }
 
 .optionSelected {

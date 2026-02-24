@@ -60,31 +60,6 @@ export const CategoryFilter = () => {
     });
   }, [selectedIds, subcategories]);
 
-  // ЗАКРЫВАЕМ КАТЕГОРИИ, В КОТОРЫХ НИЧЕГО НЕ ВЫБРАНО
-  useEffect(() => {
-    // Находим все категории, у которых есть выбранные подкатегории
-    const categoriesWithSelection = new Set<number>();
-    
-    selectedIds.forEach(id => {
-      const sub = subcategories.find(s => s.id === id);
-      if (sub) {
-        categoriesWithSelection.add(sub.categoryId);
-      }
-    });
-
-    // Закрываем категории, в которых ничего не выбрано
-    setExpandedCategoryIds(prev => {
-      const next = new Set(prev);
-      // Удаляем все категории, которых нет в categoriesWithSelection
-      for (const catId of next) {
-        if (!categoriesWithSelection.has(catId)) {
-          next.delete(catId);
-        }
-      }
-      return next;
-    });
-  }, [selectedIds, subcategories]);
-
   const initialCategories = categories.slice(0, VISIBLE_CATEGORIES_COUNT);
   const extraCategories = categories.slice(VISIBLE_CATEGORIES_COUNT);
 
@@ -133,112 +108,124 @@ export const CategoryFilter = () => {
     dispatch(toggleSubcategorySelection(subcategoryId));
   };
 
+  const toggleExpand = (categoryId: number, e?: React.MouseEvent) => {
+    // Предотвращаем всплытие события, чтобы не сработал чекбокс
+    e?.stopPropagation();
+    
+    setExpandedCategoryIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(categoryId)) {
+        next.delete(categoryId);
+      } else {
+        next.add(categoryId);
+      }
+      return next;
+    });
+  };
+
   const renderCategoryRow = (category: Category) => {
-    const categorySubs = subcategoriesByCategory.get(category.id) || [];
-    const hasSubcategories = categorySubs.length > 0;
-    const allSubsSelected =
-      hasSubcategories &&
-      categorySubs.every((sub) => selectedIds.includes(sub.id));
-    const isCategoryChecked = hasSubcategories
-      ? allSubsSelected
-      : selectedIds.includes(category.id);
-    const isIndeterminate =
-      hasSubcategories &&
-      expandedCategoryIds.has(category.id) &&
-      !allSubsSelected;
-    const isExpanded = expandedCategoryIds.has(category.id);
+  const categorySubs = subcategoriesByCategory.get(category.id) || [];
+  const hasSubcategories = categorySubs.length > 0;
+  const allSubsSelected =
+    hasSubcategories &&
+    categorySubs.every((sub) => selectedIds.includes(sub.id));
+  const isCategoryChecked = hasSubcategories
+    ? allSubsSelected
+    : selectedIds.includes(category.id);
+  const isIndeterminate =
+    hasSubcategories &&
+    expandedCategoryIds.has(category.id) &&
+    !allSubsSelected;
+  const isExpanded = expandedCategoryIds.has(category.id);
 
-    const toggleExpand = () => {
-      setExpandedCategoryIds((prev) => {
-        const next = new Set(prev);
-        if (next.has(category.id)) {
-          next.delete(category.id);
-        } else {
-          next.add(category.id);
-        }
-        return next;
-      });
-    };
+  // Функция для определения класса чекбокса
+  const getCheckboxClassName = () => {
+    let className = styles.categoryCheckbox;
+    
+    if (isIndeterminate) {
+      className += ` ${styles.categoryIndeterminate}`;
+    } else if (isExpanded && !isCategoryChecked) {
+      className += ` ${styles.categoryOpen}`;
+    }
+    
+    return className;
+  };
 
-    return (
-      <div
-        key={category.id}
-        className={hasSubcategories ? styles.categoryRow : undefined}
-      >
-        {hasSubcategories && (
-          <img
-            src={chevronDownIcon}
-            alt=""
-            className={`${styles.chevronIcon} ${isExpanded ? styles.chevronExpanded : ''}`}
-            aria-hidden="true"
-          />
-        )}
-        <Checkbox
-          className={
-            isIndeterminate ? styles.categoryCheckbox : undefined
-          }
-          name={`category-${category.id}`}
-          value={String(category.id)}
-          checked={isCategoryChecked}
-          indeterminate={isIndeterminate}
-          onChange={() => handleCategoryToggle(category.id)}
+  return (
+    <div
+      key={category.id}
+      className={hasSubcategories ? styles.categoryRow : undefined}
+    >
+      {hasSubcategories && (
+        <img
+          src={chevronDownIcon}
+          alt=""
+          className={`${styles.chevronIcon} ${isExpanded ? styles.chevronExpanded : ''}`}
+          aria-hidden="true"
+        />
+      )}
+      
+      {/* Чекбокс категории с динамическим классом */}
+      <Checkbox
+        className={getCheckboxClassName()}
+        name={`category-${category.id}`}
+        value={String(category.id)}
+        checked={isCategoryChecked}
+        indeterminate={isIndeterminate}
+        onChange={() => handleCategoryToggle(category.id)}
+      />
+
+      {/* Текст категории - отдельный кликабельный элемент для раскрытия */}
+      {hasSubcategories ? (
+        <button
+          type="button"
+          className={styles.categoryNameButton}
+          onClick={(e) => toggleExpand(category.id, e)}
         >
-          <span
-            onClick={toggleExpand}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                toggleExpand();
-              }
-            }}
-          >
-            {category.name}
-          </span>
-        </Checkbox>
-        {hasSubcategories && (
-          <div
-            className={`${styles.subcategoriesWrapper} ${isExpanded ? styles.expanded : ''}`}
-          >
-            <div className={styles.subcategoriesInner}>
-              <div className={styles.subcategoriesList}>
-                {categorySubs.map((sub) => (
-                  <Checkbox
-                    key={sub.id}
-                    name={`subcategory-${sub.id}`}
-                    value={String(sub.id)}
-                    checked={selectedIds.includes(sub.id)}
-                    onChange={() => handleSubcategoryToggle(sub.id)}
-                  >
-                    <span>{sub.name}</span>
-                  </Checkbox>
-                ))}
-              </div>
+          {category.name}
+        </button>
+      ) : (
+        <span className={styles.categoryNameText}>
+          {category.name}
+        </span>
+      )}
+
+      {hasSubcategories && (
+        <div
+          className={`${styles.subcategoriesWrapper} ${isExpanded ? styles.expanded : ''}`}
+        >
+          <div className={styles.subcategoriesInner}>
+            <div className={styles.subcategoriesList}>
+              {categorySubs.map((sub) => (
+                <Checkbox
+                  key={sub.id}
+                  name={`subcategory-${sub.id}`}
+                  value={String(sub.id)}
+                  checked={selectedIds.includes(sub.id)}
+                  onChange={() => handleSubcategoryToggle(sub.id)}
+                >
+                  <span>{sub.name}</span>
+                </Checkbox>
+              ))}
             </div>
           </div>
-        )}
-      </div>
-    );
-  };
+        </div>
+      )}
+    </div>
+  );
+};
 
   // Функция для обработки изменений в CheckboxGroup
   const handleGroupChange = (values: string[]) => {
-    // Преобразуем строки обратно в числа
     const numberValues = values.map(Number);
     
-    // Находим, какие элементы были добавлены/удалены
     const prevSet = new Set(effectiveSelectedIds);
     const newSet = new Set(numberValues);
     
-    // Элементы, которые были удалены
     const removed = effectiveSelectedIds.filter(id => !newSet.has(id));
-    // Элементы, которые были добавлены
     const added = numberValues.filter(id => !prevSet.has(id));
     
-    // Обрабатываем изменения
     added.forEach(id => {
-      // Определяем, категория это или подкатегория
       const isCategory = categories.some(c => c.id === id);
       if (isCategory) {
         handleCategoryToggle(id);

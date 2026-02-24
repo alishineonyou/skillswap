@@ -229,12 +229,14 @@ export const Dropdown: React.FC<DropdownProps> = ({
                 >
                   {mode === 'single' ? (
                      <Radio
-                  checked={selectedValues.includes(option.value)}
-                  onChange={() => toggleValue(option.value)}
-                  value={option.value}
-                  label={option.label}
-                />
-              ) : (
+                      checked={isSelected}
+                      onChange={() => toggleValue(option.value)}
+                      value={option.value}
+                      disabled={option.disabled}
+                    >
+                      {option.label}
+                    </Radio>
+                  ) : (
                     <Checkbox
                       checked={isSelected}
                       onChange={() => toggleValue(option.value)}

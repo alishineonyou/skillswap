@@ -31,7 +31,7 @@
   color: var(--text-color, #253017);
   text-decoration: none;
   background-color: var(--color-accent, #abd27a);
-  border-radius: 12px;
+  border-radius: var(--border-modal-radius, 12px);
 }
 
 .secondary {

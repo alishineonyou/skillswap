@@ -5,7 +5,7 @@
   max-width: 20.25rem;
   padding: 2rem;
   background-color: #fff;
-  border-radius: 12px;
+  border-radius: var(--border-modal-radius, 12px);
 }
 
 .userInfo {

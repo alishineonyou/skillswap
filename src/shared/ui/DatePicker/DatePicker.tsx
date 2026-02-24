@@ -11,7 +11,11 @@ interface DatePickerProps {
   placeholder?: string;
   className?: string;
   inputClassName?: string;
-  error?: string;  // ← добавить!
+  error?: string;
+  /** Сохранять дату сразу при выборе дня (без кнопки "Выбрать") */
+  instantSave?: boolean;
+  /** Закрывать календарь после выбора даты */
+  closeOnSelect?: boolean;
 }
 
 export const DatePicker = ({
@@ -21,7 +25,9 @@ export const DatePicker = ({
   placeholder = 'дд.мм.гггг',
   className,
   inputClassName,
-  error,  // ← добавить!
+  error,
+  instantSave = true, // По умолчанию сохраняем сразу
+  closeOnSelect = true, // По умолчанию закрываем после выбора
 }: DatePickerProps) => {
   const fieldId = useId();
   const labelId = useId();
@@ -75,12 +81,65 @@ export const DatePicker = ({
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
+  // Обновляем tempDate при изменении value извне
+  useEffect(() => {
+    if (value) {
+      setTempDate(new Date(value));
+    } else {
+      setTempDate(undefined);
+    }
+  }, [value]);
+
+  // Функция сохранения даты
+  const saveDate = (date: Date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    onChange(`${year}-${month}-${day}`);
+  };
+
+  // Обработчик выбора дня
+  const handleDaySelect = (date: Date) => {
+    setTempDate(date);
+    
+    if (instantSave) {
+      saveDate(date);
+    }
+    
+    if (closeOnSelect) {
+      setOpen(false);
+      setMonthOpen(false);
+      setYearOpen(false);
+    }
+  };
+
+  // Обработчик выбора месяца
+  const handleMonthSelect = (monthIndex: number) => {
+    const newDate = new Date(current.getFullYear(), monthIndex, current.getDate());
+    setTempDate(newDate);
+    
+    if (instantSave) {
+      saveDate(newDate);
+    }
+    
+    setMonthOpen(false);
+  };
+
+  // Обработчик выбора года
+  const handleYearSelect = (year: number) => {
+    const newDate = new Date(year, current.getMonth(), current.getDate());
+    setTempDate(newDate);
+    
+    if (instantSave) {
+      saveDate(newDate);
+    }
+    
+    setYearOpen(false);
+  };
+
   const apply = () => {
     if (tempDate) {
-      const year = tempDate.getFullYear();
-      const month = String(tempDate.getMonth() + 1).padStart(2, '0');
-      const day = String(tempDate.getDate()).padStart(2, '0');
-      onChange(`${year}-${month}-${day}`);
+      saveDate(tempDate);
     }
     setOpen(false);
     setMonthOpen(false);
@@ -88,7 +147,7 @@ export const DatePicker = ({
   };
 
   const cancel = () => {
-    setTempDate(undefined);
+    setTempDate(parsed);
     onChange('');
     setOpen(false);
     setMonthOpen(false);
@@ -184,14 +243,14 @@ export const DatePicker = ({
         type="button"
         className={[
           styles.input,
-          error ? styles.inputError : '',  // ← добавить!
+          error ? styles.inputError : '',
           inputClassName ?? ''
         ].filter(Boolean).join(' ')}
         aria-labelledby={label ? labelId : undefined}
         aria-label={label ? undefined : 'Выбрать дату'}
         aria-expanded={open}
         aria-haspopup="dialog"
-        aria-invalid={!!error}  // ← добавить!
+        aria-invalid={!!error}
         aria-describedby={error ? `${fieldId}-error` : undefined}
         onClick={() => {
           setOpen((prev) => !prev);
@@ -215,8 +274,6 @@ export const DatePicker = ({
         </span>
       )}
 
-      {/* ... остальные popup элементы ... */}
-      
       {monthOpen && (
         <div className={styles.monthPopup} style={{ top: monthPos.top, left: monthPos.left }}>
           {months.map((m, i) => (
@@ -224,10 +281,7 @@ export const DatePicker = ({
               key={m}
               type="button"
               className={styles.popupItem}
-              onClick={() => {
-                setTempDate(new Date(current.getFullYear(), i, current.getDate()));
-                setMonthOpen(false);
-              }}
+              onClick={() => handleMonthSelect(i)}
             >
               {m}
             </button>
@@ -242,10 +296,7 @@ export const DatePicker = ({
               key={y}
               type="button"
               className={styles.popupItem}
-              onClick={() => {
-                setTempDate(new Date(y, current.getMonth(), current.getDate()));
-                setYearOpen(false);
-              }}
+              onClick={() => handleYearSelect(y)}
             >
               {y}
             </button>
@@ -319,7 +370,7 @@ export const DatePicker = ({
                   key={i}
                   type="button"
                   disabled={disabled}
-                  onClick={() => !disabled && setTempDate(date)}
+                  onClick={() => !disabled && handleDaySelect(date)}
                   aria-label={formatAriaDate(date)}
                   aria-pressed={Boolean(selected)}
                   className={`

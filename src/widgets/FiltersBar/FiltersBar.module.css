@@ -3,7 +3,7 @@
     top: 16px;
     padding: 20px;
     background-color: var(--base-color);
-    border-radius: 12px;
+    border-radius: var(--border-modal-radius, 12px);
 }
 
 .title {
@@ -31,6 +31,6 @@
   font-family: var(--font-family-body, 'Roboto');
   font-size: var(--font-size-sm, 16px);
   font-weight: var(--font-weight-regular);
-  color: var(--color-input-caret, #508826);
+  color: var(--color-link-button, #508826);
   letter-spacing: 0.32px;
 }

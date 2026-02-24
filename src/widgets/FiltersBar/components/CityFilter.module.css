@@ -27,7 +27,7 @@
   padding: 0;
   margin-top: 0.15rem;
   margin-left: 0.05rem;
-  color: var(--color-input-caret);
+  color: var(--color-link-button);
   background: none;
   border: none;
 }
@@ -42,7 +42,7 @@
   font-size: var(--font-size-sm, 16px);
   font-weight: var(--font-weight-regular, 400);
   line-height: 1.5;
-  color: var(--color-input-caret, #508826);
+  color: var(--color-link-button, #508826);
   letter-spacing: 0.32px;
 }
 

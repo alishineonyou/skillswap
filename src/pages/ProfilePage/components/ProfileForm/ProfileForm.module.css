@@ -74,7 +74,7 @@
 }
 
 .changePasswordButton:focus-visible {
-  outline: 1px solid var(--color-input-caret, #508826);
+  outline: 1px solid var(--color-link-button, #508826);
   outline-offset: 2px;
 }
 
@@ -119,11 +119,11 @@
   outline: none;
   background-color: transparent;
   border: 1px solid var(--color-input-border, #69735d);
-  border-radius: 12px;
+  border-radius: var(--border-modal-radius, 12px);
 }
 
 .textarea:focus-visible {
-  border-color: var(--color-input-caret, #508826);
+  border-color: var(--color-link-button, #508826);
   box-shadow: 0 0 0 2px rgb(80 136 38 / 15%);
 }
 

@@ -7,22 +7,40 @@
   border: 0;
 }
 
+/* Стили для отключенной группы */
+.root:disabled,
+.root[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Наследуем disabled на дочерние элементы */
+.root:disabled .options,
+.root[disabled] .options {
+  pointer-events: none;
+}
+
 .options {
   display: flex;
   flex-direction: column;
   gap: 0.75em;
 }
 
+/* Вертикальная ориентация (по умолчанию) */
 .root.vertical .options {
   flex-direction: column;
 }
 
+/* Горизонтальная ориентация */
 .root.horizontal .options {
   flex-direction: row;
+  flex-wrap: wrap; /* Чтобы элементы переносились на новую строку */
+  gap: 1.5em; /* Чуть больше отступ для горизонтального расположения */
 }
 
+/* Легенда (заголовок группы) */
 .legend {
-  margin-bottom: 0.9em;
+  margin-bottom: 20px;
   font-family: var(--font-family-heading, 'Jost');
   font-size: var(--heading-h3-font-size, 20px);
   font-weight: var(--font-weight-medium, 500);
@@ -30,13 +48,23 @@
   color: var(--text-color, #253017);
 }
 
+/* Обязательная звездочка */
 .required {
-  color: var(--color-error);
+  color: var(--color-error, #BF3920);
+  margin-left: 4px;
 }
 
+/* Сообщение об ошибке */
 .error {
   display: block;
   margin-top: 0.5em;
-  font-size: var(--font-size-xs);
-  color: var(--color-error);
+  font-size: var(--font-size-xs, 12px);
+  color: var(--color-error, #BF3920);
 }
+
+/* Для случаев, когда группа отключена и есть ошибка */
+.root:disabled .error,
+.root[disabled] .error {
+  opacity: 0.6;
+}
+

@@ -3,15 +3,18 @@
   --bg-color: #F9FAF7;
   --base-color: #fff;
   --text-color: #253017;
+  --color-caption: #8E8E93;
+  --color-disabled-text:#9CA197;
+  --color-toggle: #B2B9A9;
+  --color-link-button: #508826;
+  --color-button-hover: #DEEBC5;
   --color-accent: #abd27a;
-  --color-accent-alt: #ebe5c5;
+  --color-alarm: #E0796E;
   --color-error: #bf3920;
   --color-input-border: #69735D;
-  --color-button-muted: #E4E8DF;
+  --color-disabled: #E4E8DF;
   --color-input-spinner: rgb(37 48 23 / 10%);
-  --color-input-caret: #508826;
-  --color-caption: #8E8E93;
-
+  
   /* category-bg-colors */
   --color-tag-business: #EEE7F7;
   --color-tag-art: #F7E7F2;
@@ -22,7 +25,12 @@
   --color-tag-tech: #dbe3f5;      
   --color-tag-sport: #ffeaea; 
   --color-tag-overflow: #E8ECF7;
+  
+  /* common-colors */  
   --focus-color: #1a73e8;
   --color-overlay: #8E8E8E99;
+  
+  /* borders */
   --border-modal-radius: 12px;
+  
 }

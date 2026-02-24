@@ -23,7 +23,7 @@
   text-decoration: none;
   background: transparent;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--border-modal-radius, 12px);
 }
 
 .item:hover {
@@ -32,11 +32,11 @@
 }
 
 .itemActive {
-  background-color: var(--Button-hover, #deebc5);
+  background-color: var(--color-button-hover, #deebc5);
 }
 
 .itemActive:hover {
-  background-color: var(--Button-hover, #deebc5);
+  background-color: var(--color-button-hover, #deebc5);
 }
 
 .itemDisabled {

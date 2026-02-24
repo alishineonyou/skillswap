@@ -50,7 +50,7 @@
   cursor: pointer;
   background: var(--base-color, #fff);
   border: 1px solid var(--color-input-border, #69735d);
-  border-radius: 12px;
+  border-radius: var(--border-modal-radius, 12px);
 }
 
 .trigger:focus-visible {
@@ -59,7 +59,7 @@
 
 .triggerOpen {
   border-color: var(--color-input-border, #69735d);
-  border-bottom: 1px solid var(--color-button-muted, #e4e8df);
+  border-bottom: 1px solid var(--color-disabled, #e4e8df);
   border-bottom-right-radius: 0;
   border-bottom-left-radius: 0;
 }
@@ -141,7 +141,7 @@
 
 .option:hover:not(:disabled),
 .optionActive {
-  background: var(--color-button-muted, #e4e8df);
+  background: var(--color-disabled, #e4e8df);
 }
 
 .optionSelected {

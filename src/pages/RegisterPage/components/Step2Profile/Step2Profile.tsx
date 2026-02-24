@@ -186,6 +186,8 @@ export const Step2Profile = ({
               onChange={handleDateChange}
               placeholder="дд.мм.гггг"
               error={errors.dateOfBirth}
+              instantSave={true}      
+              closeOnSelect={true}    
             />
 
             <div className={styles.genderWrapper}>

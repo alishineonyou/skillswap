@@ -72,7 +72,7 @@
   flex-direction: column;
   width: 100%;
   background: var(--base-color);
-  border-radius: 12px;
+  border-radius: var(--border-modal-radius, 12px);
   gap: 16px;
 }
 
@@ -114,8 +114,8 @@
   align-items: center;
   justify-content: center;
   width: 556px;
-  background: var(--base-color);
-  border-radius: 12px;
+  background: var(--base-color, #fff);
+  border-radius: var(--border-modal-radius, 12px);
 }
 
 /* Белая карточка справа */
