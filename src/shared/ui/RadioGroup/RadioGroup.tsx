@@ -1,5 +1,6 @@
 import type { ChangeEvent, ReactElement, ReactNode } from 'react';
 import { Children, Fragment, cloneElement, isValidElement, useId, useState } from 'react';
+import clsx from 'clsx';
 
 import styles from './RadioGroup.module.css';
 
@@ -85,7 +86,7 @@ export const RadioGroup = ({
 
   return (
     <fieldset
-      className={`${styles.root} ${styles[orientation]} ${className ?? ''}`.trim()}
+      className={clsx(styles.root, styles[orientation], className)}
       role="radiogroup"
       aria-required={required}
       aria-invalid={!!error}

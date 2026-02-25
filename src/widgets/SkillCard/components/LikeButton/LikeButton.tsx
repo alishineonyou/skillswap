@@ -1,5 +1,6 @@
 import { useId, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import clsx from 'clsx';
 
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import type { EntityId } from '@/entities/base';
@@ -46,19 +47,10 @@ export const LikeButton = ({ skillId, size = 'md', onToggle }: LikeButtonProps) 
     onToggle?.(skillId, nextIsLiked);
   };
 
-  const className = [
-    styles.root,
-    styles[`size_${size}`],
-    isLiked ? styles.liked : '',
-    isAnimating ? styles.animate : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
-
   return (
     <button
       type="button"
-      className={className}
+      className={clsx(styles.root, styles[`size_${size}`], isLiked && styles.liked, isAnimating && styles.animate)}
       onClick={handleToggle}
       aria-label={`${isLiked ? 'Убрать лайк' : 'Поставить лайк'} (${displayCount})`}
       aria-pressed={isLiked}

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useId } from 'react';
+import clsx from 'clsx';
 import { ChevronDownIcon } from '@/shared/ui/icons/ChevronDownIcon';
 import styles from './DropDownCity.module.css';
 
@@ -176,7 +177,7 @@ export const DropDownCity = ({
   return (
     <div 
       ref={rootRef} 
-      className={`${styles.root} ${className || ''} ${isOpen ? styles.rootOpen : ''}`}
+      className={clsx(styles.root, className, isOpen && styles.rootOpen)}
     >
       {label && (
         <label htmlFor={searchId} className={styles.label}>
@@ -187,11 +188,13 @@ export const DropDownCity = ({
 
       <div className={styles.field}>
         <div 
-          className={`${styles.inputWrapper} 
-            ${disabled ? styles.disabled : ''} 
-            ${error ? styles.error : ''}
-            ${isFocused && !isOpen ? styles.inputWrapperFocused : ''}
-            ${isOpen ? styles.inputWrapperOpen : ''}`}
+          className={clsx(
+            styles.inputWrapper,
+            disabled && styles.disabled,
+            error && styles.error,
+            isFocused && !isOpen && styles.inputWrapperFocused,
+            isOpen && styles.inputWrapperOpen
+          )}
         >
           <input
             ref={inputRef}
@@ -211,7 +214,7 @@ export const DropDownCity = ({
             aria-activedescendant={highlightedIndex >= 0 ? `${listboxId}-${highlightedIndex}` : undefined}
           />
           <span 
-            className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ''}`}
+            className={clsx(styles.chevron, isOpen && styles.chevronOpen)}
             onClick={handleChevronClick}
           >
             <ChevronDownIcon />
@@ -232,9 +235,11 @@ export const DropDownCity = ({
                     key={city.value}
                     id={`${listboxId}-${index}`}
                     type="button"
-                    className={`${styles.option} ${
-                      highlightedIndex === index ? styles.optionHighlighted : ''
-                    } ${city.value === value ? styles.optionSelected : ''}`}
+                    className={clsx(
+                      styles.option,
+                      highlightedIndex === index && styles.optionHighlighted,
+                      city.value === value && styles.optionSelected
+                    )}
                     role="option"
                     aria-selected={city.value === value}
                     onClick={() => handleSelectCity(city)}

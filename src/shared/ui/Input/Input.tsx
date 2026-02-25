@@ -4,6 +4,7 @@ import React, {
   useState,
   InputHTMLAttributes,
 } from 'react';
+import clsx from 'clsx';
 
 import styles from './Input.module.css';
 import EyeIcon from '../../../assets/eye.svg';
@@ -82,25 +83,17 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
     }
   };
 
-  const wrapperClasses = [
-    styles.inputWrapper,
-    fullWidth ? styles.fullWidth : '',
-    wrapperClassName,
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const wrapperClasses = clsx(styles.inputWrapper, fullWidth && styles.fullWidth, wrapperClassName);
 
-  const containerClasses = [
+  const containerClasses = clsx(
     styles.inputContainer,
     styles[`variant_${variant}`],
-    isError ? styles.inputError : '',
-    isSuccess ? styles.inputSuccess : '',
-    disabled ? styles.inputDisabled : '',
-    isLoading ? styles.inputLoading : '',
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ');
+    isError && styles.inputError,
+    isSuccess && styles.inputSuccess,
+    disabled && styles.inputDisabled,
+    isLoading && styles.inputLoading,
+    className
+  );
 
   return (
     <div className={wrapperClasses}>
@@ -189,13 +182,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
       {!hideHelper && (
         <p
           id={helper ? `${inputId}-helper` : undefined}
-          className={[
-            styles.inputHelper,
-            isError ? styles.helperError : '',
-            isSuccess ? styles.helperSuccess : '',
-          ]
-            .filter(Boolean)
-            .join(' ')}
+          className={clsx(styles.inputHelper, isError && styles.helperError, isSuccess && styles.helperSuccess)}
         >
           {helper}
         </p>

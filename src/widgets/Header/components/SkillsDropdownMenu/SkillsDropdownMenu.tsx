@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import clsx from 'clsx';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import { initializeCategories } from '@/features/categories/slice';
 import { selectCategoriesWithSubcategories } from '@/features/categories/selectors';
@@ -162,7 +163,7 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
       <button
         ref={buttonRef}
         type="button"
-        className={`${styles.dropdownButton} ${className}`}
+        className={clsx(styles.dropdownButton, className)}
         onClick={isOpen ? handleClose : handleOpen}
         aria-expanded={isOpen}
         aria-haspopup="true"
@@ -172,7 +173,7 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
         <img
           src={chevronDownIcon}
           alt=""
-          className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ''}`}
+          className={clsx(styles.chevron, isOpen && styles.chevronOpen)}
           aria-hidden="true"
         />
       </button>

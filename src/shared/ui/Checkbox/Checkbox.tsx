@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { InputHTMLAttributes } from 'react';
+import clsx from 'clsx';
 
 import styles from './checkbox.module.css';
 
@@ -22,7 +23,7 @@ export const Checkbox = ({
   }, [indeterminate]);
 
   return (
-    <label className={`${styles.root} ${className ?? ''}`.trim()}>
+    <label className={clsx(styles.root, className)}>
       <span className={styles.clickArea}>
         <input
           ref={inputRef}

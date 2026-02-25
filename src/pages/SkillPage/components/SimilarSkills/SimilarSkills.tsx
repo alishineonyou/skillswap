@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import clsx from 'clsx';
 
 import type { EntityId } from '@/entities/base';
 import { SkillCard } from '@/widgets/SkillCard';
@@ -43,7 +44,7 @@ export const SimilarSkills = ({ skills, limit }: SimilarSkillsProps) => {
         {showLeftButton && (
           <button
             type="button"
-            className={`${styles.navButton} ${styles.navButtonLeft}`}
+            className={clsx(styles.navButton, styles.navButtonLeft)}
             aria-label="Предыдущие"
             onClick={() => setOffset((o) => o - 1)}
           >
@@ -67,7 +68,7 @@ export const SimilarSkills = ({ skills, limit }: SimilarSkillsProps) => {
         {showRightButton && (
           <button
             type="button"
-            className={`${styles.navButton} ${styles.navButtonRight}`}
+            className={clsx(styles.navButton, styles.navButtonRight)}
             aria-label="Следующие"
             onClick={() => setOffset((o) => o + 1)}
           >

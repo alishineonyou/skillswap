@@ -1,5 +1,6 @@
 import type React from 'react';
 import { Link as RouterLink, NavLink } from 'react-router-dom';
+import clsx from 'clsx';
 
 import styles from './Link.module.css';
 
@@ -38,8 +39,6 @@ export type LinkProps = CommonProps & RouterExtraProps & AnchorExtraProps;
 
 const isExternalHref = (to: string) => /^(https?:\/\/|mailto:|tel:)/i.test(to);
 
-const cx = (...parts: Array<string | undefined | false>) => parts.filter(Boolean).join(' ');
-
 export const Link: React.FC<LinkProps> = ({
   to,
   variant = 'primary',
@@ -55,7 +54,7 @@ export const Link: React.FC<LinkProps> = ({
 }) => {
   const underlineStyle: LinkUnderline = underline ?? (variant === 'text' ? 'never' : 'hover');
 
-  const baseClasses = cx(
+  const baseClasses = clsx(
     styles.link,
     styles[variant],
     styles[size],
@@ -65,7 +64,7 @@ export const Link: React.FC<LinkProps> = ({
 
   // Внешняя ссылка (<a>)
   if (isExternalHref(to)) {
-    const safeRel = target === '_blank' ? cx(rel ?? '', 'noopener', 'noreferrer').trim() : rel;
+    const safeRel = target === '_blank' ? clsx(rel, 'noopener', 'noreferrer') : rel;
 
     return (
       <a
@@ -87,7 +86,7 @@ export const Link: React.FC<LinkProps> = ({
       <NavLink
         to={to}
         className={({ isActive }) =>
-          cx(baseClasses, isActive && styles.active, isActive && activeClassName)
+          clsx(baseClasses, isActive && styles.active, isActive && activeClassName)
         }
         aria-label={ariaLabel}
         {...rest}

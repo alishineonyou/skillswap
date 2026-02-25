@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import clsx from 'clsx';
 import { useAppSelector } from '@/app/store/hooks';
 import type { EntityId } from '@/entities/base';
 import type { TagVariant } from '@/shared/ui/Tag';
@@ -67,10 +68,6 @@ export const SkillCard = ({
   const visibleSkills = wantToLearnSkills.slice(0, MAX_VISIBLE_WANT_TO_LEARN);
   const overflowCount = wantToLearnSkills.length - MAX_VISIBLE_WANT_TO_LEARN;
 
-  const rootClassName = [styles.card, styles[`variant_${variant}`], className]
-    .filter(Boolean)
-    .join(' ');
-
   const handleOpenDetails = () => {
     onClick?.(skillId);
   };
@@ -79,7 +76,7 @@ export const SkillCard = ({
   const tagVariant = categoryToTagVariant(skill.category?.id ?? null);
 
   return (
-    <article className={rootClassName}>
+    <article className={clsx(styles.card, styles[`variant_${variant}`], className)}>
       <div className={styles.like}>
         <LikeButton
           skillId={skillId}

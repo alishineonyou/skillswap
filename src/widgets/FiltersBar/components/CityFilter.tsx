@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import clsx from 'clsx';
 import { Checkbox, Button } from '@/shared/ui';
 import { CheckboxGroup } from '@/shared/ui/CheckboxGroup';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
@@ -59,7 +60,7 @@ export const CityFilter = () => {
         
         {extraCities.length > 0 && (
           <div
-            className={`${styles.extraCitiesWrapper} ${showAllCities ? styles.expanded : ''}`}
+            className={clsx(styles.extraCitiesWrapper, showAllCities && styles.expanded)}
           >
             <div className={styles.extraCitiesInner}>
               {extraCities.map(renderCityRow)}
@@ -78,7 +79,7 @@ export const CityFilter = () => {
             <img
               src={chevronDownIcon}
               alt=""
-              className={`${styles.showAllChevron} ${showAllCities ? styles.showAllChevronExpanded : ''}`}
+              className={clsx(styles.showAllChevron, showAllCities && styles.showAllChevronExpanded)}
               aria-hidden="true"
             />
           }

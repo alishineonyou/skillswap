@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, useCallback } from 'react';
+import clsx from 'clsx';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 
 import { Input } from '@/shared/ui/Input';
@@ -153,7 +154,7 @@ export const Step2Profile = ({
   };
 
   return (
-    <div className={`${styles.wrapper} ${embedded ? styles.wrapperEmbedded : ''}`}>
+    <div className={clsx(styles.wrapper, embedded && styles.wrapperEmbedded)}>
       <div className={styles.left}>
         <div className={styles.avatarSection}>
           <AvatarUpload

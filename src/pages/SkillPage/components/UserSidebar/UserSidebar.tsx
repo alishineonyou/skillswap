@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import clsx from 'clsx';
 
 import { useAppSelector } from '@/app/store/hooks';
 import type { EntityId } from '@/entities/base';
@@ -39,10 +40,8 @@ export const UserSidebar = ({ skillId, className }: UserSidebarProps) => {
     return null;
   }
 
-  const rootClassName = [styles.root, className].filter(Boolean).join(' ');
-
   return (
-    <div className={rootClassName}>
+    <div className={clsx(styles.root, className)}>
       <UserInfo
         userId={data.user.id}
         size="md"

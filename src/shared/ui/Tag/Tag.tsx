@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import clsx from 'clsx';
 import styles from './Tag.module.css';
 
 export type TagVariant = 
@@ -41,18 +42,9 @@ export const Tag = ({
   // Для overflow всегда используем overflow стиль
   const effectiveVariant = isOverflow ? 'overflow' : variant;
 
-  // Собираем классы вручную
-  const classNames = [
-    styles.tag,
-    styles[`tag_${effectiveVariant}`],
-    className
-  ]
-    .filter(Boolean)
-    .join(' ');
-
   return (
     <span
-      className={classNames}
+      className={clsx(styles.tag, styles[`tag_${effectiveVariant}`], className)}
       {...rest}
     >
       {displayText}

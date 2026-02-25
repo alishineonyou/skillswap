@@ -5,6 +5,7 @@ import {
   useId,
   useState,
 } from 'react';
+import clsx from 'clsx';
 
 import styles from './CheckboxGroup.module.css';
 
@@ -132,7 +133,7 @@ export const CheckboxGroup = (props: CheckboxGroupProps) => {
       aria-invalid={!!error}
       aria-labelledby={label ? labelId : undefined}
       aria-describedby={describedByIds}
-      className={`${styles.root} ${styles[orientation]} ${className ?? ''}`.trim()}
+      className={clsx(styles.root, styles[orientation], className)}
       {...rest}
     >
       {label && (

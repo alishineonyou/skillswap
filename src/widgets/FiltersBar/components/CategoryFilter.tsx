@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import clsx from 'clsx';
 import { Checkbox, Button } from '@/shared/ui';
 import { CheckboxGroup } from '@/shared/ui/CheckboxGroup';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
@@ -160,36 +161,26 @@ export const CategoryFilter = () => {
       !allSubsSelected;
     const isExpanded = expandedCategoryIds.has(category.id);
 
-    // Функция для определения класса чекбокса
-    const getCheckboxClassName = () => {
-      let className = styles.categoryCheckbox;
-      
-      if (isIndeterminate) {
-        className += ` ${styles.categoryIndeterminate}`;
-      } else if (isExpanded && !isCategoryChecked) {
-        className += ` ${styles.categoryOpen}`;
-      }
-      
-      return className;
-    };
-
     return (
       <div
         key={category.id}
-        className={hasSubcategories ? styles.categoryRow : undefined}
+        className={clsx(hasSubcategories && styles.categoryRow)}
       >
         {hasSubcategories && (
           <img
             src={chevronDownIcon}
             alt=""
-            className={`${styles.chevronIcon} ${isExpanded ? styles.chevronExpanded : ''}`}
+            className={clsx(styles.chevronIcon, isExpanded && styles.chevronExpanded)}
             aria-hidden="true"
           />
         )}
         
-        {/* Чекбокс категории с динамическим классом */}
         <Checkbox
-          className={getCheckboxClassName()}
+          className={clsx(
+            styles.categoryCheckbox,
+            isIndeterminate && styles.categoryIndeterminate,
+            isExpanded && !isCategoryChecked && styles.categoryOpen
+          )}
           name={`category-${category.id}`}
           value={String(category.id)}
           checked={isCategoryChecked}
@@ -214,7 +205,7 @@ export const CategoryFilter = () => {
 
         {hasSubcategories && (
           <div
-            className={`${styles.subcategoriesWrapper} ${isExpanded ? styles.expanded : ''}`}
+            className={clsx(styles.subcategoriesWrapper, isExpanded && styles.expanded)}
           >
             <div className={styles.subcategoriesInner}>
               <div className={styles.subcategoriesList}>
@@ -278,7 +269,7 @@ export const CategoryFilter = () => {
         {initialCategories.map(renderCategoryRow)}
         {extraCategories.length > 0 && (
           <div
-            className={`${styles.extraCategoriesWrapper} ${showAllCategories ? styles.expanded : ''}`}
+            className={clsx(styles.extraCategoriesWrapper, showAllCategories && styles.expanded)}
           >
             <div className={styles.extraCategoriesInner}>
               {extraCategories.map(renderCategoryRow)}
@@ -296,7 +287,7 @@ export const CategoryFilter = () => {
             <img
               src={chevronDownIcon}
               alt=""
-              className={`${styles.showAllChevron} ${showAllCategories ? styles.showAllChevronExpanded : ''}`}
+              className={clsx(styles.showAllChevron, showAllCategories && styles.showAllChevronExpanded)}
               aria-hidden="true"
             />
           }

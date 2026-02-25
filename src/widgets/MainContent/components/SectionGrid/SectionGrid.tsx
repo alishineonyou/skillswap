@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import type { EntityId } from '@/entities/base';
 import { SkillCard } from '@/widgets/SkillCard';
 import { useInfiniteScroll, INITIAL_VISIBLE_ITEMS } from '@/shared/hooks/useInfiniteScroll';
@@ -32,7 +33,7 @@ export const SectionGrid = ({
   // 1. Бесконечный скролл (наивысший приоритет)
   if (infiniteScroll) {
     return (
-      <div className={`${styles.root} ${className ?? ''}`.trim()}>
+      <div className={clsx(styles.root, className)}>
         {displayedItems.map((skillId) => (
           <SkillCard 
           key={skillId} 
@@ -53,7 +54,7 @@ export const SectionGrid = ({
     const idsToRender = limit != null ? skillIds.slice(0, limit) : skillIds;
     
     return (
-      <div className={`${styles.root} ${className ?? ''}`.trim()}>
+      <div className={clsx(styles.root, className)}>
         {idsToRender.map((skillId) => (
           <SkillCard 
           key={skillId} 
@@ -66,7 +67,7 @@ export const SectionGrid = ({
 
   // 3. Обычный режим (full)
   return (
-    <div className={`${styles.root} ${className ?? ''}`.trim()}>
+    <div className={clsx(styles.root, className)}>
       {skillIds.map((skillId) => (
         <SkillCard 
         key={skillId} 

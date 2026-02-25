@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import { Button, Headline } from '@/shared/ui';
 import { useAppSelector } from '@/app/store/hooks';
 import { selectHasAnyFilters } from '@/features/filters/selectors';
@@ -58,15 +59,15 @@ export const SectionHeader = ({
   const handleClick = isBackMode ? onBackClick : onActionClick;
   const showButton = (isBackMode || (showAction && actionLabel && onActionClick)) && buttonLabel;
 
-  const buttonClassName = isBackMode
-    ? `${styles.actionButton} ${styles.actionButtonBack}` 
-    : effectiveAppearance === 'filtered'
-      ? `${styles.actionButton} ${styles.actionButtonFiltered}`
-      : styles.actionButton;
+  const buttonClassName = clsx(
+    styles.actionButton,
+    isBackMode && styles.actionButtonBack,
+    !isBackMode && effectiveAppearance === 'filtered' && styles.actionButtonFiltered
+  );
 
   return (
     <header className={styles.root}>
-      <div className={`${styles.inner} ${className ?? ''}`.trim()}>
+      <div className={clsx(styles.inner, className)}>
         <Headline level={level} className={styles.title}>
           {displayTitle}
         </Headline>
