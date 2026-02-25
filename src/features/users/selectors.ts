@@ -316,3 +316,60 @@ export const selectCurrentUser = (state: RootState) =>
 
 export const selectIsAuthenticated = (state: RootState) =>
   Boolean(state.users.currentUser);
+
+export const selectPerfectMatches = (currentUserId: EntityId) =>
+  createSelector(
+    [selectUsers, selectSkills],
+    (users, skills): User[] => {
+
+      const teachMap = new Map<EntityId, Set<EntityId>>();
+      skills.forEach(skill => {
+        const set = teachMap.get(skill.userId) ?? new Set();
+        set.add(skill.subcategoryId);
+        teachMap.set(skill.userId, set);
+      });
+
+
+      const learnMap = new Map<EntityId, Set<EntityId>>();
+      users.forEach(user => {
+        learnMap.set(user.id, new Set(user.skillInterests));
+      });
+
+      const currentTeach = teachMap.get(currentUserId) ?? new Set();
+      const currentLearn = learnMap.get(currentUserId) ?? new Set();
+
+      return users.filter(user => {
+        if (user.id === currentUserId) return false;
+
+        const userTeach = teachMap.get(user.id) ?? new Set();
+        const userLearn = learnMap.get(user.id) ?? new Set();
+
+        const canTeachToCurrent = intersectionCount([...userTeach], [...currentLearn]) > 0;
+        const canLearnFromCurrent = intersectionCount([...userLearn], [...currentTeach]) > 0;
+
+        return canTeachToCurrent && canLearnFromCurrent;
+      });
+    }
+  );
+
+export const selectPersonalizedRecommendations = (
+  currentUserId: EntityId,
+  excludedUserIds: EntityId[] = []
+) =>
+  createSelector(
+    [selectSkills, selectUsers],
+    (skills, users): EntityId[] => {
+      const currentUser = users.find(u => u.id === currentUserId);
+      if (!currentUser) return [];
+
+      const interests = new Set(currentUser.skillInterests);
+      const excludedSet = new Set(excludedUserIds);
+
+      const candidateSkills = skills.filter(skill => 
+        interests.has(skill.subcategoryId) && !excludedSet.has(skill.userId)
+      );
+
+      const shuffled = [...candidateSkills].sort(() => Math.random() - 0.5);
+      return shuffled.slice(0, 9).map(s => s.id);
+    }
+  );
