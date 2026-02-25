@@ -27,6 +27,10 @@
   transition: transform 0.2s ease;
 }
 
+.dark-theme .chevron {
+  filter: brightness(0) invert(1);
+}
+
 .chevronOpen {
   transform: rotate(180deg);
 }

@@ -20,7 +20,7 @@ export const AboutPage = () => {
              <div className={style.metainfo}>
                <div 
                  className={style.avatar} 
-                 style={{ backgroundImage: 'url(https://i.pinimg.com/originals/62/bc/dd/62bcdd645783f8948e3f0c0d4958e8a0.jpg)' }}
+                 style={{ backgroundImage: 'url(https://api.dicebear.com/9.x/adventurer/svg?glassesProbability=100&mouth=variant10,variant11,variant13,variant15,variant16,variant17,variant19,variant21,variant22,variant23,variant25,variant26,variant27,variant28,variant29,variant30,variant12,variant18,variant20,variant24&seed=Easton)' }}
                  aria-label="Аватар Алишера"
                  role="img"
                />
@@ -58,7 +58,7 @@ export const AboutPage = () => {
              <div className={style.metainfo}>
                <div 
                  className={style.avatar} 
-                 style={{ backgroundImage: 'url(https://sdelanounas.ru/i/a/w/1/f_aW1nLmdlbGlvcGhvdG8uY29tL3NhbWFyYS80MV9zYW1hcmEuanBnP19faWQ9MTM3NDc3.jpeg)' }}
+                 style={{ backgroundImage: 'url(https://api.dicebear.com/9.x/lorelei/svg?seed=Brian)' }}
                  aria-label="Аватар Германа"
                  role="img"
                />
@@ -77,7 +77,7 @@ export const AboutPage = () => {
              <div className={style.metainfo}>
                <div 
                  className={style.avatar} 
-                 style={{ backgroundImage: 'url(https://img.freepik.com/free-photo/view-moscow-kremlin_1398-4404.jpg)' }}
+                 style={{ backgroundImage: 'url(https://api.dicebear.com/9.x/adventurer/svg?randomizeIds=true&earrings=variant06&earringsProbability=100&eyebrows=variant10&eyes=variant17&featuresProbability=0&glasses[]&glassesProbability=0&hair=long19&hairColor=6a4e35&mouth=variant02&skinColor=ecad80&seed=Eden)' }}
                  aria-label="Аватар Дарьи"
                  role="img"
                />

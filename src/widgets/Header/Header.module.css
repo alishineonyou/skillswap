@@ -55,6 +55,7 @@
 .moonButton {
   background: transparent;
   border: none;
+  cursor: pointer;
 }
 
 .authButtons {
