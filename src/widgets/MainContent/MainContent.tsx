@@ -7,7 +7,8 @@ import { selectSkillsError, selectSkillsStatus } from '@/features/skills/slice';
 import { selectUsersError, selectUsersStatus } from '@/features/users/slice';
 import {
   selectFilteredUsers,
-  UsersSection,
+  selectPerfectMatches,
+  selectPersonalizedRecommendations,
 } from '@/features/users/selectors';
 import { SectionGrid } from '@widgets/MainContent/components/SectionGrid';
 import { SectionHeader } from '@widgets/MainContent/components/SectionHeader';
@@ -23,65 +24,69 @@ import {
   selectSortedSkillIds,
   SortType
 } from '@/features/skills/selectors.ts';
-import { selectSkillType } from '@/features/filters/selectors'; 
+import { selectSkillType } from '@/features/filters/selectors';
+import { AuthService } from '@/features/auth';
 
 const RECOMMENDED_SECTION_LIMIT = 9;
+
+// Объединенный тип для всех возможных секций
+type SectionKey = 'popular' | 'new' | 'recommended' | 'perfect' | null;
 
 export const MainContent = () => {
   const navigate = useNavigate();
   const handleSkillClick = (skillId: EntityId) => {
     navigate(`/skill/${skillId}`);
   };
-  const [selectedSection, setSelectedSection] = useState<UsersSection | null>(null);
+
+  const [selectedSection, setSelectedSection] = useState<SectionKey>(null);
   const [sortType, setSortType] = useState<SortType>('default');
   const mode = useSidebarMode();
 
+  const isAuthenticated = AuthService.isAuthenticated();
+  const currentUser = AuthService.getCurrentUser();
   const users = useAppSelector((state) => state.users.items);
   const skills = useAppSelector((state) => state.skills.items);
-  const skillType = useAppSelector(selectSkillType); 
-  
+  const skillType = useAppSelector(selectSkillType);
+
   const filteredSkillIds = useAppSelector(selectFilteredSkillIds);
   const sortedSkillIds = useAppSelector(state => selectSortedSkillIds(state, sortType));
-  const filteredUsers = useAppSelector(selectFilteredUsers); 
-  
+  const filteredUsers = useAppSelector(selectFilteredUsers);
+
   const usersStatus = useAppSelector(selectUsersStatus);
   const usersError = useAppSelector(selectUsersError);
   const skillsStatus = useAppSelector(selectSkillsStatus);
   const skillsError = useAppSelector(selectSkillsError);
-
   const allPopularSkills = useAppSelector(selectAllPopularSkills).map((s) => s.id);
   const previewPopularSkills = useAppSelector(selectPopularSkills).map((s) => s.id);
-  
+
   const allNewSkills = useAppSelector(selectAllNewSkills).map((s) => s.id);
   const previewNewSkills = useAppSelector(selectNewSkills).map((s) => s.id);
-  
-  const recommendedSkills = useAppSelector(selectRecommendedSkills).map((s) => s.id);
-  
-  const sections = [
-    {
-      key: 'popular' as const,
-      title: 'Популярное',
-      skillIds: selectedSection === 'popular' ? allPopularSkills : previewPopularSkills,
-      variant: 'preview' as const
-    },
-    {
-      key: 'new' as const,
-      title: 'Новое',
-      skillIds: selectedSection === 'new' ? allNewSkills : previewNewSkills,
-      variant: 'preview' as const
-    },
-    {
-      key: 'recommended' as const,
-      title: 'Рекомендуем',
-      skillIds: recommendedSkills,
-      variant: 'full' as const,
-      limit: RECOMMENDED_SECTION_LIMIT,
-    },
-  ];
 
-  const sectionsToRender = selectedSection
-    ? sections.filter((section) => section.key === selectedSection)
-    : sections;
+  const recommendedSkills = useAppSelector(selectRecommendedSkills).map((s) => s.id);
+
+  // Данные для авторизованных
+  const perfectMatches = useAppSelector(
+    currentUser ? selectPerfectMatches(currentUser.id) : () => []
+  );
+
+  const perfectMatchSkillIds = useMemo(() => {
+    return perfectMatches
+      .map(user => skills.find(skill => skill.userId === user.id)?.id)
+      .filter((id): id is number => id !== undefined);
+  }, [perfectMatches, skills]);
+  const perfectMatchPreview = useMemo(
+    () => perfectMatchSkillIds.slice(0, 3),
+    [perfectMatchSkillIds]
+  );
+  const excludedUserIds = useMemo(
+    () => perfectMatches.map(u => u.id),
+    [perfectMatches]
+  );
+  const personalizedRecommendations = useAppSelector(
+    currentUser
+      ? selectPersonalizedRecommendations(currentUser.id, excludedUserIds)
+      : () => []
+  );
 
   const handleBackToMain = () => {
     setSelectedSection(null);
@@ -103,7 +108,7 @@ export const MainContent = () => {
     (usersStatus === 'loading' || skillsStatus === 'loading');
   const errorMessage = usersError ?? skillsError;
 
-  // Логика выбора в зависимости от режима
+  // Логика выбора в зависимости от режима (для фильтров)
   const displaySkillIds = useMemo(() => {
     if (skillType === 'learn') {
       return filteredUsers
@@ -118,8 +123,8 @@ export const MainContent = () => {
     <section className={styles.content}>
       {isLoading ? <p className={styles.stateMessage}>Загрузка данных...</p> : null}
       {errorMessage ? <p className={styles.errorMessage}>Ошибка: {errorMessage}</p> : null}
-
       {mode === 'single' ? (
+        /* РЕЖИМ ФИЛЬТРАЦИИ */
         <>
           <SectionHeader
             title="Подходящие предложения"
@@ -129,14 +134,13 @@ export const MainContent = () => {
             actionLabel={sortType === 'new' ? 'Сначала старые' : 'Сначала новые'}
             onActionClick={handleSortChange}
           />
-
           {displaySkillIds.length === 0 ? (  
             <EmptyState
               title="Ничего не найдено"
               description="Попробуйте изменить фильтры или поисковый запрос."
             />
           ) : (
-            <SectionGrid 
+            <SectionGrid
               skillIds={displaySkillIds}
               onSkillClick={handleSkillClick}
               infiniteScroll={true}
@@ -145,35 +149,137 @@ export const MainContent = () => {
           )}
         </>
       ) : (
+        /* РЕЖИМ СЕКЦИЙ (БЕЗ ФИЛЬТРОВ) */
         <>
-          <ul className={styles.sectionList}>
-            {sectionsToRender.map((section) => {
-              const isSelected = selectedSection === section.key;
-              const isRecommended = section.key === 'recommended';
-
-              return (
-                <li key={section.key} className={styles.sectionListItem}>
+          {isAuthenticated ? (
+            /* АВТОРИЗОВАННЫЙ ПОЛЬЗОВАТЕЛЬ */
+            <ul className={styles.sectionList}>
+              {/* Секция 1: Точные совпадения */}
+              {(!selectedSection || selectedSection === 'perfect') && (
+                <li className={styles.sectionListItem}>
                   <SectionHeader
-                    title={section.title}
+                    title="Точное совпадение"
                     className={styles.sectionHeader}
-                    showAction={!isRecommended && !isSelected}
+                    showAction={!selectedSection && perfectMatchSkillIds.length > 3}
                     actionLabel="Смотреть все"
-                    onActionClick={() => setSelectedSection(section.key)}
-                    isBackMode={isSelected && !isRecommended}
+                    onActionClick={() => setSelectedSection('perfect')}
+                    isBackMode={selectedSection === 'perfect'}
                     onBackClick={handleBackToMain}
                   />
                   <SectionGrid
-                    skillIds={section.skillIds}
+                    skillIds={selectedSection === 'perfect' ? perfectMatchSkillIds : perfectMatchPreview}
                     onSkillClick={handleSkillClick}
-                    variant={isSelected ? 'full' : section.variant}
-                    limit={isSelected ? undefined : section.limit}
-                    infiniteScroll={isSelected}
+                    variant={selectedSection === 'perfect' ? 'full' : 'preview'}
+                    limit={selectedSection === 'perfect' ? undefined : 3}
+                    infiniteScroll={selectedSection === 'perfect'}
                     step={21}
                   />
                 </li>
-              );
-            })}
-          </ul>
+              )}
+              {/* Секция 2: Новые идеи - показываем только если не выбрана другая секция */}
+              {(!selectedSection || selectedSection === 'new') && (
+                <li className={styles.sectionListItem}>
+                  <SectionHeader
+                    title="Новые идеи"
+                    className={styles.sectionHeader}
+                    showAction={!selectedSection && allNewSkills.length > 3}
+                    actionLabel="Смотреть все"
+                    onActionClick={() => setSelectedSection('new')}
+                    isBackMode={selectedSection === 'new'}
+                    onBackClick={handleBackToMain}
+                  />
+                  <SectionGrid
+                    skillIds={selectedSection === 'new' ? allNewSkills : previewNewSkills}
+                    onSkillClick={handleSkillClick}
+                    variant={selectedSection === 'new' ? 'full' : 'preview'}
+                    limit={selectedSection === 'new' ? undefined : 3}
+                    infiniteScroll={selectedSection === 'new'}
+                    step={21}
+                  />
+                </li>
+              )}
+              {/* Секция 3: Рекомендуем - показываем только если не выбрана другая секция */}
+              {(!selectedSection || selectedSection === 'recommended') && (
+                <li className={styles.sectionListItem}>
+                  <SectionHeader
+                    title="Рекомендуем"
+                    className={styles.sectionHeader}
+                    // Без кнопки "Смотреть все", всегда показывает 9 карточек
+                  />
+                  <SectionGrid
+                    skillIds={personalizedRecommendations}
+                    onSkillClick={handleSkillClick}
+                    variant="full"
+                    limit={RECOMMENDED_SECTION_LIMIT}
+                  />
+                </li>
+              )}
+            </ul>
+          ) : (
+            /* НЕАВТОРИЗОВАННЫЙ ПОЛЬЗОВАТЕЛЬ */
+            <ul className={styles.sectionList}>
+              {/* Секция 1: Популярное */}
+              {(!selectedSection || selectedSection === 'popular') && (
+                <li className={styles.sectionListItem}>
+                  <SectionHeader
+                    title="Популярное"
+                    className={styles.sectionHeader}
+                    showAction={!selectedSection && allPopularSkills.length > 3}
+                    actionLabel="Смотреть все"
+                    onActionClick={() => setSelectedSection('popular')}
+                    isBackMode={selectedSection === 'popular'}
+                    onBackClick={handleBackToMain}
+                  />
+                  <SectionGrid
+                    skillIds={selectedSection === 'popular' ? allPopularSkills : previewPopularSkills}
+                    onSkillClick={handleSkillClick}
+                    variant={selectedSection === 'popular' ? 'full' : 'preview'}
+                    limit={selectedSection === 'popular' ? undefined : 3}
+                    infiniteScroll={selectedSection === 'popular'}
+                    step={21}
+                  />
+                </li>
+              )}
+              {/* Секция 2: Новое */}
+              {(!selectedSection || selectedSection === 'new') && (
+                <li className={styles.sectionListItem}>
+                  <SectionHeader
+                    title="Новое"
+                    className={styles.sectionHeader}
+                    showAction={!selectedSection && allNewSkills.length > 3}
+                    actionLabel="Смотреть все"
+                    onActionClick={() => setSelectedSection('new')}
+                    isBackMode={selectedSection === 'new'}
+                    onBackClick={handleBackToMain}
+                  />
+                  <SectionGrid
+                    skillIds={selectedSection === 'new' ? allNewSkills : previewNewSkills}
+                    onSkillClick={handleSkillClick}
+                    variant={selectedSection === 'new' ? 'full' : 'preview'}
+                    limit={selectedSection === 'new' ? undefined : 3}
+                    infiniteScroll={selectedSection === 'new'}
+                    step={21}
+                  />
+                </li>
+              )}
+              {/* Секция 3: Рекомендуем */}
+              {(!selectedSection || selectedSection === 'recommended') && (
+                <li className={styles.sectionListItem}>
+                  <SectionHeader
+                    title="Рекомендуем"
+                    className={styles.sectionHeader}
+                    // Без кнопки "Смотреть все", всегда показывает 9 карточек
+                  />
+                  <SectionGrid
+                    skillIds={recommendedSkills}
+                    onSkillClick={handleSkillClick}
+                    variant="full"
+                    limit={RECOMMENDED_SECTION_LIMIT}
+                  />
+                </li>
+              )}
+            </ul>
+          )}
         </>
       )}
     </section>
