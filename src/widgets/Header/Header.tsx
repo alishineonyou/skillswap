@@ -6,12 +6,8 @@ import { SkillsDropdownMenu } from './components/SkillsDropdownMenu';
 import { UserMenu } from './components/UserMenu/UserMenu';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import styles from './Header.module.css';
-<<<<<<< HEAD
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useTheme } from '@/shared/hooks/useTheme';
-=======
-import { useNavigate, useLocation } from 'react-router-dom'; 
->>>>>>> develop
 
 export const Header = () => {
   const navigate = useNavigate();
@@ -50,15 +46,15 @@ export const Header = () => {
         
         {/* Кнопка смены темы */}
         <button
-  className={styles.moonButton}
-  aria-label="Переключить тему"
-  onClick={toggleTheme}
->
-  <img
-    src={theme === 'light' ? '/src/assets/moon.svg' : '/src/assets/sun.svg'}
-    alt=""
-  />
-</button>
+          className={styles.moonButton}
+          aria-label="Переключить тему"
+          onClick={toggleTheme}
+        >
+          <img
+            src={theme === 'light' ? '/src/assets/moon.svg' : '/src/assets/sun.svg'}
+            alt=""
+          />
+        </button>
 
         {/* Динамическая часть: кнопки входа или меню пользователя */}
         <div className={styles.authSection}>
