@@ -41,21 +41,64 @@
   letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.navLink:hover {
+  color: var(--color-primary, #508826);
 }
 
 .chevronIcon {
   align-self: center;
   margin-left: 4px;
+  color: var(--text-color, #253017);
+  transition: color 0.2s ease;
+}
+
+.navList li:hover .chevronIcon {
+  color: var(--color-primary, #508826);
 }
 
 .input {
   width: 100%;
 }
 
-.moonButton {
+/* Кнопка темы (обновленная) */
+.themeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   background: transparent;
   border: none;
+  border-radius: 50%;
   cursor: pointer;
+  color: var(--text-color, #253017);
+  transition: all 0.3s ease;
+}
+
+.themeButton:hover {
+  color: var(--color-primary, #508826);
+  transform: rotate(15deg);
+}
+
+.themeIcon {
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); /* пружинистая анимация */
+}
+
+.themeIcon.sun {
+  transform: rotate(180deg);
+}
+
+.themeButton:hover .themeIcon {
+  transform: rotate(30deg);
+}
+
+.themeButton:hover .themeIcon.sun {
+  transform: rotate(210deg); /* 180 + 30 */
 }
 
 .authButtons {
@@ -65,13 +108,3 @@
   max-height: 48px;
 }
 
-.loginButton {
-  width: 92px;
-  color: #333;
-  border: 1px solid var(--color-accent, #abd27a);
-}
-
-.registerButton {
-  background-color: var(--color-accent, #abd27a);
-  border: none;
-}

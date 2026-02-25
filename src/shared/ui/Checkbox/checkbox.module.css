@@ -44,7 +44,7 @@
   outline: 2px solid transparent;
   outline-offset: 2px;
   background: var(--base-color, #fff);
-  border: 2px solid var(--checkbox-border, #000);
+  border: 2px solid var(--text-color, #253017);
   border-radius: 6px;
   transition:
     background-color 0.15s ease,

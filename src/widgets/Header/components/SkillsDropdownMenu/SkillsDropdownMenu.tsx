@@ -10,8 +10,8 @@ import {
 import { closeSkillsMenu } from '@/features/ui/slice'; 
 import type { EntityId } from '@/entities/base';
 import { MenuPanel } from './components/MenuPanel';
+import { Icon } from '@/shared/ui/Icon'; 
 import styles from './SkillsDropdownMenu.module.css';
-import chevronDownIcon from '@/assets/chevron-down.svg';
 
 export interface SkillsDropdownMenuProps {
   /** Дополнительные классы для кнопки */
@@ -24,7 +24,6 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
   const location = useLocation();
   const categories = useAppSelector(selectCategoriesWithSubcategories);
   
-  // Состояние из Redux для программного открытия
   const shouldOpenFromRedux = useAppSelector(state => state.ui?.isSkillsMenuOpen);
   
   const [isOpen, setIsOpen] = useState(false);
@@ -33,12 +32,10 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  // Загрузка категорий при монтировании
   useEffect(() => {
     dispatch(initializeCategories());
   }, [dispatch]);
 
-  // Обновление позиции меню
   const updatePosition = () => {
     if (buttonRef.current) {
       const rect = buttonRef.current.getBoundingClientRect();
@@ -50,18 +47,15 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
     }
   };
 
-  // закрытие по клику вне и Esc
   useEffect(() => {
     if (!isOpen) return;
 
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as Node;
       
-      // Проверяем, есть ли клик внутри кнопки или меню
       const isClickInsideButton = buttonRef.current?.contains(target);
       const isClickInsideMenu = menuRef.current?.contains(target);
       
-      // Если клик НЕ внутри кнопки И НЕ внутри меню — закрываем
       if (!isClickInsideButton && !isClickInsideMenu) {
         handleClose();
       }
@@ -73,7 +67,6 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
       }
     };
 
-    // Добавляем слушатели
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('keydown', handleEscape);
 
@@ -83,7 +76,6 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
     };
   }, [isOpen]);
 
-  // Обновление позиции при ресайзе
   useEffect(() => {
     if (!isOpen) return;
 
@@ -95,7 +87,6 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
     return () => window.removeEventListener('resize', handleResize);
   }, [isOpen]);
 
-  // Обновление позиции при скролле
   useEffect(() => {
     if (!isOpen) return;
 
@@ -107,27 +98,19 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
     return () => window.removeEventListener('scroll', handleScroll, true);
   }, [isOpen]);
 
-  // Открытие меню
   const handleOpen = useCallback(() => {
-  updatePosition();
-  setIsOpen(true);
-}, []);
+    updatePosition();
+    setIsOpen(true);
+  }, []);
 
-  // Обработка программного открытия из футера
   useEffect(() => {
     if (shouldOpenFromRedux) {
-      // Прокрутка наверх
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      
-      // Открываем меню
       handleOpen();
-      
-      // Сбрасываем флаг
       dispatch(closeSkillsMenu());
     }
   }, [shouldOpenFromRedux, dispatch, handleOpen]);
 
-  // Закрытие меню
   const handleClose = () => {
     setIsOpen(false);
   };
@@ -169,11 +152,10 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
         aria-label="Все навыки"
       >
         <span>Все навыки</span>
-        <img
-          src={chevronDownIcon}
-          alt=""
+        <Icon
+          name="chevron-down"
           className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ''}`}
-          aria-hidden="true"
+          size={24}
         />
       </button>
 
