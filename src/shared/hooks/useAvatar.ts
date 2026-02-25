@@ -31,15 +31,17 @@ export const useAvatar = ({
 }: UseAvatarProps) => {
   const avatarUrl = useMemo(() => {
     try {
-      const seed = avatarSeed ?? emailToSeed(email);
+      const normalizedSeed =
+        typeof avatarSeed === 'string' && avatarSeed.trim().length > 0 ? avatarSeed : null;
+      const seed = normalizedSeed ?? emailToSeed(email);
 
       // Базовые настройки для всех
-      const baseOptions: Record<string, any> = {
+      const baseOptions = {
         seed,
         size,
         radius: 50,
+        backgroundColor: ['#DEEBC5', '#EBE5C5'],
         skinColor: ['f2d3b1', 'ecad80'],
-        backgroundColor: ['ffdfbf', 'b6e3f4'],
       };
 
       // Добавляем настройки в зависимости от пола
@@ -47,7 +49,7 @@ export const useAvatar = ({
       if (gender === 'female') {
         genderOptions = {
           hair: ['long06', 'long07', 'long08', 'long09', 'long11', 'long12', 'long13', 'long16', 'long18', 'long19'],
-          mouth: ['variant01', 'variant02', 'variant05', 'variant06', 'variant10', 'variant12', 'variant13', 'variant17', 'variant18', 'variant19'],
+          mouth: ['variant01', 'variant02', 'variant05', 'variant06', 'variant10', 'variant12', 'variant17', 'variant18', 'variant19'],
           earrings: ['variant01', 'variant02'], 
           earringsProbability: 30,
         };

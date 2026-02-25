@@ -1,22 +1,22 @@
 .root {
   display: flex;
   flex-direction: column;
-  gap: 1.17rem;
+  gap: 1.5rem;
 }
 
 .social {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 1rem;
 }
 
 .socialButton {
   flex-shrink: 0;
   gap: 0.75rem;
   justify-content: center;
-  font-family: var(--font-family-body);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-regular);
+  font-family: var(--font-family-body, 'Roboto');
+  font-size: var(--font-size-sm, 16px);
+  font-weight: var(--font-weight-regular, 400);
   border-color: var(--color-input-border);
 }
 
@@ -31,19 +31,21 @@
   flex: 1;
   height: 1px;
   content: '';
-  background-color: var(--color-button-muted);
+  background-color: var(--color-disabled);
 }
 
 .dividerText {
-  font-family: var(--font-family-body);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-regular);
+  font-family: var(--font-family-body, 'Roboto');
+  font-size: var(--font-size-sm, 16px);
+  font-weight: var(--font-weight-regular, 400);
   color: var(--text-color);
-  letter-spacing: 0.1em;
 }
 
 .fields {
   display: flex;
   flex-direction: column;
-  gap: 0.82rem;
+}
+
+.submitButton {
+  margin-top: 8px;
 }

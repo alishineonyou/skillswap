@@ -9,12 +9,11 @@
 }
 
 .inputLabel {
-  font-family: var(--font-family-base, 'Roboto', sans-serif);
+  font-family: var(--font-family-body, 'Roboto');
   font-size: var(--font-size-sm, 16px);
   font-weight: var(--font-weight-regular, 400);
   line-height: 24px;
   color: var(--text-color, #253017);
-  letter-spacing: 0.02em;
 }
 
 .inputContainer {
@@ -22,7 +21,7 @@
   display: flex;
   align-items: center;
   min-height: 48px;
-  padding: 12px;
+  padding: 12px 20px;
   background-color: var(--base-color, #fff);
   border: 1px solid var(--color-input-border, #69735D);
   border-radius: 10px;
@@ -56,11 +55,10 @@
 
 .inputField {
   flex: 1;
-  font-family: var(--font-family-base, 'Roboto', sans-serif);
+  font-family: var(--font-family-body, 'Roboto');
   font-size: var(--font-size-sm, 16px);
   color: var(--text-color, #253017);
-  letter-spacing: 0.02em;
-  caret-color: var(--color-input-caret, #508826);
+  caret-color: var(--color-link-button, #508826);
   outline: none;
   background: transparent;
   border: none;
@@ -118,7 +116,7 @@
 
 .inputHelper {
   min-height: 13px;
-  font-family: var(--font-family-base, 'Roboto', sans-serif);
+  font-family: var(--font-family-body);
   font-size: var(--font-size-xs, 12px);
   font-weight: var(--font-weight-regular, 400);
   line-height: 16px;
@@ -130,7 +128,7 @@
 }
 
 .helperSuccess {
-  color: var(--color-input-caret);
+  color: var(--color-link-button);
 }
 
 .inputIcon {

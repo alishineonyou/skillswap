@@ -30,17 +30,17 @@
 
 .category {
   margin: 4px 0 20px;
+  font-family: var(--font-family-body, 'Roboto');
   font-size: var(--caption-font-size, 12px);
   font-weight: var(--font-weight-regular, 400);
   line-height: var(--caption-line-height, 16px);
   color: var(--color-input-border, #69735d);
-  font-family: var(--font-family-base, 'Roboto');
   letter-spacing: 0.03em;
 }
 
 .description {
   margin: 0 0 28px;
-  font-family: var(--font-family-base, 'Roboto');
+  font-family: var(--font-family-body, 'Roboto');
   font-weight: var(--font-weight-regular, 400);
   line-height: var(--body-line-height, 24px);
 }
@@ -50,8 +50,8 @@
   top: 16px;
   right: 16px;
   display: flex;
-  justify-content: end;
   gap: 16px;
+  justify-content: end;
   margin: 0 0 24px;
 }
 

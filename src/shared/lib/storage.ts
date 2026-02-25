@@ -1,9 +1,11 @@
 import type { AuthUser, StoredAuthUser } from '@/features/auth/types';
+import type { Skill } from '@/entities/skill/types'; // 👈 импортируем тип Skill
 
 export const USERS = 'USERS';
 export const SKILLS = 'SKILLS';
 export const CURRENT_USER = 'CURRENT_USER';
 export const AUTH_TOKEN = 'AUTH_TOKEN';
+export const AUTH_SESSION_EVENT = 'skillswap:auth-session-changed';
 
 const getStorage = (): Storage | null => {
   if (typeof window === 'undefined') {
@@ -84,7 +86,7 @@ export const loadUsers = (): StoredAuthUser[] => {
 };
 
 // ========== SKILLS ==========
-export const saveSkills = (skills: any[]): void => {
+export const saveSkills = (skills: Skill[]): void => { 
   const storage = getStorage();
   if (!storage) return;
 
@@ -95,13 +97,13 @@ export const saveSkills = (skills: any[]): void => {
   }
 };
 
-export const loadSkills = (): any[] => {
+export const loadSkills = (): Skill[] => { 
   const storage = getStorage();
   if (!storage) return [];
 
   try {
     const parsed = safeParse<unknown>(storage.getItem(SKILLS), []);
-    return Array.isArray(parsed) ? parsed : [];
+    return Array.isArray(parsed) ? parsed as Skill[] : [];
   } catch {
     return [];
   }
@@ -114,6 +116,9 @@ export const setCurrentUser = (user: AuthUser): void => {
 
   try {
     storage.setItem(CURRENT_USER, JSON.stringify(user));
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new Event(AUTH_SESSION_EVENT));
+    }
   } catch {
     // noop
   }
@@ -143,6 +148,9 @@ export const clearCurrentUser = (): void => {
   try {
     storage.removeItem(CURRENT_USER);
     storage.removeItem(AUTH_TOKEN);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new Event(AUTH_SESSION_EVENT));
+    }
   } catch {
     // noop
   }

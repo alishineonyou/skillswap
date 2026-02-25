@@ -12,6 +12,8 @@ export interface RegistrationData {
   dateOfBirth?: string;
   gender?: 'male' | 'female' | 'other';
   cityId?: EntityId;
+  selectedCategories: number[];        // ← добавлено
+  selectedSubcategories: number[];     // ← добавлено
   skillInterests: Array<{
     categoryId: EntityId;
     subcategoryIds: EntityId[];
@@ -28,7 +30,7 @@ export interface RegistrationData {
 }
 
 export type Step1Data = Pick<RegistrationData, 'email' | 'password'>;
-export type Step2Data = Pick<RegistrationData, 'avatarSeed' | 'name' | 'dateOfBirth' | 'gender' | 'cityId' | 'skillInterests'>;
+export type Step2Data = Pick<RegistrationData, 'avatarSeed' | 'name' | 'dateOfBirth' | 'gender' | 'cityId' | 'selectedCategories' | 'selectedSubcategories' | 'skillInterests'>;
 export type Step3Data = Pick<RegistrationData, 'teachSkill'>;
 
 export interface StepProps {
@@ -56,6 +58,8 @@ const initialData: RegistrationData = {
   password: '',
   avatarSeed: null,  
   name: '',
+  selectedCategories: [],        
+  selectedSubcategories: [],
   skillInterests: [],
   teachSkill: {
     name: '',
@@ -100,7 +104,7 @@ export const useRegistration = (): UseRegistrationReturn => {
       case 1:
         return !!(data.email && data.password && data.password.length >= 8);
       case 2:
-        return !!(data.name && data.skillInterests.length > 0);
+        return !!(data.name && data.selectedCategories.length > 0); // ← используем selectedCategories
       case 3:
         return !!(data.teachSkill.name && data.teachSkill.categoryId > 0 &&
           data.teachSkill.subcategoryId > 0);

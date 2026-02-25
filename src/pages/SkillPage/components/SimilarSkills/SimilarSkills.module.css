@@ -4,7 +4,7 @@
 }
 
 .title {
-  margin: 0 0 1.7rem 0; 
+  margin: 0 0 1.7rem; 
   font-family: var(--font-family-heading);
   font-size: var(--heading-h2-font-size);
   font-weight: var(--font-weight-medium);
@@ -42,7 +42,7 @@
   height: 2rem; /* 32px */
   padding: 0;
   cursor: pointer;
-  background-color: var(--color-button-muted);
+  background-color: var(--color-disabled);
   border: none;
   border-radius: 50%;
   transform: translateY(-50%);

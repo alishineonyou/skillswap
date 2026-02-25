@@ -6,8 +6,8 @@
 
 .title {
   margin: 0;
-  font-family: var(--font-family-base, Roboto, sans-serif);
-  font-size: 24px;
+  font-family: var(--font-family-heading, 'Jost');
+  font-size: var(--heading-h2-font-size, 24px);
   font-weight: var(--font-weight-medium, 500);
   line-height: 28px;
   color: var(--text-color, #253017);
@@ -15,7 +15,7 @@
 
 .text {
   margin: 0;
-  font-family: var(--font-family-base, Roboto, sans-serif);
+  font-family: var(--font-family-body, 'Roboto');
   font-size: var(--font-size-sm, 16px);
   font-weight: var(--font-weight-regular, 400);
   color: var(--text-color, #253017);
@@ -42,11 +42,9 @@
 }
 
 .avatar {
-  flex-shrink: 0; /* предотвращает сжатие аватара */
+  flex-shrink: 0; 
   width: 100px;
   height: 100px;
-
-  /* Опционально: добавим фон на случай, если изображение не загрузится */
   background-color: #f0f0f0;
   background-repeat: no-repeat;
   background-position: center;

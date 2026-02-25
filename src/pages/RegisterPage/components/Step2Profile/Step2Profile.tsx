@@ -3,6 +3,7 @@ import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 
 import { Input } from '@/shared/ui/Input';
 import { Select } from '@/shared/ui/Select';
+import { DropDownCity } from '@/shared/ui/DropDownCity'; 
 import { Dropdown } from '@/shared/ui/Dropdown';
 import { Button } from '@/shared/ui/Button';
 import { DatePicker } from '@/shared/ui/DatePicker/DatePicker';
@@ -12,7 +13,6 @@ import { AvatarUpload } from './components/AvatarUpload';
 import {
   initializeCities,
   selectCities,
-  selectCitiesLoading,
 } from '@/features/cities/slice';
 
 import {
@@ -26,18 +26,29 @@ import type { StepProps } from '../../types';
 import styles from './Step2Profile.module.css';
 import userInfoIllustration from '@/assets/user-info.svg';
 
-export const Step2Profile = ({ data, onUpdate, onNext, onBack }: StepProps) => {
+type Step2ProfileProps = StepProps & {
+  embedded?: boolean;
+};
+
+export const Step2Profile = ({
+  data,
+  onUpdate,
+  onNext,
+  onBack,
+  embedded = false,
+}: Step2ProfileProps) => {
   const dispatch = useAppDispatch();
 
   const cities = useAppSelector(selectCities);
-  const citiesLoading = useAppSelector(selectCitiesLoading);
-
   const categories = useAppSelector(selectCategories);
   const subcategories = useAppSelector(selectSubcategories);
 
   const [errors, setErrors] = useState({
     name: '',
-    category: '',
+    dateOfBirth: '',
+    gender: '',
+    cityId: '',
+    categories: '',
     subcategories: '',
   });
 
@@ -46,14 +57,29 @@ export const Step2Profile = ({ data, onUpdate, onNext, onBack }: StepProps) => {
     dispatch(initializeCategories());
   }, [dispatch]);
 
-  const selectedCategoryId: number = data.skillInterests[0]?.categoryId ?? 0;
-  const selectedSubcategoryIds: number[] =
-    data.skillInterests[0]?.subcategoryIds ?? [];
+  // Раздельное хранение категорий и подкатегорий
+  const [selectedCategories, setSelectedCategories] = useState<number[]>(
+    data.selectedCategories ?? []
+  );
+  const [selectedSubcategories, setSelectedSubcategories] = useState<number[]>(
+    data.selectedSubcategories ?? []
+  );
 
-  const filteredSubcategories = useMemo(() => {
-    if (!selectedCategoryId) return [];
-    return subcategories.filter((s) => s.categoryId === selectedCategoryId);
-  }, [subcategories, selectedCategoryId]);
+  // Обновляем данные в родителе при изменении
+  useEffect(() => {
+    onUpdate({
+      selectedCategories,
+      selectedSubcategories,
+    });
+  }, [selectedCategories, selectedSubcategories, onUpdate]);
+
+  // Фильтруем подкатегории по выбранным категориям
+  const availableSubcategories = useMemo(() => {
+    if (selectedCategories.length === 0) return [];
+    return subcategories.filter(sub => 
+      selectedCategories.includes(sub.categoryId)
+    );
+  }, [subcategories, selectedCategories]);
 
   const handleAvatarChange = useCallback(
     (seed: string | null) => {
@@ -66,59 +92,59 @@ export const Step2Profile = ({ data, onUpdate, onNext, onBack }: StepProps) => {
     onUpdate({ name: e.target.value });
   };
 
+  const handleAboutChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    onUpdate({ about: e.target.value });
+  };
+
   const handleDateChange = (value: string) => {
     onUpdate({ dateOfBirth: value });
   };
 
   const handleGenderChange = (value: string) => {
-    onUpdate({ gender: value as 'male' | 'female' | 'other' | undefined });
+    onUpdate({ gender: value as 'male' | 'female' | 'other' });
   };
 
-  const handleCityChange = (cityId: string) => {
-    onUpdate({ cityId: cityId ? Number(cityId) : undefined });
+   const handleCityChange = (value: string) => {
+    onUpdate({ cityId: value ? Number(value) : undefined });
   };
 
-  const handleCategoryChange = (categoryIds: string[]) => {
-    const id = Number(categoryIds[0] ?? 0);
-    onUpdate({
-      skillInterests: [
-        {
-          categoryId: id,
-          subcategoryIds: [],
-        },
-      ],
-    });
+  const handleCategoriesChange = (categoryIds: string[]) => {
+    const ids = categoryIds.map(Number);
+    setSelectedCategories(ids);
+    
+    // Очищаем подкатегории, которые не относятся к выбранным категориям
+    setSelectedSubcategories(prev => 
+      prev.filter(subId => {
+        const sub = subcategories.find(s => s.id === subId);
+        return sub && ids.includes(sub.categoryId);
+      })
+    );
   };
 
   const handleSubcategoriesChange = (subIds: string[]) => {
-    const ids = subIds.map(Number);
-    onUpdate({
-      skillInterests: [
-        {
-          categoryId: selectedCategoryId,
-          subcategoryIds: ids,
-        },
-      ],
-    });
+    setSelectedSubcategories(subIds.map(Number));
   };
 
   const validate = () => {
     const newErrors = {
       name: '',
-      category: '',
+      dateOfBirth: '',
+      gender: '',
+      cityId: '',
+      categories: '',
       subcategories: '',
     };
 
     if (!data.name.trim()) newErrors.name = 'Введите имя';
-    if (!selectedCategoryId) newErrors.category = 'Выберите категорию';
-    if (selectedSubcategoryIds.length === 0)
-      newErrors.subcategories = 'Выберите хотя бы одну подкатегорию';
+    if (!data.dateOfBirth) newErrors.dateOfBirth = 'Выберите дату рождения';
+    if (!data.gender) newErrors.gender = 'Выберите пол';
+    if (!data.cityId) newErrors.cityId = 'Выберите город';
+    if (selectedCategories.length === 0) newErrors.categories = 'Выберите хотя бы одну категорию';
+    if (selectedSubcategories.length === 0) newErrors.subcategories = 'Выберите хотя бы одну подкатегорию';
 
     setErrors(newErrors);
 
-    return (
-      !newErrors.name && !newErrors.category && !newErrors.subcategories
-    );
+    return !Object.values(newErrors).some(error => error !== '');
   };
 
   const handleSubmit = () => {
@@ -127,16 +153,22 @@ export const Step2Profile = ({ data, onUpdate, onNext, onBack }: StepProps) => {
   };
 
   return (
-    <div className={styles.wrapper}>
+    <div className={`${styles.wrapper} ${embedded ? styles.wrapperEmbedded : ''}`}>
       <div className={styles.left}>
-        <AvatarUpload
-          email={data.email}
-          gender={data.gender}
-          value={data.avatarSeed}
-          onChange={handleAvatarChange}
-        />
+        <div className={styles.avatarSection}>
+          <AvatarUpload
+            email={data.email}
+            gender={data.gender}
+            value={data.avatarSeed}
+            onChange={handleAvatarChange}
+            variant="iconOnly"
+            avatarSize={164}
+          />
+        </div>
+        <p className={styles.avatarCaption}>
+          Аватар генерируется автоматически. <br />Нажимайте на кнопку чтобы изменить
+        </p>
 
-        {/* Белый контейнер вокруг всех полей */}
         <div className={styles.formContainer}>
           <Input
             label="Имя"
@@ -144,6 +176,7 @@ export const Step2Profile = ({ data, onUpdate, onNext, onBack }: StepProps) => {
             value={data.name}
             onChange={handleNameChange}
             error={errors.name}
+            hideHelper={!errors.name}
           />
 
           <div className={styles.row}>
@@ -152,6 +185,9 @@ export const Step2Profile = ({ data, onUpdate, onNext, onBack }: StepProps) => {
               value={data.dateOfBirth || ''}
               onChange={handleDateChange}
               placeholder="дд.мм.гггг"
+              error={errors.dateOfBirth}
+              instantSave={true}      
+              closeOnSelect={true}    
             />
 
             <div className={styles.genderWrapper}>
@@ -161,52 +197,72 @@ export const Step2Profile = ({ data, onUpdate, onNext, onBack }: StepProps) => {
                 value={data.gender || ''}
                 onChange={handleGenderChange}
                 options={[
-                  { value: '', label: 'Не указан' },
                   { value: 'male', label: 'Мужской' },
                   { value: 'female', label: 'Женский' },
                   { value: 'other', label: 'Другое' },
                 ]}
+                error={errors.gender}
               />
             </div>
           </div>
 
-          <Select
-            size="long"
+          <DropDownCity
             label="Город"
             value={data.cityId ? String(data.cityId) : ''}
             onChange={handleCityChange}
-            placeholder={citiesLoading ? 'Загрузка...' : 'Не указан'}
             options={cities.map((c) => ({
               value: String(c.id),
               label: c.name,
             }))}
+            placeholder="Не указан"
+            error={errors.cityId}
+            minSearchLength={1}
+            maxResults={50}
           />
 
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="about">
+              О себе
+            </label>
+            <textarea
+              id="about"
+              className={styles.textarea}
+              placeholder="Расскажите немного о себе"
+              value={data.about || ''}
+              onChange={handleAboutChange}
+              rows={3}
+            />
+          </div>
+
           <Dropdown
-            mode="single"
-            label="Категория навыка, которому хотите научиться"
-            placeholder="Выберите категорию"
-            value={selectedCategoryId ? [String(selectedCategoryId)] : []}
-            onChange={handleCategoryChange}
+            mode="multiple"
+            label="Категории, которым хотите научиться"
+            placeholder="Выберите категории"
+            value={selectedCategories.map(String)}
+            onChange={handleCategoriesChange}
             options={categories.map((c) => ({
               value: String(c.id),
               label: c.name,
             }))}
-            error={errors.category}
+            error={errors.categories}
+            showCounter={true}
+            counterText="Выбрано: {count}"
           />
 
           <Dropdown
             mode="multiple"
-            label="Подкатегория"
-            placeholder="Выберите подкатегорию"
-            disabled={!selectedCategoryId}
-            value={selectedSubcategoryIds.map(String)}
+            label="Подкатегории"
+            placeholder="Выберите подкатегории"
+            disabled={selectedCategories.length === 0}
+            value={selectedSubcategories.map(String)}
             onChange={handleSubcategoriesChange}
-            options={filteredSubcategories.map((s) => ({
-              value: String(s.id),
-              label: s.name,
+            options={availableSubcategories.map((sub) => ({
+              value: String(sub.id),
+              label: sub.name,
             }))}
             error={errors.subcategories}
+            showCounter={true}
+            counterText="Выбрано: {count}"
           />
 
           <div className={styles.buttons}>
@@ -221,19 +277,21 @@ export const Step2Profile = ({ data, onUpdate, onNext, onBack }: StepProps) => {
         </div>
       </div>
 
-      <div className={styles.right}>
-        <div className={styles.infoContainer}>
-          <img src={userInfoIllustration} className={styles.illustrationImage} alt="" />
-          <div className={styles.infoText}>
-            <h3 className={styles.infoTitle}>
-              Расскажите немного о себе
-            </h3>
-            <p className={styles.infoSubtitle}>
-              Это поможет другим людям лучше вас узнать, чтобы выбрать для обмена
-            </p>
+      {!embedded && (
+        <div className={styles.right}>
+          <div className={styles.infoContainer}>
+            <img src={userInfoIllustration} className={styles.illustrationImage} alt="" />
+            <div className={styles.infoText}>
+              <h3 className={styles.infoTitle}>
+                Расскажите немного о себе
+              </h3>
+              <p className={styles.infoSubtitle}>
+                Это поможет другим людям лучше вас узнать, чтобы выбрать для обмена
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };

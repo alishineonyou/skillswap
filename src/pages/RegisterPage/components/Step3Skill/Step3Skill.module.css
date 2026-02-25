@@ -13,10 +13,18 @@
   min-height: 0;
 }
 
+.columnsEmbedded {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.columnsEmbedded .left {
+  max-width: none;
+}
+
 .left {
   min-width: 0;
   max-width: 556px;
-  padding: 48px 60px;
   background: var(--base-color);
   border-radius: var(--border-modal-radius);
 }
@@ -61,7 +69,7 @@
 
 .textarea:focus {
   outline: none;
-  border-color: var(--color-input-caret);
+  border-color: var(--color-link-button);
 }
 
 .actions {

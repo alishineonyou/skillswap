@@ -10,11 +10,11 @@
 .left {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  background: var(--base-color, #fff);
+  justify-content: center;
   max-width: 100%;
   padding: 121px 60px;
+  background: var(--base-color, #fff);
 }
 
 /* Social buttons section */
@@ -22,28 +22,28 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-bottom: 24px;
   width: 436px;
   max-width: 100%;
+  margin-bottom: 24px;
 }
 
 .socialButton {
+  box-sizing: border-box;
   display: flex;
+  gap: 12px;
   align-items: center;
   justify-content: center;
-  gap: 12px;
   width: 100%;
   padding: 14px;
-  border: 1px solid var(--color-input-border, #69735d);
-  border-radius: 12px;
-  background: var(--base-color, #fff);
-  cursor: pointer;
-  font-weight: var(--font-weight-regular, 400);
   font-size: var(--font-size-sm, 16px);
-  color: var(--text-color, #253017);
-  transition: background-color 0.2s;
+  font-weight: var(--font-weight-regular, 400);
   line-height: var(--heading-h3-line-height, 24px);
-  box-sizing: border-box;
+  color: var(--text-color, #253017);
+  cursor: pointer;
+  background: var(--base-color, #fff);
+  border: 1px solid var(--color-input-border, #69735d);
+  border-radius: var(--border-modal-radius, 12px);
+  transition: background-color 0.2s;
 }
 
 .socialButton:hover {
@@ -59,28 +59,28 @@
 .divider {
   display: flex;
   align-items: center;
+  width: 436px;
+  max-width: 100%;
   margin-bottom: 14px;
-  color: var(--text-color, #253017);
   font-size: var(--font-size-sm, 16px);
   font-weight: var(--font-weight-regular, 400);
   line-height: var(--heading-h3-line-height, 24px);
-  width: 436px;
-  max-width: 100%;
+  color: var(--text-color, #253017);
 }
 
 .divider::before,
 .divider::after {
-  content: '';
   flex: 1;
   height: 1px;
-  background: var(--color-button-muted, #e4e8df);
+  content: '';
+  background: var(--color-disabled, #e4e8df);
 }
 
 .divider span {
   margin: 0 12px;
-  color: var(--text-color, #253017);
+  font-family: var(--font-family-body, 'Roboto');
   font-size: var(--font-size-sm, 16px);
-  font-family: var(--font-family-base, 'Roboto');
+  color: var(--text-color, #253017);
 }
 
 /* FORM */
@@ -92,16 +92,16 @@ form {
 .field {
   display: flex;
   flex-direction: column;
-  margin-bottom: 20px;
   width: 100%;
+  margin-bottom: 20px;
 }
 
 .field label {
-  font-size: var(--font-size-sm, 16px);
   margin-bottom: 6px;
-  color: var(--text-color, #253017);
+  font-family: var(--font-family-body, 'Roboto');
+  font-size: var(--font-size-sm, 16px);
   font-weight: var(--font-weight-regular, 400);
-  font-family: var(--font-family-base, 'Roboto');
+  color: var(--text-color, #253017);
 }
 
 .field input:focus {
@@ -110,31 +110,31 @@ form {
 }
 
 .field input::placeholder {
-  color: var(--color-caption, #8e8e93);
+  font-family: var(--font-family-body, 'Roboto');
   font-size: var(--font-size-sm, 16px);
-  font-family: var(--font-family-base, 'Roboto');
+  color: var(--color-caption, #8e8e93);
 }
 
 .field input:-webkit-autofill,
 .field input:-webkit-autofill:hover,
 .field input:-webkit-autofill:focus,
 .field input:-webkit-autofill:active {
-  -webkit-box-shadow: 0 0 0 30px transparent inset !important;
-  -webkit-text-fill-color: var(--text-color, #253017) !important;
-  transition: background-color 5000s ease-in-out 0s;
   caret-color: var(--text-color, #253017);
   background-color: transparent !important;
+  box-shadow: 0 0 0 30px transparent inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+  -webkit-text-fill-color: var(--text-color, #253017) !important;
 }
 
 .authError {
-  background: #fff2f0;
-  border: 1px solid #ffccc7;
-  border-radius: 12px;
   padding: 12px;
   margin-bottom: 20px;
-  color: var(--color-error, #bf3920);
   font-size: var(--font-size-xs, 12px);
+  color: var(--color-error, #bf3920);
   text-align: center;
+  background: #fff2f0;
+  border: 1px solid #ffccc7;
+  border-radius: var(--border-modal-radius, 12px);
 }
 
 .passwordWrapper {
@@ -143,35 +143,35 @@ form {
 
 /* RIGHT */
 .right {
-  background: var(--base-color, #fff);
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   text-align: center;
+  background: var(--base-color, #fff);
 }
 
 .right img {
-  max-width: 100%;
   width: 320px;
+  max-width: 100%;
   margin-bottom: 40px;
 }
 
 .welcomeTitle {
-  font-family: Jost;
+  margin-block-end: 10px;
+  font-family: var(--font-family-heading, 'Jost');
   font-size: var(--font-size-lg, 24px);
   font-weight: var(--font-weight-medium, 500);
   line-height: var(--heading-h2-line-height, 28px);
-  margin-block-end: 10px;
   color: var(--text-color, #253017);
 }
 
 .description {
-  font-size: 16px;
-  color: var(--text-color, #253017);
   max-width: 360px;
-  line-height: 1.6;
   margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-color, #253017);
 }
 
 .submitButton {

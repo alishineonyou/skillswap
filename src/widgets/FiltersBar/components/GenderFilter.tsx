@@ -18,9 +18,20 @@ export const GenderFilter = () => {
   };
 
   return (
-    <RadioGroup name="gender" label="Пол автора" value={selectedGender} onChange={handleChange}>
+    <RadioGroup 
+      name="gender" 
+      label="Пол автора" 
+      value={selectedGender} 
+      onChange={handleChange}
+      orientation="vertical" 
+    >
       {OPTIONS.map((option) => (
-        <Radio name="gender" key={option.value} value={option.value} label={option.label} />
+        <Radio 
+          key={option.value} 
+          value={option.value}
+        >
+          {option.label}
+        </Radio>
       ))}
     </RadioGroup>
   );

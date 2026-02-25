@@ -1,11 +1,10 @@
-/* Чекбокс категории: минус при indeterminate (развернута, не все подкатегории выбраны).
-   Класс применяется только при isIndeterminate, иначе используются базовые стили checkbox. */
-.categoryCheckbox[data-indeterminate='true'] input + span {
+/* Чекбокс категории: минус при indeterminate (развернута, не все подкатегории выбраны) */
+.categoryCheckbox.categoryIndeterminate input + span {
   background: var(--color-accent);
   border-color: var(--color-accent);
 }
 
-.categoryCheckbox[data-indeterminate='true'] input + span span {
+.categoryCheckbox.categoryIndeterminate input + span span {
   position: relative;
   width: 0.75rem;
   height: 0.375rem;
@@ -15,16 +14,93 @@
   transform: none;
 }
 
-/* Шеврон категории: виден при ховере, смотрит вверх / вниз при раскрытии */
+.categoryCheckbox.categoryIndeterminate input + span span::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.625rem;
+  height: 0.0625rem;
+  content: '';
+  background: var(--base-color, #fff);
+  border-radius: 0.0625rem;
+  transform: translate(-50%, -50%);
+}
+
+/* Стиль для открытого чекбокса (категория развернута, но ничего не выбрано) */
+.categoryCheckbox.categoryOpen input + span {
+  background: rgb(80 136 38 / 10%);
+  border-color: var(--color-accent);
+}
+
+.categoryCheckbox.categoryOpen input + span span {
+  position: relative;
+  width: 0.75rem;
+  height: 0.375rem;
+  background: none;
+  border: none;
+  opacity: 1;
+  transform: none;
+}
+
+.categoryCheckbox.categoryOpen input + span span::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.625rem;
+  height: 0.0625rem;
+  content: '';
+  background: var(--color-accent, #508826);
+  border-radius: 0.0625rem;
+  transform: translate(-50%, -50%);
+}
+
+/* Контейнер категории */
 .categoryRow {
   position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   width: 100%;
 }
 
+/* Чекбокс категории */
+.categoryRow .checkbox-root {
+  flex-shrink: 0;
+  margin-right: 8px;
+}
+
+/* Текст категории (кликабельный для раскрытия) */
+.categoryNameButton {
+  flex: 1;
+  padding: 0 8px;
+  font-family: var(--font-family-body, 'Roboto');
+  font-size: var(--font-size-sm, 16px);
+  font-weight: var(--font-weight-regular, 400);
+  color: var(--text-color, #253017);
+  text-align: left;
+  letter-spacing: 0.02rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+/* Текст категории (некликабельный, если нет подкатегорий) */
+.categoryNameText {
+  flex: 1;
+  padding: 8px 8px 8px 0;
+  font-family: var(--font-family-body, 'Roboto');
+  font-size: var(--font-size-sm, 16px);
+  font-weight: var(--font-weight-regular, 400);
+  color: var(--text-color, #253017);
+  letter-spacing: 0.02rem;
+}
+
+/* Шеврон категории: виден при ховере, смотрит вверх / вниз при раскрытии */
 .chevronIcon {
   position: absolute;
-  top: 0.75rem;
+  top: 0.55rem;
   right: 0;
+  z-index: 1;
   width: 1.5rem;
   height: 1.5rem;
   pointer-events: none;
@@ -40,24 +116,15 @@
 }
 
 .chevronIcon.chevronExpanded {
-  transform: translateY(-50%);
+  transform: translateY(-50%) rotate(0deg);
 }
 
-.categoryCheckbox[data-indeterminate='true'] input + span span::before {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0.625rem;
-  height: 0.0625rem;
-  content: '';
-  background: var(--base-color, #fff);
-  border-radius: 0.0625rem;
-  transform: translate(-50%, -50%);
-}
-
+/* Подкатегории */
 .subcategoriesWrapper {
   display: grid;
   grid-template-rows: 0fr;
+  width: 100%;
+  margin-left: 2rem;
   transition: grid-template-rows 0.15s ease;
 }
 
@@ -74,9 +141,18 @@
   flex-direction: column;
   gap: 0.75em;
   margin-top: 0.97rem;
-  margin-left: 2rem;
 }
 
+/* Стили для чекбоксов подкатегорий */
+.subcategoriesList .checkbox-root {
+  font-family: var(--font-family-body, 'Roboto');
+  font-size: var(--font-size-sm, 16px);
+  font-weight: var(--font-weight-regular, 400);
+  color: var(--text-color, #253017);
+  letter-spacing: 0.02rem;
+}
+
+/* Дополнительные категории (скрытые) */
 .extraCategoriesWrapper {
   display: grid;
   grid-template-rows: 0fr;
@@ -90,17 +166,18 @@
 .extraCategoriesInner {
   display: flex;
   flex-direction: column;
-  gap: 0.6em;
+  gap: 16px;
   overflow: hidden;
 }
 
+/* Кнопка "Все категории / Свернуть" */
 .showAllButton {
   gap: 0.25rem;
   width: auto;
   padding: 0;
   margin-top: 0.15rem;
   margin-left: 0.05rem;
-  color: var(--color-input-caret);
+  color: var(--color-link-button);
   background: none;
   border: none;
 }
@@ -111,11 +188,11 @@
 }
 
 .showAllButtonText {
-  font-family: var(--font-family-base, 'Roboto');
+  font-family: var(--font-family-body, 'Roboto');
   font-size: var(--font-size-sm, 16px);
   font-weight: var(--font-weight-regular, 400);
   line-height: 1.5;
-  color: var(--color-input-caret, #508826);
+  color: var(--color-link-button, #508826);
   letter-spacing: 0.32px;
 }
 
@@ -130,3 +207,4 @@
 .showAllChevron.showAllChevronExpanded {
   transform: rotate(180deg);
 }
+

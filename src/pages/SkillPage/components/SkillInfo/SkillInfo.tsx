@@ -3,18 +3,20 @@ import { useMemo } from 'react';
 import type { EntityId } from '@/entities/base';
 import { useAppSelector } from '@/app/store/hooks';
 import { selectSkillWithDetails } from '@/features/skills/selectors';
-import { Button, Headline } from '@/shared/ui';
+import { Headline } from '@/shared/ui';
 import { ActionButtons } from '../ActionButtons/ActionButtons';
 import SkillGallery from '../SkillGallery';
+import { ExchangeButton } from '../ExchangeButton/ExchangeButton';
 
 import style from './SkillInfo.module.css';
 
 type SkillInfoProps = {
   skillId: EntityId;
   onExchangeClick: () => void;
+  onIncomingClick?: () => void; // Добавляем обработчик для входящих заявок
 };
 
-export const SkillInfo = ({ skillId, onExchangeClick }: SkillInfoProps) => {
+export const SkillInfo = ({ skillId, onExchangeClick, onIncomingClick }: SkillInfoProps) => {
   const skillSelector = useMemo(() => selectSkillWithDetails(skillId), [skillId]);
   const skill = useAppSelector(skillSelector);
 
@@ -36,14 +38,10 @@ export const SkillInfo = ({ skillId, onExchangeClick }: SkillInfoProps) => {
             <p className={style.description}>{skill.description}</p>
           </div>
 
-          <Button
-            variant="primary"
-            size="large"
-            className={style.exchangeButton}
-            onClick={onExchangeClick}
-          >
-            Предложить обмен
-          </Button>
+          <ExchangeButton
+            skillId={skillId}
+            onClick={onIncomingClick || onExchangeClick}
+          />
         </div>
 
         <div className={style.right}>

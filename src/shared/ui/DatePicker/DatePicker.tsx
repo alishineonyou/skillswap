@@ -1,22 +1,36 @@
-import { useEffect, useRef, useState } from "react";
-import styles from "./DatePicker.module.css";
+import { useEffect, useId, useRef, useState } from 'react';
+import styles from './DatePicker.module.css';
 
-import calendarIcon from "@/assets/calendar.svg";
-import chevronDown from "@/assets/chevron-down2.svg";
+import calendarIcon from '@/assets/calendar.svg';
+import chevronDown from '@/assets/chevron-down2.svg';
 
 interface DatePickerProps {
   label?: string;
   value?: string;
   onChange: (value: string) => void;
   placeholder?: string;
+  className?: string;
+  inputClassName?: string;
+  error?: string;
+  /** Сохранять дату сразу при выборе дня (без кнопки "Выбрать") */
+  instantSave?: boolean;
+  /** Закрывать календарь после выбора даты */
+  closeOnSelect?: boolean;
 }
 
 export const DatePicker = ({
   label,
   value,
   onChange,
-  placeholder = "дд.мм.гггг",
+  placeholder = 'дд.мм.гггг',
+  className,
+  inputClassName,
+  error,
+  instantSave = true, // По умолчанию сохраняем сразу
+  closeOnSelect = true, // По умолчанию закрываем после выбора
 }: DatePickerProps) => {
+  const fieldId = useId();
+  const labelId = useId();
   const parsed = value ? new Date(value) : undefined;
 
   const [open, setOpen] = useState(false);
@@ -33,21 +47,24 @@ export const DatePicker = ({
   const [yearPos, setYearPos] = useState({ top: 0, left: 0 });
 
   const months = [
-    "Январь",
-    "Февраль",
-    "Март",
-    "Апрель",
-    "Май",
-    "Июнь",
-    "Июль",
-    "Август",
-    "Сентябрь",
-    "Октябрь",
-    "Ноябрь",
-    "Декабрь",
+    'Январь',
+    'Февраль',
+    'Март',
+    'Апрель',
+    'Май',
+    'Июнь',
+    'Июль',
+    'Август',
+    'Сентябрь',
+    'Октябрь',
+    'Ноябрь',
+    'Декабрь',
   ];
 
   const years = Array.from({ length: 151 }, (_, i) => 1900 + i);
+
+  const formatAriaDate = (date: Date) =>
+    date.toLocaleDateString('ru-RU', { day: '2-digit', month: 'long', year: 'numeric' });
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
@@ -60,29 +77,87 @@ export const DatePicker = ({
       }
     };
 
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
   }, []);
 
+  // Обновляем tempDate при изменении value извне
+  useEffect(() => {
+    if (value) {
+      setTempDate(new Date(value));
+    } else {
+      setTempDate(undefined);
+    }
+  }, [value]);
+
+  // Функция сохранения даты
+  const saveDate = (date: Date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    onChange(`${year}-${month}-${day}`);
+  };
+
+  // Обработчик выбора дня
+  const handleDaySelect = (date: Date) => {
+    setTempDate(date);
+    
+    if (instantSave) {
+      saveDate(date);
+    }
+    
+    if (closeOnSelect) {
+      setOpen(false);
+      setMonthOpen(false);
+      setYearOpen(false);
+    }
+  };
+
+  // Обработчик выбора месяца
+  const handleMonthSelect = (monthIndex: number) => {
+    const newDate = new Date(current.getFullYear(), monthIndex, current.getDate());
+    setTempDate(newDate);
+    
+    if (instantSave) {
+      saveDate(newDate);
+    }
+    
+    setMonthOpen(false);
+  };
+
+  // Обработчик выбора года
+  const handleYearSelect = (year: number) => {
+    const newDate = new Date(year, current.getMonth(), current.getDate());
+    setTempDate(newDate);
+    
+    if (instantSave) {
+      saveDate(newDate);
+    }
+    
+    setYearOpen(false);
+  };
+
   const apply = () => {
-    if (tempDate) onChange(tempDate.toISOString());
+    if (tempDate) {
+      saveDate(tempDate);
+    }
     setOpen(false);
     setMonthOpen(false);
     setYearOpen(false);
   };
 
   const cancel = () => {
-    setTempDate(undefined);
-    onChange("");
+    setTempDate(parsed);
+    onChange('');
     setOpen(false);
     setMonthOpen(false);
     setYearOpen(false);
   };
 
   const formatInput = (date?: Date) => {
-    if (!date) return "";
-    const dd = String(date.getDate()).padStart(2, "0");
-    const mm = String(date.getMonth() + 1).padStart(2, "0");
+    if (!date) return '';
+    const dd = String(date.getDate()).padStart(2, '0');
+    const mm = String(date.getMonth() + 1).padStart(2, '0');
     const yyyy = date.getFullYear();
     return `${dd}.${mm}.${yyyy}`;
   };
@@ -156,86 +231,102 @@ export const DatePicker = ({
   };
 
   return (
-    <div className={styles.wrapper} ref={wrapperRef}>
-      {label && <label className={styles.label}>{label}</label>}
+    <div className={[styles.wrapper, className ?? ''].filter(Boolean).join(' ')} ref={wrapperRef}>
+      {label && (
+        <span id={labelId} className={styles.label}>
+          {label}
+        </span>
+      )}
 
-      <div
-        className={styles.input}
+      <button
+        id={fieldId}
+        type="button"
+        className={[
+          styles.input,
+          error ? styles.inputError : '',
+          inputClassName ?? ''
+        ].filter(Boolean).join(' ')}
+        aria-labelledby={label ? labelId : undefined}
+        aria-label={label ? undefined : 'Выбрать дату'}
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        aria-invalid={!!error}
+        aria-describedby={error ? `${fieldId}-error` : undefined}
         onClick={() => {
           setOpen((prev) => !prev);
           setMonthOpen(false);
           setYearOpen(false);
         }}
       >
-        <input
-          className={styles.inputField}
-          readOnly
-          value={formatInput(tempDate)}
-          placeholder={placeholder}
-        />
+        <span
+          className={[styles.inputField, !formatInput(tempDate) ? styles.inputPlaceholder : '']
+            .filter(Boolean)
+            .join(' ')}
+        >
+          {formatInput(tempDate) || placeholder}
+        </span>
         <img src={calendarIcon} className={styles.icon} alt="" />
-      </div>
+      </button>
+
+      {error && (
+        <span id={`${fieldId}-error`} className={styles.error}>
+          {error}
+        </span>
+      )}
 
       {monthOpen && (
-        <div
-          className={styles.monthPopup}
-          style={{ top: monthPos.top, left: monthPos.left }}
-        >
+        <div className={styles.monthPopup} style={{ top: monthPos.top, left: monthPos.left }}>
           {months.map((m, i) => (
-            <div
+            <button
               key={m}
+              type="button"
               className={styles.popupItem}
-              onClick={() => {
-                setTempDate(
-                  new Date(current.getFullYear(), i, current.getDate())
-                );
-                setMonthOpen(false);
-              }}
+              onClick={() => handleMonthSelect(i)}
             >
               {m}
-            </div>
+            </button>
           ))}
         </div>
       )}
 
       {yearOpen && (
-        <div
-          className={styles.yearPopup}
-          style={{ top: yearPos.top, left: yearPos.left }}
-        >
+        <div className={styles.yearPopup} style={{ top: yearPos.top, left: yearPos.left }}>
           {years.map((y) => (
-            <div
+            <button
               key={y}
+              type="button"
               className={styles.popupItem}
-              onClick={() => {
-                setTempDate(
-                  new Date(y, current.getMonth(), current.getDate())
-                );
-                setYearOpen(false);
-              }}
+              onClick={() => handleYearSelect(y)}
             >
               {y}
-            </div>
+            </button>
           ))}
         </div>
       )}
 
       {open && (
-        <div className={styles.popover}>
+        <div
+          id={`${fieldId}-calendar`}
+          role="dialog"
+          aria-modal="false"
+          aria-label="Календарь"
+          className={styles.popover}
+        >
           <div className={styles.header}>
             <div className={styles.headerItem}>
               <span>{months[current.getMonth()]}</span>
 
               <button
+                type="button"
                 ref={monthBtnRef}
                 className={styles.chevronBtn}
                 onClick={toggleMonthPopup}
+                aria-label="Выбрать месяц"
+                aria-expanded={monthOpen}
               >
                 <img
                   src={chevronDown}
-                  className={`${styles.chevron} ${
-                    monthOpen ? styles.rotated : ""
-                  }`}
+                  className={`${styles.chevron} ${monthOpen ? styles.rotated : ''}`}
                   alt=""
                 />
               </button>
@@ -245,15 +336,16 @@ export const DatePicker = ({
               <span>{current.getFullYear()}</span>
 
               <button
+                type="button"
                 ref={yearBtnRef}
                 className={styles.chevronBtn}
                 onClick={toggleYearPopup}
+                aria-label="Выбрать год"
+                aria-expanded={yearOpen}
               >
                 <img
                   src={chevronDown}
-                  className={`${styles.chevron} ${
-                    yearOpen ? styles.rotated : ""
-                  }`}
+                  className={`${styles.chevron} ${yearOpen ? styles.rotated : ''}`}
                   alt=""
                 />
               </button>
@@ -261,7 +353,7 @@ export const DatePicker = ({
           </div>
 
           <div className={styles.weekRow}>
-            {["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].map((d) => (
+            {['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map((d) => (
               <div key={d} className={styles.weekday}>
                 {d}
               </div>
@@ -270,19 +362,21 @@ export const DatePicker = ({
 
           <div className={styles.grid}>
             {days.map(({ day, date, outside }, i) => {
-              const selected =
-                tempDate && tempDate.toDateString() === date.toDateString();
+              const selected = tempDate && tempDate.toDateString() === date.toDateString();
               const disabled = disableFuture(date);
 
               return (
                 <button
                   key={i}
+                  type="button"
                   disabled={disabled}
-                  onClick={() => !disabled && setTempDate(date)}
+                  onClick={() => !disabled && handleDaySelect(date)}
+                  aria-label={formatAriaDate(date)}
+                  aria-pressed={Boolean(selected)}
                   className={`
                     ${styles.day}
                     ${outside ? styles.outside : styles.inside}
-                    ${selected ? styles.selected : ""}
+                    ${selected ? styles.selected : ''}
                   `}
                 >
                   {day}
@@ -292,10 +386,10 @@ export const DatePicker = ({
           </div>
 
           <div className={styles.footer}>
-            <button className={styles.cancelBtn} onClick={cancel}>
+            <button type="button" className={styles.cancelBtn} onClick={cancel}>
               Отменить
             </button>
-            <button className={styles.applyBtn} onClick={apply}>
+            <button type="button" className={styles.applyBtn} onClick={apply}>
               Выбрать
             </button>
           </div>

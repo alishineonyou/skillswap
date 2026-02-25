@@ -3,14 +3,19 @@
   --bg-color: #f9faf7;
   --base-color: #fff;
   --text-color: #253017;
+  --color-caption: #8E8E93;
+  --color-disabled-text:#9CA197;
+  --color-toggle: #B2B9A9;
+  --color-link-button: #508826;
+  --color-button-hover: #DEEBC5;
   --color-accent: #abd27a;
-  --color-accent-alt: #ebe5c5;
+  --color-alarm: #E0796E;
   --color-error: #bf3920;
   --color-input-border: #69735d;
   --color-button-muted: #e4e8df;
   --color-input-spinner: rgb(37 48 23 / 10%);
   --color-input-caret: #508826;
-  --color-caption: #8e8e93;
+  --color-disabled: #E4E8DF;  
 
   /* category-bg-colors */
   --color-tag-business: #eee7f7;
@@ -40,7 +45,6 @@
   --color-input-spinner: rgba(255 255 255 / 10%);
   --color-input-caret: #9bc26b;
   --color-caption: #b0b0b0;
-
   --color-overlay: rgba(0, 0, 0, 0.6);
 
   --color-tag-business: #322b3a;

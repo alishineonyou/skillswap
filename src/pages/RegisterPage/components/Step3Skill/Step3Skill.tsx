@@ -12,22 +12,21 @@ import styles from './Step3Skill.module.css';
 
 const DESCRIPTION_MAX_LENGTH = 500;
 
-interface TeachSkillData {
-  name: string;
-  categoryId: number;
-  subcategoryId: number;
-  description: string;
-  images: File[];
-}
-
 export interface Step3SkillProps {
-  data: { teachSkill: TeachSkillData };
+  data: Pick<RegistrationData, 'teachSkill'>;
   onUpdate: (data: Partial<RegistrationData>) => void;
   onNext: () => void;
   onBack: () => void;
+  embedded?: boolean;
 }
 
-export function Step3Skill({ data, onUpdate, onNext, onBack }: Step3SkillProps) {
+export function Step3Skill({
+  data,
+  onUpdate,
+  onNext,
+  onBack,
+  embedded = false,
+}: Step3SkillProps) {
   const { teachSkill } = data;
   const dispatch = useAppDispatch();
   const categories = useAppSelector((state) => state.categories.categories);
@@ -124,7 +123,7 @@ export function Step3Skill({ data, onUpdate, onNext, onBack }: Step3SkillProps) 
 
   return (
     <div className={styles.root}>
-      <div className={styles.columns}>
+      <div className={`${styles.columns} ${embedded ? styles.columnsEmbedded : ''}`}>
         <div className={styles.left}>
           <form className={styles.form} onSubmit={handleSubmit} noValidate>
           <Input
@@ -193,20 +192,22 @@ export function Step3Skill({ data, onUpdate, onNext, onBack }: Step3SkillProps) 
           </div>
           </form>
         </div>
-        <div className={styles.right}>
-        <img
-          src={schoolBoardIcon}
-          alt=""
-          className={styles.illustration}
-          aria-hidden
-        />
-        <div className={styles.copyBlock}>
-          <p className={styles.title}>Укажите, чем вы готовы поделиться</p>
-          <p className={styles.subtitle}>
-            Так другие люди смогут увидеть ваши предложения и предложить вам обмен!
-          </p>
-        </div>
-        </div>
+        {!embedded && (
+          <div className={styles.right}>
+            <img
+              src={schoolBoardIcon}
+              alt=""
+              className={styles.illustration}
+              aria-hidden
+            />
+            <div className={styles.copyBlock}>
+              <p className={styles.title}>Укажите, чем вы готовы поделиться</p>
+              <p className={styles.subtitle}>
+                Так другие люди смогут увидеть ваши предложения и предложить вам обмен!
+              </p>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

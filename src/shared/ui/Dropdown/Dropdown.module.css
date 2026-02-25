@@ -1,201 +1,201 @@
-/* Контейнер */
-.container {
+/* Контейнер всего дропдауна */
+.root {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xs);
+  gap: 4px;
   width: 100%;
+  font-family: var(--font-family-body, 'Roboto');
 }
 
-/* Полная ширина */
-.fullWidth {
-  width: 100%;
+.rootOpen {
+  z-index: 30;
+  overflow: visible;
 }
 
-/* Label */
+/* Лейбл компонента */
 .label {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-normal);
-  color: var(--text-color);
-}
-
-.labelDisabled {
-  cursor: not-allowed;
-  opacity: 0.5;
+  display: block;
+  font-size: var(--font-size-sm, 16px);
+  font-weight: var(--font-weight-regular, 400);
+  color: var(--text-color, #253017);
+  letter-spacing: 0.32px;
 }
 
 .required {
-  margin-left: var(--spacing-xs);
-  color: var(--color-error);
+  margin-left: 2px;
+  color: var(--color-error, #BF3920);
 }
 
-/* Триггер (кнопка) */
+/* Поле с кнопкой */
+.field {
+  position: relative;
+}
+
+/* Кнопка-триггер */
 .trigger {
+  position: relative;
+  z-index: 21;
   display: flex;
-  gap: var(--spacing-sm);
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 0 var(--spacing-md);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-md);
-  color: var(--text-color);
-  white-space: nowrap;
+  min-height: 48px;
+  padding: 10px 20px;
+  font-size: var(--font-size-sm, 16px);
+  color: #253017;
   cursor: pointer;
-  background: var(--bg-color);
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius-md);
-  transition: all 0.2s ease;
+  background-color: #fff;
+  border: 1px solid #69735D;
+  border-radius: var(--border-modal-radius, 12px);
+  transition: border-color 0.2s, border-radius 0.2s;
 }
 
 .trigger:hover:not(:disabled) {
-  border-color: var(--color-primary);
+  border-color: #508826;
 }
 
 .trigger:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid #508826;
   outline-offset: 2px;
 }
 
-.trigger.open {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-alpha);
+.triggerOpen {
+  border-color: #69735D;
+  border-bottom-color: #E4E8DF;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
 }
 
-.trigger.error {
-  border-color: var(--color-error);
-}
-
-.trigger:disabled {
+.triggerDisabled {
+  color: #69735D;
   cursor: not-allowed;
-  background: var(--bg-disabled);
-  opacity: 0.5;
+  background-color: #E4E8DF;
 }
 
-/* Размеры триггера */
-.size_sm .trigger {
-  height: 32px;
-  font-size: var(--font-size-sm);
+.triggerDisabled:hover {
+  border-color: #69735D;
 }
 
-.size_md .trigger {
-  height: 40px;
-  font-size: var(--font-size-md);
+.triggerError {
+  border-color: #BF3920;
 }
 
-.size_lg .trigger {
-  height: 48px;
-  font-size: var(--font-size-lg);
-}
-
-/* Текст триггера */
-.triggerText {
-  flex: 1;
+/* Текст на кнопке */
+.value {
   overflow: hidden;
   text-overflow: ellipsis;
-  text-align: left;
+  color: #253017;
   white-space: nowrap;
 }
 
-/* Иконка */
+.valuePlaceholder {
+  color: #69735D;
+}
+
+/* Иконка шеврона */
 .chevron {
+  display: flex;
   flex-shrink: 0;
-  width: 16px;
-  height: 16px;
-  color: var(--text-color-secondary);
+  align-items: center;
+  justify-content: center;
   transition: transform 0.2s ease;
 }
 
-.rotated {
+.chevronIcon {
+  width: 24px;
+  height: 24px;
+  color: currentcolor;
+}
+
+.chevronOpen {
   transform: rotate(180deg);
 }
 
-/* Панель опций */
-.optionsPanel {
+/* Выпадающий список */
+.listbox {
   position: absolute;
-  top: calc(100% + var(--spacing-xs));
-  right: 0;
+  top: calc(100% - 1px);
   left: 0;
-  z-index: var(--z-index-dropdown);
-  max-height: 300px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-height: 236px;
+  padding: 10px 12px;
   overflow-y: auto;
-  background: var(--bg-color);
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius-md);
-  box-shadow: var(--shadow-lg);
-  animation: fadeIn 0.2s ease;
-}
+  background-color: #fff;
+  border: 1px solid #69735D;
+  border-top: none;
+  border-bottom-right-radius: 12px;
+  border-bottom-left-radius: 12px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /* Опция */
 .option {
-  display: flex;
-  align-items: center;
-  min-height: 40px;
-  padding: var(--spacing-sm) var(--spacing-md);
+  padding: 0;
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
-.option:hover {
-  background: var(--bg-hover);
+.option:hover,
+.optionFocused {
+  background-color: #f5f5f5;
 }
 
-.option.selected {
-  font-weight: var(--font-weight-medium);
-  background: var(--color-primary-alpha);
+.optionSelected {
+  background-color: #f0f7e7;
 }
 
-.option.disabled {
+.optionDisabled {
   cursor: not-allowed;
   opacity: 0.5;
 }
 
-.option.disabled:hover {
-  background: transparent;
+.optionDisabled:hover {
+  background-color: transparent;
 }
 
-/* Helper текст */
-.helper {
-  margin-top: var(--spacing-xs);
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-normal);
-  color: var(--text-color-secondary);
+/* Стили для чекбоксов и радио внутри опций */
+.option :global(.checkbox-root),
+.option :global(.radio-root) {
+  box-sizing: border-box;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 8px 20px;
+  cursor: pointer;
 }
 
-.helper.error {
-  color: var(--color-error);
+/* Отключаем hover эффект на самом чекбоксе */
+.option :global(.checkbox-root):hover,
+.option :global(.radio-root):hover {
+  background-color: transparent;
 }
 
-/* Скроллбар */
-.optionsPanel::-webkit-scrollbar {
-  width: 8px;
+/* Стили для контента чекбокса */
+.option :global(.checkbox-root) .content,
+.option :global(.radio-root) .content {
+  flex: 1;
+  font-size: 14px;
+  color: #253017;
+  cursor: pointer;
 }
 
-.optionsPanel::-webkit-scrollbar-track {
-  background: var(--bg-secondary);
-  border-radius: 4px;
+/* Helper text и ошибки */
+.helperText {
+  min-height: 16px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #69735D;
 }
 
-.optionsPanel::-webkit-scrollbar-thumb {
-  background: var(--border-color);
-  border-radius: 4px;
+.errorText {
+  color: #BF3920;
 }
 
-.optionsPanel::-webkit-scrollbar-thumb:hover {
-  background: var(--text-color-secondary);
-}

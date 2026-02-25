@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAvatar } from '@/shared/hooks/useAvatar';
 import { Button } from '@/shared/ui';
+import { AvatarGenerateIcon } from '@/shared/ui/icons/AvatarGenerateIcon';
 import refreshIcon from '@/assets/refresh.svg';
 import styles from './AvatarUpload.module.css';
 
@@ -13,6 +14,10 @@ export interface AvatarUploadProps {
   onChange: (seed: string | null) => void;
   /** Текущий seed (опционально) */
   value?: string | null;
+  /** Режим отображения компонента */
+  variant?: 'default' | 'iconOnly';
+  /** Размер превью аватара (в px) */
+  avatarSize?: number;
 }
 
 export const AvatarUpload = ({
@@ -20,32 +25,72 @@ export const AvatarUpload = ({
   gender = 'other',
   onChange,
   value,
+  variant = 'default',
+  avatarSize,
 }: AvatarUploadProps) => {
   const [refreshKey, setRefreshKey] = useState(0);
+  const [pendingSeed, setPendingSeed] = useState<string | null>(null);
+  const previewSize = avatarSize ?? (variant === 'iconOnly' ? 244 : 120);
+  
+  // Если value нет, создаём начальный seed при монтировании
+  useEffect(() => {
+    if (!value) {
+      const initialSeed = `avatar-${email}-${Date.now()}`;
+      onChange(initialSeed);
+    }
+  }, [value, email, onChange]); 
 
-  // Генерируем DiceBear аватар на основе email, пола и ключа обновления
+  // Используем value если есть, иначе fallback с refreshKey
+  const effectiveSeed = value ?? `avatar-${email}-${refreshKey}`;
+
   const avatarUrl = useAvatar({
-    email: value || `${email}-${refreshKey}`, // Используем value если есть
+    email,
+    avatarSeed: effectiveSeed,
     gender,
-    size: 200,
+    size: previewSize,
   });
 
-  // Генерация нового аватара
+  // Обработчик клика — только увеличиваем ключ
   const handleRefresh = () => {
     setRefreshKey(prev => prev + 1);
-    // Сохраняем seed для возможности регенерации
-    onChange(`avatar-${email}-${Date.now()}`);
+    setPendingSeed(`avatar-${email}-${Date.now()}-${refreshKey + 1}`);
   };
+
+  // Отдельный эффект для вызова onChange после рендера
+  useEffect(() => {
+    if (pendingSeed) {
+      onChange(pendingSeed);
+      setPendingSeed(null);
+    }
+  }, [pendingSeed, onChange]);
+
+  if (variant === 'iconOnly') {
+    return (
+      <div className={[styles.container, styles.containerIconOnly].join(' ')}>
+        <div
+          className={styles.iconOnlyAvatarPreview}
+          style={{ width: previewSize, height: previewSize }}
+        >
+          <img src={avatarUrl} alt="Avatar preview" className={styles.avatar} />
+
+          <button
+            type="button"
+            className={styles.iconOnlyActionButton}
+            aria-label="Сменить аватар"
+            onClick={handleRefresh}
+          >
+            <AvatarGenerateIcon className={styles.iconOnlyActionIcon} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.container}>
       <div className={styles.avatarWrapper}>
-        <div className={styles.avatarPreview}>
-          <img
-            src={avatarUrl}
-            alt="Avatar preview"
-            className={styles.avatar}
-          />
+        <div className={styles.avatarPreview} style={{ width: previewSize, height: previewSize }}>
+          <img src={avatarUrl} alt="Avatar preview" className={styles.avatar} />
         </div>
 
         <div className={styles.actions}>

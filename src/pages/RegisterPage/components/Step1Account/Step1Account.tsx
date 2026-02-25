@@ -3,14 +3,17 @@ import { Input } from '@/shared/ui/Input';
 import { Button } from '@/shared/ui/Button';
 import GoogleIcon from '@/assets/Google.svg';
 import AppleIcon from '@/assets/Apple.svg';
+import type { RegistrationData } from '../../types';
 import styles from './Step1Account.module.css';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_PASSWORD_LENGTH = 8;
 
 export interface Step1AccountProps {
+   data: Pick<RegistrationData, 'email' | 'password'>;
+  onUpdate: (data: Partial<RegistrationData>) => void;
   onNext: () => void;
-  /** true, если при проверке выяснилось, что email уже занят */
+  onBack?: () => void;
   emailAlreadyUsed?: boolean;
 }
 
@@ -22,12 +25,19 @@ function isValidPassword(value: string): boolean {
   return value.length >= MIN_PASSWORD_LENGTH;
 }
 
-export const Step1Account = ({ onNext, emailAlreadyUsed = false }: Step1AccountProps) => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+export const Step1Account = ({
+  data,
+  onUpdate,
+  onNext,
+  emailAlreadyUsed = false,
+}: Step1AccountProps) => {
   const [emailTouched, setEmailTouched] = useState(false);
   const [passwordTouched, setPasswordTouched] = useState(false);
+  const [passwordFocused, setPasswordFocused] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  const email = data.email ?? '';
+  const password = data.password ?? '';
 
   const emailError =
     (emailTouched || submitted) && !email.trim()
@@ -91,7 +101,7 @@ export const Step1Account = ({ onNext, emailAlreadyUsed = false }: Step1AccountP
           label="Email"
           placeholder="Введите email"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => onUpdate({ email: e.target.value })}
           onBlur={() => setEmailTouched(true)}
           error={emailError ?? false}
           autoComplete="email"
@@ -101,20 +111,27 @@ export const Step1Account = ({ onNext, emailAlreadyUsed = false }: Step1AccountP
           label="Пароль"
           placeholder="Придумайте надёжный пароль"
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          onBlur={() => setPasswordTouched(true)}
+          onChange={(e) => onUpdate({ password: e.target.value })}
+          onFocus={() => setPasswordFocused(true)}
+          onBlur={() => {
+            setPasswordTouched(true);
+            setPasswordFocused(false);                 
+          }}
           error={passwordError ?? false}
           success={!passwordError && !!password && isValidPassword(password)}
           helperText={
-            !passwordError && password && isValidPassword(password)
-              ? 'Надёжный'
-              : undefined
+            passwordFocused && !passwordError           
+              ? `Пароль должен содержать не менее ${MIN_PASSWORD_LENGTH} знаков`
+              : !passwordError && password && isValidPassword(password)
+                ? 'Надёжный'
+                : undefined
           }
           autoComplete="new-password"
         />
       </div>
 
       <Button
+        className={styles.submitButton}
         type="submit"
         variant="primary"
         fullWidth

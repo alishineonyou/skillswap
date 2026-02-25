@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom'; 
 import styles from './LoginPage.module.css';
 import illustration from './assets/login-illustration.svg';
 import { useAuth } from '@/features/auth/hooks/useAuth';
@@ -11,14 +11,16 @@ import appleIcon from '../../assets/Apple.svg';
 
 export const LoginPage = () => {
   const navigate = useNavigate();
+  const location = useLocation(); 
   const { login, isAuthenticated, error, isLoading } = useAuth();
+
+  const from = location.state?.from || '/profile';
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isPasswordFocused, setIsPasswordFocused] = useState(false);
   
-  // Отдельно для touched полей
   const [touched, setTouched] = useState({
     email: false,
     password: false,
@@ -32,11 +34,10 @@ export const LoginPage = () => {
   // Редирект если уже авторизован
   useEffect(() => {
     if (isAuthenticated()) {
-      navigate('/profile');
+      navigate(from, { replace: true }); 
     }
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, navigate, from]);
 
-  // Функция валидации поля
   const validateField = useCallback((field: 'email' | 'password', value: string) => {
     if (field === 'email') {
       if (!value.trim()) {
@@ -59,7 +60,6 @@ export const LoginPage = () => {
     return undefined;
   }, []);
 
-  // Валидация всех полей (для отправки)
   const validateAll = useCallback(() => {
     const emailError = validateField('email', email);
     const passwordError = validateField('password', password);
@@ -72,7 +72,6 @@ export const LoginPage = () => {
     return !emailError && !passwordError;
   }, [email, password, validateField]);
 
-  // Обработка потери фокуса
   const handleBlur = useCallback((field: 'email' | 'password') => {
     setTouched(prev => ({ ...prev, [field]: true }));
     
@@ -83,7 +82,6 @@ export const LoginPage = () => {
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Помечаем все поля как touched
     setTouched({ email: true, password: true });
     
     if (!validateAll()) return;
@@ -91,16 +89,16 @@ export const LoginPage = () => {
     const success = await login({ email, password });
 
     if (success) {
-      navigate('/profile');
+      navigate(from, { replace: true }); 
     }
-  }, [email, password, login, navigate, validateAll]);
+  }, [email, password, login, navigate, validateAll, from]);
 
   const handleGoogleLogin = () => {
-    console.log('Google login');
+    // TODO: Реализовать вход через Google
   };
 
   const handleAppleLogin = () => {
-    console.log('Apple login');
+    // TODO: Реализовать вход через Apple
   };
 
   return (
@@ -162,7 +160,7 @@ export const LoginPage = () => {
             error={touched.password ? errors.password : false}
             helperText={
               isPasswordFocused && !errors.password
-                ? "Пароль должен содержать не менее 8 знаков"
+                ? "Пароль должен содержать не менее 8 символов"
                 : undefined
             }
             fullWidth
@@ -170,9 +168,10 @@ export const LoginPage = () => {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+                className={styles.passwordToggle}
                 aria-label={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
               >
+                {/* Иконка глаза */}
               </button>
             }
           />
@@ -187,17 +186,21 @@ export const LoginPage = () => {
             disabled={isLoading}
             className={styles.submitButton}
           >
-            {isLoading ? 'Входим...' : 'Далее'}
+            {isLoading ? 'Вход...' : 'Войти'}
           </Button>
         </form>
+
+        <p className={styles.registerLink}>
+          Нет аккаунта? <a href="/register">Зарегистрироваться</a>
+        </p>
       </div>
 
       {/* Правая колонка — картинка и текст */}
       <div className={styles.right}>
         <img src={illustration} alt="Login illustration" />
-        <h2 className={styles.welcomeTitle}>Добро пожаловать в SkillSwap!</h2>
+        <h2 className={styles.welcomeTitle}>Добро пожаловать в SkillSwap!</h2>
         <p className={styles.description}>
-          Присоединяйтесь к SkillSwap и обменивайтесь знаниями и навыками с другими людьми
+        Присоединяйтесь к SkillSwap и обменивайтесь знаниями и навыками с другими людьми
         </p>
       </div>
     </div>

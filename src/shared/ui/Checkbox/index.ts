@@ -1,6 +1,2 @@
-export {
-  Checkbox,
-  CategoryCheckbox,
-  SubcategoryCheckbox,
-} from './Checkbox';
-export type { CheckboxProps, CheckboxVariant } from './Checkbox';
+export { Checkbox } from './Checkbox';
+export type { CheckboxProps } from './Checkbox';

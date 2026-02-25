@@ -4,14 +4,13 @@ import { AuthLayout } from '@/pages/Layout/AuthLayout';
 import { PrivateRoute } from './PrivateRoute';
 import { MainPage } from '@/pages/MainPage/MainPage';
 import { LoginPage } from '@/pages/LoginPage/LoginPage';
-
-//import { RegisterPage } from '@/pages/RegisterPage';
-//import ProfilePage from '@/pages/ProfilePage  и добавить в Routes <Route path="profile" element={<ProfilePage />} />';
+import { ProfilePage } from '@/pages/ProfilePage';
 import { SkillPage } from '@/pages/SkillPage/SkillPage';
-import FavoritesPage from '@/pages/FavoritesPage';
+import { FavoritesPage } from '@/pages/FavoritesPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { ServerErrorPage } from '@/pages/ServerErrorPage';
 import { AboutPage } from '@/pages/AboutPage';
+import { RegisterPage } from '@pages/RegisterPage';
 
 export const AppRouter = () => {
   return (
@@ -22,14 +21,14 @@ export const AppRouter = () => {
         <Route path="about" element={<AboutPage />} />
         <Route path="skill/:id" element={<SkillPage />} />
 
-        {/* Защищённый profile */}
-        {/*
-        <Route path="profile" element={
-          <PrivateRoute>
-            <ProfilePage />
-          </PrivateRoute>
-        } />
-        */}
+        <Route
+          path="profile"
+          element={
+            <PrivateRoute>
+              <ProfilePage />
+            </PrivateRoute>
+          }
+        />
 
         {/* Защищённый favorites */}
         <Route
@@ -54,12 +53,14 @@ export const AppRouter = () => {
           </AuthLayout>
         }
       />
-
-      {/*<Route path="/register" element={
-        <AuthLayout>
-          <RegisterPage />
-        </AuthLayout>
-      } /> */}
+      <Route
+        path="/register"
+        element={
+          <AuthLayout>
+            <RegisterPage />
+          </AuthLayout>
+        }
+      />
     </Routes>
   );
 };

@@ -172,7 +172,7 @@ export const AboutPage = () => {
              <div className={style.metainfo}>
                <div 
                  className={style.avatar} 
-                 style={{ backgroundImage: 'url(https://img.freepik.com/free-photo/christ-savior-cathedral-night-russia_1398-4450.jpg)' }}
+                 style={{ backgroundImage: 'url(https://api.dicebear.com/9.x/adventurer/svg?backgroundType[]&earrings[]&eyebrows=variant03&eyes=variant04&features[]&glasses[]&hair=long12&hairColor=afafaf&mouth=variant03&skinColor=f2d3b1&backgroundColor=transparent&seed=Adrian)' }}
                  aria-label="Аватар Станислава"
                  role="img"
                />
@@ -191,7 +191,7 @@ export const AboutPage = () => {
              <div className={style.metainfo}>
                <div 
                  className={style.avatar} 
-                 style={{ backgroundImage: 'url(https://img.freepik.com/free-photo/beautiful-shot-snowy-hill-with-green-trees-clear-sky_181624-2026.jpg)' }}
+                 style={{ backgroundImage: 'url(https://api.dicebear.com/9.x/adventurer/svg?eyebrows=variant13&eyes=variant19&features[]&glassesProbability=0&hair=long09&hairColor=0f0703&mouth=variant05&backgroundColor=a0a0a0&seed=Julia)' }}
                  aria-label="Аватар Юлии"
                  role="img"
                />
