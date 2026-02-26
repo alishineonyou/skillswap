@@ -2,9 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Notification } from '@/features/notifications/types';
 import { getNotificationDisplayMessage } from '@/features/notifications';
+import { Icon } from '@/shared/ui/Icon';
 import clsx from 'clsx';
-import bulbIcon from '@/assets/bulb.svg';
-import closeIcon from '@/assets/close-thin.svg';
 import styles from './NotificationToast.module.css';
 
 const AUTO_CLOSE_MS = 30000;
@@ -78,7 +77,7 @@ export function NotificationToast({ notification, onClose }: NotificationToastPr
       }}
       tabIndex={0}
     >
-      <img src={bulbIcon} alt="" className={styles.icon} aria-hidden />
+      <Icon name="bulb" size={24} className={styles.icon} aria-hidden="true" />
       <span className={styles.message}>{getNotificationDisplayMessage(notification)}</span>
       <button
         type="button"
@@ -86,7 +85,7 @@ export function NotificationToast({ notification, onClose }: NotificationToastPr
         onClick={handleCloseBtnClick}
         aria-label="Закрыть уведомление"
       >
-        <img src={closeIcon} alt="" className={styles.closeIcon} aria-hidden />
+        <Icon name="close-thin" size={10} className={styles.closeIcon} aria-hidden="true" />
       </button>
     </div>
   );

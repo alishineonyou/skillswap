@@ -111,6 +111,11 @@
   height: 24px;
 }
 
+:global(.dark-theme) .categoryIconImage,
+:global([data-theme="dark"]) .categoryIconImage {
+  filter: invert(1);
+}
+
 /* Контент справа */
 .contentColumn {
   display: flex;

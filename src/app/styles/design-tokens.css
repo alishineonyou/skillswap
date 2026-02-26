@@ -46,6 +46,8 @@
   --color-input-caret: #9bc26b;
   --color-caption: #b0b0b0;
   --color-overlay: rgba(0, 0, 0, 0.6);
+  --color-button-hover: #6e7b55;
+  --color-disabled: #6e7b55;
 
   --color-tag-business: #322b3a;
   --color-tag-art: #3a2e37;

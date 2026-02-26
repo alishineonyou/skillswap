@@ -8,7 +8,7 @@
   padding-right: 2rem;
   margin-left: 30px;
   cursor: pointer;
-  background: #DEEBC5;
+  background: var(--color-button-hover, #DEEBC5);
   border-radius: var(--border-modal-radius);
   box-shadow: 0 0.25rem 1.25rem rgb(0 0 0 / 12%);
   opacity: 0;
@@ -44,14 +44,12 @@
 
 .closeBtn {
   position: absolute;
-  top: 0.125rem;
-  right: 0.4375rem;
+  top: 10px;
+  right: 7px;
   display: flex;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
   line-height: 1;
   color: var(--text-color);
   cursor: pointer;
@@ -61,6 +59,6 @@
 
 .closeIcon {
   display: block;
-  width: 0.6875rem;
-  height: 0.6875rem;
+  width: 16px;
+  height: 16px;
 }

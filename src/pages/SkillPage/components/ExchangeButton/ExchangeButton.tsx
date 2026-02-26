@@ -4,7 +4,7 @@ import { selectAllExchangeRequests } from '@/features/exchangeRequests/selectors
 import { selectSkillById } from '@/features/skills/selectors';
 
 import { Button } from '@/shared/ui/Button';
-import ClockIcon from '@/assets/clock.svg';
+import { Icon } from '@/shared/ui/Icon';
 
 import styles from './ExchangeButton.module.css';
 
@@ -49,7 +49,7 @@ export const ExchangeButton = ({ skillId, onClick, onIncomingClick }: Props) => 
           size="large"
           fullWidth
           className={`${styles.exchangeButton} ${styles.incoming}`}
-          startIcon={<img src={ClockIcon} className={styles.clockIcon} alt="" />}
+          startIcon={<Icon name="clock" size={20} className={styles.clockIcon} />}
           onClick={onIncomingClick || onClick}
         >
           Есть предложение обмена
@@ -65,7 +65,7 @@ export const ExchangeButton = ({ skillId, onClick, onIncomingClick }: Props) => 
           fullWidth
           disabled
           className={`${styles.exchangeButton} ${styles.requested}`}
-          startIcon={<img src={ClockIcon} className={styles.clockIcon} alt="" />}
+          startIcon={<Icon name="clock" size={20} className={styles.clockIcon} />}
         >
           Вы предложили обмен
         </Button>
@@ -95,7 +95,7 @@ export const ExchangeButton = ({ skillId, onClick, onIncomingClick }: Props) => 
         size="large"
         fullWidth
         className={`${styles.exchangeButton} ${styles.incoming}`}
-        startIcon={<img src={ClockIcon} className={styles.clockIcon} alt="" />}
+        startIcon={<Icon name="clock" size={20} className={styles.clockIcon} />}
         onClick={onIncomingClick || onClick}
       >
         Вам предложили обмен
@@ -111,7 +111,7 @@ export const ExchangeButton = ({ skillId, onClick, onIncomingClick }: Props) => 
         size="large"
         fullWidth
         className={`${styles.exchangeButton} ${styles.incoming}`}
-        startIcon={<img src={ClockIcon} className={styles.clockIcon} alt="" />}
+        startIcon={<Icon name="clock" size={20} className={styles.clockIcon} />}
         onClick={onIncomingClick || onClick}
       >
         Вам предложили обмен
@@ -127,7 +127,7 @@ export const ExchangeButton = ({ skillId, onClick, onIncomingClick }: Props) => 
         size="large"
         fullWidth
         className={`${styles.exchangeButton} ${styles.requested}`}
-        startIcon={<img src={ClockIcon} className={styles.clockIcon} alt="" />}
+        startIcon={<Icon name="clock" size={20} className={styles.clockIcon} />}
       >
         Обмен предложен
       </Button>

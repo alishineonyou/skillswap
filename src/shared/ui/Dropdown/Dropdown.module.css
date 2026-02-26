@@ -43,9 +43,9 @@
   min-height: 48px;
   padding: 10px 20px;
   font-size: var(--font-size-sm, 16px);
-  color: #253017;
+  color: var(--text-color, #253017);
   cursor: pointer;
-  background-color: #fff;
+  background-color: var(--base-color, #fff);
   border: 1px solid #69735D;
   border-radius: var(--border-modal-radius, 12px);
   transition: border-color 0.2s, border-radius 0.2s;
@@ -62,7 +62,6 @@
 
 .triggerOpen {
   border-color: #69735D;
-  border-bottom-color: #E4E8DF;
   border-bottom-right-radius: 0;
   border-bottom-left-radius: 0;
 }
@@ -70,7 +69,6 @@
 .triggerDisabled {
   color: #69735D;
   cursor: not-allowed;
-  background-color: #E4E8DF;
 }
 
 .triggerDisabled:hover {
@@ -85,7 +83,7 @@
 .value {
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #253017;
+  color: var(--text-color, #253017);
   white-space: nowrap;
 }
 
@@ -125,7 +123,7 @@
   max-height: 236px;
   padding: 10px 12px;
   overflow-y: auto;
-  background-color: #fff;
+  background-color: var(--base-color, #fff);
   border: 1px solid #69735D;
   border-top: none;
   border-bottom-right-radius: 12px;
@@ -144,11 +142,7 @@
 
 .option:hover,
 .optionFocused {
-  background-color: #f5f5f5;
-}
-
-.optionSelected {
-  background-color: #f0f7e7;
+  background-color: var(--color-disabled, #E4E8DF);
 }
 
 .optionDisabled {
@@ -183,7 +177,7 @@
 .option :global(.radio-root) .content {
   flex: 1;
   font-size: 14px;
-  color: #253017;
+  color: var(--text-color, #253017);
   cursor: pointer;
 }
 

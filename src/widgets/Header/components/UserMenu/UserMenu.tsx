@@ -4,9 +4,9 @@ import { useAppSelector } from '@/app/store/hooks';
 import { selectUnreadCount } from '@/features/notifications';
 import { selectUserById } from '@/features/users/slice';
 import { useAvatar } from '@/shared/hooks/useAvatar';
+import { Icon } from '@/shared/ui/Icon';
 import { NotificationModal } from '@/widgets/Notifications';
 import { UserDropdown } from './components/UserDropdown/UserDropdown';
-import notificationIcon from '@/assets/notification.svg';
 import styles from './UserMenu.module.css';
 
 interface UserMenuProps {
@@ -125,13 +125,11 @@ export const UserMenu = ({ user }: UserMenuProps) => {
             }
             title="Уведомления"
           >
-            <img
-              src={notificationIcon}
-              alt=""
-              width={24}
-              height={24}
+            <Icon
+              name="notification"
+              size={24}
               className={styles.icon}
-              aria-hidden
+              aria-hidden="true"
             />
             {hasUnread && <span className={styles.notificationDot} aria-hidden />}
           </button>
@@ -150,12 +148,11 @@ export const UserMenu = ({ user }: UserMenuProps) => {
         aria-label="Избранное"
         title="Избранное"
       >
-        <img 
-          src="/src/assets/like.svg" 
-          alt="" 
-          width={24} 
-          height={24}
+        <Icon
+          name="like"
+          size={24}
           className={styles.icon}
+          aria-hidden="true"
         />
       </button>
 
@@ -169,7 +166,6 @@ export const UserMenu = ({ user }: UserMenuProps) => {
           aria-haspopup="true"
           title="Меню пользователя"
         >
-          
           <span className={styles.userName}>{getUserName()}</span>
 
           <img
@@ -179,7 +175,6 @@ export const UserMenu = ({ user }: UserMenuProps) => {
             width={48}
             height={48}
           />
-    
         </button>
 
         {/* Выпадающее меню */}

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useId } from 'react';
-import { ChevronDownIcon } from '@/shared/ui/icons/ChevronDownIcon';
+import { Icon } from '@/shared/ui/Icon';
 import styles from './DropDownCity.module.css';
 
 export type CityOption = {
@@ -214,7 +214,7 @@ export const DropDownCity = ({
             className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ''}`}
             onClick={handleChevronClick}
           >
-            <ChevronDownIcon />
+            <Icon name="chevron-down" size={24} />
           </span>
         </div>
 

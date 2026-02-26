@@ -6,7 +6,7 @@ export interface CategoryColumnProps {
   categories: Array<{
     id: EntityId;
     name: string;
-    icon: string;
+    icon: string; 
     color: string;
     subcategories: Array<{
       id: EntityId;
