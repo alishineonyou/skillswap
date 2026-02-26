@@ -71,11 +71,11 @@
   width: 40px;
   height: 40px;
   padding: 0;
+  color: var(--text-color, #253017);
+  cursor: pointer;
   background: transparent;
   border: none;
   border-radius: 50%;
-  cursor: pointer;
-  color: var(--text-color, #253017);
   transition: all 0.3s ease;
 }
 

@@ -1,6 +1,6 @@
 .icon {
   display: inline-block;
   flex-shrink: 0;
-  color: currentColor; /* наследует цвет текста */
+  color: currentcolor; /* наследует цвет текста */
   transition: color 0.2s ease;
 }
