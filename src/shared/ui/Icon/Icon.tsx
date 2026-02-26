@@ -1,4 +1,5 @@
 import React from 'react';
+import clsx from 'clsx'; 
 import styles from './Icon.module.css';
 
 // Список всех доступных иконок
@@ -59,7 +60,7 @@ export const Icon = ({
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`${styles.icon} ${className}`}
+      className={clsx(styles.icon, className)}
       aria-hidden="true"
       {...props}
     >

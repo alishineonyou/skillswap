@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import { useAppSelector } from '@/app/store/hooks';
 import { useAuth } from '@/features/auth';
 import { selectAllExchangeRequests } from '@/features/exchangeRequests/selectors';
@@ -48,7 +49,7 @@ export const ExchangeButton = ({ skillId, onClick, onIncomingClick }: Props) => 
           variant="secondary"
           size="large"
           fullWidth
-          className={`${styles.exchangeButton} ${styles.incoming}`}
+          className={clsx(styles.exchangeButton, styles.incoming)}
           startIcon={<Icon name="clock" size={20} className={styles.clockIcon} />}
           onClick={onIncomingClick || onClick}
         >
@@ -64,7 +65,7 @@ export const ExchangeButton = ({ skillId, onClick, onIncomingClick }: Props) => 
           size="large"
           fullWidth
           disabled
-          className={`${styles.exchangeButton} ${styles.requested}`}
+          className={clsx(styles.exchangeButton, styles.requested)}
           startIcon={<Icon name="clock" size={20} className={styles.clockIcon} />}
         >
           Вы предложили обмен
@@ -94,7 +95,7 @@ export const ExchangeButton = ({ skillId, onClick, onIncomingClick }: Props) => 
         variant="secondary"
         size="large"
         fullWidth
-        className={`${styles.exchangeButton} ${styles.incoming}`}
+        className={clsx(styles.exchangeButton, styles.incoming)}
         startIcon={<Icon name="clock" size={20} className={styles.clockIcon} />}
         onClick={onIncomingClick || onClick}
       >
@@ -110,7 +111,7 @@ export const ExchangeButton = ({ skillId, onClick, onIncomingClick }: Props) => 
         variant="secondary"
         size="large"
         fullWidth
-        className={`${styles.exchangeButton} ${styles.incoming}`}
+        className={clsx(styles.exchangeButton, styles.incoming)}
         startIcon={<Icon name="clock" size={20} className={styles.clockIcon} />}
         onClick={onIncomingClick || onClick}
       >
@@ -126,7 +127,7 @@ export const ExchangeButton = ({ skillId, onClick, onIncomingClick }: Props) => 
         variant="secondary"
         size="large"
         fullWidth
-        className={`${styles.exchangeButton} ${styles.requested}`}
+        className={clsx(styles.exchangeButton, styles.requested)}
         startIcon={<Icon name="clock" size={20} className={styles.clockIcon} />}
       >
         Обмен предложен

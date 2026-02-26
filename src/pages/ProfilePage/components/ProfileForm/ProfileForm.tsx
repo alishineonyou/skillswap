@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import clsx from 'clsx';
 import type { Gender } from '@/entities/base';
 import type { City } from '@/entities/city/types';
 import { Button } from '@/shared/ui/Button';
@@ -101,7 +102,7 @@ export const ProfileForm = ({
 
       <div className={styles.row}>
         <DatePicker
-          className={[styles.rowField, styles.dateField].join(' ')}
+          className={clsx(styles.rowField, styles.dateField)}
           inputClassName={styles.rowField}
           label="Дата рождения"
           value={data.dateOfBirth}

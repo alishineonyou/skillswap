@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import clsx from 'clsx';
 import { Icon } from '@/shared/ui/Icon';
 
 import styles from './Select.module.css';
@@ -229,30 +230,15 @@ export const Select = ({
       ? unknownValuePlaceholder
       : placeholder;
 
-  const triggerClasses = [
-    styles.trigger,
-    triggerClassName ?? '',
-    isOpen ? styles.triggerOpen : '',
-    disabled ? styles.triggerDisabled : '',
-    error ? styles.triggerError : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
-
-  const rootClasses = [styles.root, isOpen ? styles.rootOpen : '', className ?? '']
-    .filter(Boolean)
-    .join(' ');
-  const sizeClass = styles[`size_${size}`];
-
   return (
-    <div ref={rootRef} className={[rootClasses, sizeClass].filter(Boolean).join(' ')}>
+    <div ref={rootRef} className={clsx(styles.root, styles[`size_${size}`], isOpen && styles.rootOpen, className)}>
       {name ? (
         <input type="hidden" name={name} value={selectedOption?.value ?? EMPTY_VALUE} />
       ) : null}
 
       {label ? (
         <label
-          className={[styles.label, labelClassName ?? ''].filter(Boolean).join(' ')}
+          className={clsx(styles.label, labelClassName)}
           htmlFor={selectId}
         >
           {label}
@@ -264,7 +250,7 @@ export const Select = ({
           id={selectId}
           type="button"
           role="combobox"
-          className={triggerClasses}
+          className={clsx(styles.trigger, triggerClassName, isOpen && styles.triggerOpen, disabled && styles.triggerDisabled, error && styles.triggerError)}
           aria-haspopup="listbox"
           aria-controls={listboxId}
           aria-expanded={isOpen}
@@ -279,18 +265,16 @@ export const Select = ({
           onKeyDown={handleTriggerKeyDown}
         >
           <span
-            className={[
+            className={clsx(
               styles.value,
-              valueClassName ?? '',
-              !selectedOption && !isUnknownControlledValue ? styles.valuePlaceholder : '',
-            ]
-              .filter(Boolean)
-              .join(' ')}
+              valueClassName,
+              !selectedOption && !isUnknownControlledValue && styles.valuePlaceholder
+            )}
           >
             {triggerLabel}
           </span>
           <span
-            className={[styles.chevron, isOpen ? styles.chevronOpen : ''].filter(Boolean).join(' ')}
+            className={clsx(styles.chevron, isOpen && styles.chevronOpen)}
             aria-hidden="true"
           >
             <Icon name="chevron-down" size={24} className={styles.chevronIcon} />
@@ -309,13 +293,7 @@ export const Select = ({
                   key={option.value}
                   type="button"
                   role="option"
-                  className={[
-                    styles.option,
-                    isSelected ? styles.optionSelected : '',
-                    isActive ? styles.optionActive : '',
-                  ]
-                    .filter(Boolean)
-                    .join(' ')}
+                  className={clsx(styles.option, isSelected && styles.optionSelected, isActive && styles.optionActive)}
                   aria-selected={isSelected}
                   aria-disabled={Boolean(option.disabled)}
                   disabled={option.disabled}

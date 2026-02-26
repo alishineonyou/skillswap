@@ -1,4 +1,5 @@
 import { InputHTMLAttributes, forwardRef } from 'react';
+import clsx from 'clsx';
 import styles from './Radio.module.css';
 
 export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
@@ -26,13 +27,13 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(({
   const radioId = id || `radio-${Math.random().toString(36).substr(2, 9)}`;
 
   return (
-    <div className={`${styles.root} ${disabled ? styles.disabled : ''} ${className || ''}`.trim()}>
+    <div className={clsx(styles.root, disabled && styles.disabled, className)}>
       <label htmlFor={radioId} className={styles.label}>
         <input
           ref={ref}
           type="radio"
           id={radioId}
-          className={`${styles.input} ${error ? styles.error : ''}`.trim()}
+          className={clsx(styles.input, error && styles.error)}
           disabled={disabled}
           {...props}
         />

@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import clsx from 'clsx';
 import { Icon } from '@/shared/ui/Icon';
 import styles from './DatePicker.module.css';
 
@@ -229,7 +230,7 @@ export const DatePicker = ({
   };
 
   return (
-    <div className={[styles.wrapper, className ?? ''].filter(Boolean).join(' ')} ref={wrapperRef}>
+    <div className={clsx(styles.wrapper, className)} ref={wrapperRef}>
       {label && (
         <span id={labelId} className={styles.label}>
           {label}
@@ -239,11 +240,7 @@ export const DatePicker = ({
       <button
         id={fieldId}
         type="button"
-        className={[
-          styles.input,
-          error ? styles.inputError : '',
-          inputClassName ?? ''
-        ].filter(Boolean).join(' ')}
+        className={clsx(styles.input, error && styles.inputError, inputClassName)}
         aria-labelledby={label ? labelId : undefined}
         aria-label={label ? undefined : 'Выбрать дату'}
         aria-expanded={open}
@@ -257,9 +254,7 @@ export const DatePicker = ({
         }}
       >
         <span
-          className={[styles.inputField, !formatInput(tempDate) ? styles.inputPlaceholder : '']
-            .filter(Boolean)
-            .join(' ')}
+          className={clsx(styles.inputField, !formatInput(tempDate) && styles.inputPlaceholder)}
         >
           {formatInput(tempDate) || placeholder}
         </span>
@@ -322,12 +317,14 @@ export const DatePicker = ({
                 aria-label="Выбрать месяц"
                 aria-expanded={monthOpen}
               >
+
                 <Icon
                   name="chevron-down"
                   size={24}
-                  className={`${styles.chevron} ${monthOpen ? styles.rotated : ''}`}
+                  className={clsx(styles.chevron, monthOpen && styles.rotated)}
                   aria-hidden="true"
                 />
+
               </button>
             </div>
 
@@ -342,12 +339,14 @@ export const DatePicker = ({
                 aria-label="Выбрать год"
                 aria-expanded={yearOpen}
               >
+
                 <Icon
                   name="chevron-down"
                   size={24}
-                  className={`${styles.chevron} ${yearOpen ? styles.rotated : ''}`}
+                  className={clsx(styles.chevron, yearOpen && styles.rotated)}
                   aria-hidden="true"
                 />
+                
               </button>
             </div>
           </div>
@@ -373,11 +372,7 @@ export const DatePicker = ({
                   onClick={() => !disabled && handleDaySelect(date)}
                   aria-label={formatAriaDate(date)}
                   aria-pressed={Boolean(selected)}
-                  className={`
-                    ${styles.day}
-                    ${outside ? styles.outside : styles.inside}
-                    ${selected ? styles.selected : ''}
-                  `}
+                  className={clsx(styles.day, outside ? styles.outside : styles.inside, selected && styles.selected)}
                 >
                   {day}
                 </button>

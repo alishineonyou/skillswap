@@ -1,4 +1,5 @@
 import React from 'react';
+import clsx from 'clsx';
 import styles from './Headline.module.css';
 
 type HeadlineLevel = 1 | 2 | 3 | 4 | 5 | 6;
@@ -26,9 +27,7 @@ export const Headline = ({
 
   return (
     <Tag
-      className={[styles.headline, styles[`level-${level}`], className]
-        .filter(Boolean)
-        .join(' ')}
+      className={clsx(styles.headline, styles[`level-${level}`], className)}
       {...rest}
     >
       {children}

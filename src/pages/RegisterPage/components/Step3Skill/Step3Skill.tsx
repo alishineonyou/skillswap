@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import clsx from 'clsx';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import { initializeCategories } from '@/features/categories/slice';
 import { Input } from '@/shared/ui/Input';
@@ -123,7 +124,7 @@ export function Step3Skill({
 
   return (
     <div className={styles.root}>
-      <div className={`${styles.columns} ${embedded ? styles.columnsEmbedded : ''}`}>
+      <div className={clsx(styles.columns, embedded && styles.columnsEmbedded)}>
         <div className={styles.left}>
           <form className={styles.form} onSubmit={handleSubmit} noValidate>
           <Input

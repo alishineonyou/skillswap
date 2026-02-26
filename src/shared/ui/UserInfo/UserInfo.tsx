@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import clsx from 'clsx';
 import { useAppSelector } from '@/app/store/hooks';
 import type { EntityId } from '@/entities/base';
 import { selectUserWithDetails } from '@/features/users/selectors';
@@ -79,17 +80,8 @@ export const UserInfo = ({
   if (showCity && cityName) metadata.push(cityName);
   if (showAge && age !== null) metadata.push(formatAge(age));
 
-  const rootClassName = [
-    styles.root,
-    styles[`size_${size}`],
-    styles[`orientation_${orientation}`],
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ');
-
   return (
-    <div className={rootClassName}>
+    <div className={clsx(styles.root, styles[`size_${size}`], styles[`orientation_${orientation}`], className)}>
       <img 
         className={styles.avatar} 
         src={avatarUrl} 
@@ -97,7 +89,7 @@ export const UserInfo = ({
         loading="lazy"
       />
       <div className={styles.content}>
-        <p className={[styles.name, nameClassName].filter(Boolean).join(' ')}>
+        <p className={clsx(styles.name, nameClassName)}>
           {user.name}
         </p>
         {metadata.length > 0 && (

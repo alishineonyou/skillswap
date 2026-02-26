@@ -1,4 +1,5 @@
 import React from 'react';
+import clsx from 'clsx';
 
 import styles from './Button.module.css';
 
@@ -49,16 +50,14 @@ export const Button = (props: ButtonProps) => {
   } = props;
 
   const isDisabled = disabled || isLoading;
-  const classes = [
+  const classes = clsx(
     styles.root,
     styles[variant],
     styles[size],
-    fullWidth ? styles.fullWidth : '',
-    isDisabled ? styles.disabled : '',
-    className || '',
-  ]
-    .filter(Boolean)
-    .join(' ');
+    fullWidth && styles.fullWidth,
+    isDisabled && styles.disabled,
+    className
+  );
 
   if (as === 'a') {
     const { onClick, onKeyDown, ...anchorRest } = rest as React.AnchorHTMLAttributes<HTMLAnchorElement>;

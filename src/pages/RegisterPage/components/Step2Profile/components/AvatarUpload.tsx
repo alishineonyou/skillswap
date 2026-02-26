@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import clsx from 'clsx';
 import { useAvatar } from '@/shared/hooks/useAvatar';
 import { Button } from '@/shared/ui';
 import { Icon } from '@/shared/ui/Icon';
@@ -65,7 +66,7 @@ export const AvatarUpload = ({
 
   if (variant === 'iconOnly') {
     return (
-      <div className={[styles.container, styles.containerIconOnly].join(' ')}>
+      <div className={clsx(styles.container, styles.containerIconOnly)}>
         <div
           className={styles.iconOnlyAvatarPreview}
           style={{ width: previewSize, height: previewSize }}
