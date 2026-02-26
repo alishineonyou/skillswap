@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { Modal } from '@/shared/ui/Modal/Modal';
-import NotificationIcon from '@/assets/notification.svg';
+import { Icon } from '@/shared/ui/Icon';
 import { useAppDispatch } from '@/app/store/hooks';
 import { createExchangeRequest } from '@/features/exchangeRequests/slice';
 import { addNotification } from '@/features/notifications/slice';
@@ -118,7 +118,7 @@ export const ExchangeModal = ({
       isOpen={isOpen}
       onClose={onClose}
       className={styles.customModal}
-      icon={<img src={NotificationIcon} alt="" aria-hidden="true" />}
+      icon={<Icon name="notification" size={24} aria-hidden="true" />}
       title={getTitle()}
       description={getDescription()}
       buttonText={getButtonText()}

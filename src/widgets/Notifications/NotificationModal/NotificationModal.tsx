@@ -12,7 +12,7 @@ import {
 } from '@/features/notifications';
 import type { Notification } from '@/features/notifications/types';
 import { Button } from '@/shared/ui/Button';
-import bulbIcon from '@/assets/bulb.svg';
+import { Icon } from '@/shared/ui/Icon';
 import styles from './NotificationModal.module.css';
 import { storage } from '@/shared/lib/storage';
 
@@ -90,13 +90,11 @@ export const NotificationModal = forwardRef<HTMLDivElement, NotificationModalPro
         <div key={n.id} className={styles.item}>
           <div className={styles.itemRow}>
             <div className={styles.itemContent}>
-              <img
-                src={bulbIcon}
-                alt=""
+              <Icon
+                name="bulb"
+                size={33}
                 className={styles.itemIcon}
-                width={33}
-                height={33}
-                aria-hidden
+                aria-hidden="true"
               />
               <div className={styles.itemMain}>
                 <p className={styles.itemMessage}>{getNotificationDisplayMessage(n)}</p>

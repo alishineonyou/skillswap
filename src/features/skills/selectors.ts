@@ -241,3 +241,26 @@ export const selectSkillsByUserId = createSelector(
   }
 );
 
+// Селектор для отсортированных навыков пользователей (для режима learn)
+export const selectSortedUserSkills = createSelector(
+  [
+    selectSkills,
+    (_state: RootState, userIds: EntityId[]) => userIds,
+    (_state: RootState, _userIds: EntityId[], sortType: SortType) => sortType
+  ],
+  (skills, userIds, sortType): EntityId[] => {
+    // Получаем все навыки этих пользователей
+    const userSkills = skills.filter(skill => userIds.includes(skill.userId));
+    
+    // Сортируем по ID
+    return [...userSkills]
+      .sort((a, b) => {
+        if (sortType === 'new') {
+          return b.id - a.id; // сначала новые (больший ID)
+        } else {
+          return a.id - b.id; // сначала старые (меньший ID)
+        }
+      })
+      .map(s => s.id);
+  }
+);

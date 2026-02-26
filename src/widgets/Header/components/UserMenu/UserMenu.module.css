@@ -25,7 +25,8 @@
   width: 12px;
   height: 12px;
   pointer-events: none;
-  background-color: #E0796E;
+  background-color: var(--notification-dot, #E0796E);
+  border: 2px solid var(--dot-border, white);
   border-radius: 50%;
 }
 
@@ -34,8 +35,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 4px; /* Добавил небольшой паддинг для зоны клика */
   font-size: 18px;
-  color: #253017;
+  color: var(--text-color, #253017);
   cursor: pointer;
   background: transparent;
   border: none;
@@ -44,9 +46,15 @@
 }
 
 .iconButton:focus-visible {
-  outline: 2px solid #ABD27A;
+  outline: 2px solid var(--focus-outline, #ABD27A);
   outline-offset: 2px;
 }
+
+.iconButton:hover {
+  background-color: var(--hover-bg, rgb(37 48 23 / 5%));
+}
+
+/* Класс для обертки иконок не нужен, так как .icon уже стилизован в Icon.module.css */
 
 .checkmark {
   font-size: 18px;
@@ -62,9 +70,10 @@
   display: flex;
   gap: 8px;
   align-items: center;
+  padding: 4px 8px; /* Добавил паддинги для комфортного клика */
   font-family: Roboto, sans-serif;
   font-size: 16px;
-  color: #253017;
+  color: var(--text-color, #253017);
   cursor: pointer;
   background: transparent;
   border: none;
@@ -73,8 +82,12 @@
 }
 
 .userButton:focus-visible {
-  outline: 2px solid #ABD27A;
+  outline: 2px solid var(--focus-outline, #ABD27A);
   outline-offset: 2px;
+}
+
+.userButton:hover {
+  background-color: var(--hover-bg, rgb(37 48 23 / 5%));
 }
 
 /* Аватар */
@@ -82,6 +95,7 @@
   width: 48px;
   height: 48px;
   object-fit: cover;
+  background-color: var(--avatar-bg, #f0f0f0);
   border-radius: 50%;
 }
 
@@ -90,6 +104,7 @@
   font-family: var(--font-family-body, 'Roboto');
   font-size: var(--font-size-sm, 16px);
   font-weight: var(--font-weight-regular, 400);
+  color: var(--text-color, #253017);
   letter-spacing: 0.02em;
 }
 
@@ -105,3 +120,5 @@
     transform: translateY(0);
   }
 }
+
+

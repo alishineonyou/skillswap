@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/features/auth/hooks/useAuth';
+import { Icon } from '@/shared/ui/Icon';
 import styles from './UserDropdown.module.css';
 
 interface UserDropdownProps {
@@ -66,7 +67,7 @@ export const UserDropdown = ({ onClose }: UserDropdownProps) => {
         tabIndex={0}
         title="Перейти в личный кабинет"
       >
-      Личный кабинет
+        Личный кабинет
       </button>
       
       {/* Пункт "Выйти" */}
@@ -78,12 +79,11 @@ export const UserDropdown = ({ onClose }: UserDropdownProps) => {
         title="Выйти из аккаунта"
       >
         <span>Выйти из аккаунта</span>
-         <img 
-          src="/src/assets/logout.svg" 
-          alt="" 
-          width={24} 
-          height={24}
+        <Icon 
+          name="logout" 
+          size={24} 
           className={styles.icon}
+          aria-hidden="true"
         />
       </button>
     </div>

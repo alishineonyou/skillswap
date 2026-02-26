@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import clsx from 'clsx';
 import { Checkbox, Button } from '@/shared/ui';
 import { CheckboxGroup } from '@/shared/ui/CheckboxGroup';
+import { Icon } from '@/shared/ui/Icon';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import { initializeCategories } from '@/features/categories/slice';
 import {
@@ -9,7 +10,6 @@ import {
   toggleSubcategorySelection,
 } from '@/features/filters/slice';
 import type { Category, Subcategory } from '@/entities/category/types';
-import chevronDownIcon from '@/assets/chevron-down.svg';
 import styles from './CategoryFilter.module.css';
 
 const VISIBLE_CATEGORIES_COUNT = 6;
@@ -167,10 +167,17 @@ export const CategoryFilter = () => {
         className={clsx(hasSubcategories && styles.categoryRow)}
       >
         {hasSubcategories && (
+<<<<<<< HEAD
           <img
             src={chevronDownIcon}
             alt=""
             className={clsx(styles.chevronIcon, isExpanded && styles.chevronExpanded)}
+=======
+          <Icon
+            name="chevron-down"
+            size={20}
+            className={`${styles.chevronIcon} ${isExpanded ? styles.chevronExpanded : ''}`}
+>>>>>>> develop
             aria-hidden="true"
           />
         )}
@@ -284,10 +291,17 @@ export const CategoryFilter = () => {
           className={styles.showAllButton}
           onClick={() => setShowAllCategories(!showAllCategories)}
           endIcon={
+<<<<<<< HEAD
             <img
               src={chevronDownIcon}
               alt=""
               className={clsx(styles.showAllChevron, showAllCategories && styles.showAllChevronExpanded)}
+=======
+            <Icon
+              name="chevron-down"
+              size={20}
+              className={`${styles.showAllChevron} ${showAllCategories ? styles.showAllChevronExpanded : ''}`}
+>>>>>>> develop
               aria-hidden="true"
             />
           }

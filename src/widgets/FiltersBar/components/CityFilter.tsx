@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import { Checkbox, Button } from '@/shared/ui';
 import { CheckboxGroup } from '@/shared/ui/CheckboxGroup';
+import { Icon } from '@/shared/ui/Icon';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import { initializeCities, selectCities } from '@/features/cities/slice';
 import { toggleCityFilter } from '@/features/filters/slice';
 import type { City } from '@/entities/city/types';
-import chevronDownIcon from '@/assets/chevron-down.svg';
 import styles from './CityFilter.module.css';
 
 const VISIBLE_CITIES_COUNT = 5;
@@ -47,13 +47,18 @@ export const CityFilter = () => {
     </div>
   );
 
+  // Обработчик для CheckboxGroup (можно оставить пустым, так как управление через отдельные чекбоксы)
+  const handleGroupChange = () => {
+    // Группа управляется через отдельные чекбоксы, поэтому ничего не делаем
+  };
+
   return (
     <div>
       <CheckboxGroup
         name="cities"
         label="Город"
         value={selectedCityIds.map(String)}
-        onChange={() => {}}
+        onChange={handleGroupChange}
         orientation="vertical"
       >
         {initialCities.map(renderCityRow)}
@@ -76,10 +81,17 @@ export const CityFilter = () => {
           className={styles.showAllButton}
           onClick={() => setShowAllCities(!showAllCities)}
           endIcon={
+<<<<<<< HEAD
             <img
               src={chevronDownIcon}
               alt=""
               className={clsx(styles.showAllChevron, showAllCities && styles.showAllChevronExpanded)}
+=======
+            <Icon
+              name="chevron-down"
+              size={20}
+              className={`${styles.showAllChevron} ${showAllCities ? styles.showAllChevronExpanded : ''}`}
+>>>>>>> develop
               aria-hidden="true"
             />
           }

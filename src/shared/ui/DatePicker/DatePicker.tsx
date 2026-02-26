@@ -1,9 +1,10 @@
 import { useEffect, useId, useRef, useState } from 'react';
+<<<<<<< HEAD
 import clsx from 'clsx';
+=======
+import { Icon } from '@/shared/ui/Icon';
+>>>>>>> develop
 import styles from './DatePicker.module.css';
-
-import calendarIcon from '@/assets/calendar.svg';
-import chevronDown from '@/assets/chevron-down2.svg';
 
 interface DatePickerProps {
   label?: string;
@@ -260,7 +261,7 @@ export const DatePicker = ({
         >
           {formatInput(tempDate) || placeholder}
         </span>
-        <img src={calendarIcon} className={styles.icon} alt="" />
+        <Icon name="calendar" size={24} className={styles.icon} aria-hidden="true" />
       </button>
 
       {error && (
@@ -319,10 +320,18 @@ export const DatePicker = ({
                 aria-label="Выбрать месяц"
                 aria-expanded={monthOpen}
               >
+<<<<<<< HEAD
                 <img
                   src={chevronDown}
                   className={clsx(styles.chevron, monthOpen && styles.rotated)}
                   alt=""
+=======
+                <Icon
+                  name="chevron-down"
+                  size={24}
+                  className={`${styles.chevron} ${monthOpen ? styles.rotated : ''}`}
+                  aria-hidden="true"
+>>>>>>> develop
                 />
               </button>
             </div>
@@ -338,10 +347,18 @@ export const DatePicker = ({
                 aria-label="Выбрать год"
                 aria-expanded={yearOpen}
               >
+<<<<<<< HEAD
                 <img
                   src={chevronDown}
                   className={clsx(styles.chevron, yearOpen && styles.rotated)}
                   alt=""
+=======
+                <Icon
+                  name="chevron-down"
+                  size={24}
+                  className={`${styles.chevron} ${yearOpen ? styles.rotated : ''}`}
+                  aria-hidden="true"
+>>>>>>> develop
                 />
               </button>
             </div>

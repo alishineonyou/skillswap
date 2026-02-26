@@ -1,6 +1,10 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+<<<<<<< HEAD
 import clsx from 'clsx';
 import { ChevronDownIcon } from '@/shared/ui/icons/ChevronDownIcon';
+=======
+import { Icon } from '@/shared/ui/Icon';
+>>>>>>> develop
 
 import styles from './Select.module.css';
 
@@ -277,7 +281,7 @@ export const Select = ({
             className={clsx(styles.chevron, isOpen && styles.chevronOpen)}
             aria-hidden="true"
           >
-            <ChevronDownIcon className={styles.chevronIcon} />
+            <Icon name="chevron-down" size={24} className={styles.chevronIcon} />
           </span>
         </button>
 

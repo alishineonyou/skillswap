@@ -7,7 +7,7 @@ import { DatePicker } from '@/shared/ui/DatePicker/DatePicker';
 import { Input } from '@/shared/ui/Input';
 import { Select } from '@/shared/ui/Select';
 import { DropDownCity } from '@/shared/ui/DropDownCity'; 
-import { EditFieldIcon } from '@/shared/ui/icons/EditFieldIcon';
+import { Icon } from '@/shared/ui/Icon';
 import styles from './ProfileForm.module.css';
 
 export interface ProfileFormState {
@@ -48,7 +48,7 @@ export const ProfileForm = ({
   onSave,
 }: ProfileFormProps) => {
   const [isPasswordInputVisible, setIsPasswordInputVisible] = useState(false);
-  const editAdornment = <EditFieldIcon className={styles.editIcon} aria-hidden="true" />;
+  const editAdornment = <Icon name="edit" size={20} className={styles.editIcon} aria-hidden="true" />;
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -152,7 +152,7 @@ export const ProfileForm = ({
             rows={6}
           />
           <span className={styles.textareaEdit} aria-hidden="true">
-            <EditFieldIcon className={styles.editIcon} />
+            <Icon name="edit" size={20} className={styles.editIcon} />
           </span>
         </div>
       </div>

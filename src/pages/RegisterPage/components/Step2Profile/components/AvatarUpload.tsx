@@ -2,8 +2,7 @@ import { useState, useEffect } from 'react';
 import clsx from 'clsx';
 import { useAvatar } from '@/shared/hooks/useAvatar';
 import { Button } from '@/shared/ui';
-import { AvatarGenerateIcon } from '@/shared/ui/icons/AvatarGenerateIcon';
-import refreshIcon from '@/assets/refresh.svg';
+import { Icon } from '@/shared/ui/Icon';
 import styles from './AvatarUpload.module.css';
 
 export interface AvatarUploadProps {
@@ -80,7 +79,7 @@ export const AvatarUpload = ({
             aria-label="Сменить аватар"
             onClick={handleRefresh}
           >
-            <AvatarGenerateIcon className={styles.iconOnlyActionIcon} aria-hidden="true" />
+            <Icon name="avatar-generate" className={styles.iconOnlyActionIcon} aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -100,7 +99,7 @@ export const AvatarUpload = ({
             size="small"
             onClick={handleRefresh}
             className={styles.actionButton}
-            startIcon={<img src={refreshIcon} alt="" className={styles.icon} />}
+            startIcon={<Icon name="refresh" size={18} className={styles.icon} />}
           >
             Сгенерировать другой
           </Button>

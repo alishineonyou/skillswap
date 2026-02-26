@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Checkbox, Radio } from '@/shared/ui';
-import { ChevronDownIcon } from '@/shared/ui/icons/ChevronDownIcon';
+import { Icon } from '@/shared/ui/Icon';
 import styles from './Dropdown.module.css';
 
 export type DropdownOption = {
@@ -195,7 +195,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
             styles.chevron,
             isOpen && styles.chevronOpen
           )}>
-            <ChevronDownIcon className={styles.chevronIcon} />
+            <Icon name="chevron-down" size={20} className={styles.chevronIcon} />
           </span>
         </button>
 

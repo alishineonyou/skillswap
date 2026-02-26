@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Modal } from '@/shared/ui/Modal';
-import DoneIcon from '@/assets/Done.svg';
+import { Icon } from '@/shared/ui/Icon';
 import styles from './SuccessModal.module.css';
 
 export interface SuccessModalProps {
@@ -28,7 +28,7 @@ export const SuccessModal = ({
       isOpen={isOpen}
       onClose={onClose}
       icon={
-        <img src={DoneIcon} alt="" className={styles.icon} aria-hidden />
+        <Icon name="done" size={48} className={styles.icon} aria-hidden="true" />
       }
       title="Ваше предложение создано"
       description="Теперь вы можете предложить обмен"
