@@ -153,18 +153,11 @@ export const SkillsDropdownMenu = ({ className = '' }: SkillsDropdownMenuProps) 
         aria-label="Все навыки"
       >
         <span>Все навыки</span>
-<<<<<<< HEAD
-        <img
-          src={chevronDownIcon}
-          alt=""
-          className={clsx(styles.chevron, isOpen && styles.chevronOpen)}
-          aria-hidden="true"
-=======
+
         <Icon
           name="chevron-down"
-          className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ''}`}
+          className={clsx(styles.chevron, isOpen && styles.chevronOpen)}
           size={24}
->>>>>>> develop
         />
       </button>
 

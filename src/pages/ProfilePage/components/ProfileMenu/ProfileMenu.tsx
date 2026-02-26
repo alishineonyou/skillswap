@@ -1,14 +1,6 @@
 import { NavLink } from 'react-router-dom';
-<<<<<<< HEAD
 import clsx from 'clsx';
-import { ProfileExchangesIcon } from '@/shared/ui/icons/ProfileExchangesIcon';
-import { ProfileFavoritesIcon } from '@/shared/ui/icons/ProfileFavoritesIcon';
-import { ProfilePersonalDataIcon } from '@/shared/ui/icons/ProfilePersonalDataIcon';
-import { ProfileRequestsIcon } from '@/shared/ui/icons/ProfileRequestsIcon';
-import { ProfileSkillsIcon } from '@/shared/ui/icons/ProfileSkillsIcon';
-=======
 import { Icon } from '@/shared/ui/Icon';
->>>>>>> develop
 import styles from './ProfileMenu.module.css';
 
 interface ProfileMenuProps {
@@ -23,25 +15,16 @@ export const ProfileMenu = ({ userSkillId }: ProfileMenuProps) => {
     <nav className={styles.menu} aria-label="Меню профиля">
       <ul className={styles.list}>
         <li>
-<<<<<<< HEAD
           <button type="button" className={clsx(styles.item, styles.itemDisabled)} disabled>
-            <ProfileRequestsIcon className={styles.icon} aria-hidden="true" />
-=======
-          <button type="button" className={[styles.item, styles.itemDisabled].join(' ')} disabled>
             <Icon name="requests" size={24} className={styles.icon} aria-hidden="true" />
->>>>>>> develop
             <span>Заявки</span>
           </button>
         </li>
 
         <li>
-<<<<<<< HEAD
+
           <button type="button" className={clsx(styles.item, styles.itemDisabled)} disabled>
-            <ProfileExchangesIcon className={styles.icon} aria-hidden="true" />
-=======
-          <button type="button" className={[styles.item, styles.itemDisabled].join(' ')} disabled>
             <Icon name="exchanges" size={24} className={styles.icon} aria-hidden="true" />
->>>>>>> develop
             <span>Мои обмены</span>
           </button>
         </li>

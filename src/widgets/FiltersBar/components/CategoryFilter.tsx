@@ -167,17 +167,11 @@ export const CategoryFilter = () => {
         className={clsx(hasSubcategories && styles.categoryRow)}
       >
         {hasSubcategories && (
-<<<<<<< HEAD
-          <img
-            src={chevronDownIcon}
-            alt=""
-            className={clsx(styles.chevronIcon, isExpanded && styles.chevronExpanded)}
-=======
+
           <Icon
             name="chevron-down"
             size={20}
-            className={`${styles.chevronIcon} ${isExpanded ? styles.chevronExpanded : ''}`}
->>>>>>> develop
+            className={clsx(styles.chevronIcon, isExpanded && styles.chevronExpanded)}
             aria-hidden="true"
           />
         )}
@@ -291,17 +285,11 @@ export const CategoryFilter = () => {
           className={styles.showAllButton}
           onClick={() => setShowAllCategories(!showAllCategories)}
           endIcon={
-<<<<<<< HEAD
-            <img
-              src={chevronDownIcon}
-              alt=""
-              className={clsx(styles.showAllChevron, showAllCategories && styles.showAllChevronExpanded)}
-=======
+
             <Icon
               name="chevron-down"
               size={20}
-              className={`${styles.showAllChevron} ${showAllCategories ? styles.showAllChevronExpanded : ''}`}
->>>>>>> develop
+              className={clsx(styles.showAllChevron, showAllCategories && styles.showAllChevronExpanded)}
               aria-hidden="true"
             />
           }

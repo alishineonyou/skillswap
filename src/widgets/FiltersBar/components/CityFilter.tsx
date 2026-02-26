@@ -81,17 +81,11 @@ export const CityFilter = () => {
           className={styles.showAllButton}
           onClick={() => setShowAllCities(!showAllCities)}
           endIcon={
-<<<<<<< HEAD
-            <img
-              src={chevronDownIcon}
-              alt=""
-              className={clsx(styles.showAllChevron, showAllCities && styles.showAllChevronExpanded)}
-=======
+
             <Icon
               name="chevron-down"
               size={20}
-              className={`${styles.showAllChevron} ${showAllCities ? styles.showAllChevronExpanded : ''}`}
->>>>>>> develop
+              className={clsx(styles.showAllChevron, showAllCities && styles.showAllChevronExpanded)}
               aria-hidden="true"
             />
           }

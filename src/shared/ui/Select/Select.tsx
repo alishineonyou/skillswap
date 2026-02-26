@@ -1,10 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-<<<<<<< HEAD
 import clsx from 'clsx';
-import { ChevronDownIcon } from '@/shared/ui/icons/ChevronDownIcon';
-=======
 import { Icon } from '@/shared/ui/Icon';
->>>>>>> develop
 
 import styles from './Select.module.css';
 

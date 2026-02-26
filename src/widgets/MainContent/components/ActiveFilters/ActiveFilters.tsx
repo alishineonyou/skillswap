@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import clsx from 'clsx';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import { Button } from '@/shared/ui/Button';
 import { Icon } from '@/shared/ui/Icon';
@@ -7,8 +8,7 @@ import {
   toggleCategorySelection,
   toggleSubcategorySelection,
   setGenderFilter,
-  toggleCityFilter,
-  resetFilters,
+  toggleCityFilter
 } from '@/features/filters/slice';
 import { selectSkillType } from '@/features/filters/slice';
 import type { SkillType } from '@/entities/skill/types';
@@ -130,7 +130,7 @@ export const ActiveFilters = ({ className }: ActiveFiltersProps) => {
   }
 
   return (
-    <div className={`${styles.container} ${className || ''}`}>
+    <div className={clsx(styles.container, className)}> 
       <div className={styles.filtersList}>
         {activeFilters.map(filter => (
           <Button
