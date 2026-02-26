@@ -28,7 +28,7 @@
 
 .item:hover {
   text-decoration: none;
-  background-color: var(--Disabled, #e4e8df);
+  background-color: var(--color-disabled, #e4e8df);
 }
 
 .itemActive {

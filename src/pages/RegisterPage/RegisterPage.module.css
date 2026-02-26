@@ -88,3 +88,8 @@
     font-size: var(--font-size-xs);
     color: var(--color-caption);
 }
+
+:global(.dark-theme) .illustration,
+:global([data-theme="dark"]) .illustration {
+  filter: brightness(2.5);
+}

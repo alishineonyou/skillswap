@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import { createPortal } from 'react-dom';
 import type { EntityId } from '@/entities/base';
-import styles from './MenuPanel.module.css';
+import styles from '../SkillsDropdownMenu.module.css';
 
 export interface MenuPanelProps {
   /** Данные категорий с подкатегориями */

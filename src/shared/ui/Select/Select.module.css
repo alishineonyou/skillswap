@@ -11,7 +11,7 @@
   font-style: normal;
   font-weight: var(--body-font-weight);
   line-height: var(--body-line-height);
-  color: var(--Text, #253017);
+  color: var(--text-color, #253017);
   letter-spacing: 0.32px;
 }
 
@@ -45,7 +45,7 @@
   padding: 10px 20px;
   font-family: var(--font-family-body);
   font-size: var(--font-size-sm, 16px);
-  color: var(--Text, var(--text-color, #253017));
+  color: var(--text-color, #253017);
   text-align: left;
   cursor: pointer;
   background: var(--base-color, #fff);

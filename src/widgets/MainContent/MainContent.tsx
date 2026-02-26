@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useAppSelector } from '@/app/store/hooks';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/features/auth/hooks/useAuth';
 import type { EntityId } from '@/entities/base';
 import styles from './MainContent.module.css';
 import { selectSkillsError, selectSkillsStatus } from '@/features/skills/slice';
@@ -10,6 +11,7 @@ import {
   selectPerfectMatches,
   selectPersonalizedRecommendations,
 } from '@/features/users/selectors';
+import { ActiveFilters } from '@widgets/MainContent/components/ActiveFilters';
 import { SectionGrid } from '@widgets/MainContent/components/SectionGrid';
 import { SectionHeader } from '@widgets/MainContent/components/SectionHeader';
 import { useSidebarMode } from '@widgets/MainContent/hooks/useSidebarMode';
@@ -22,14 +24,13 @@ import {
   selectRecommendedSkills,
   selectFilteredSkillIds,
   selectSortedSkillIds,
+  selectSortedUserSkills, // ✅ Новый селектор
   SortType
 } from '@/features/skills/selectors.ts';
 import { selectSkillType } from '@/features/filters/selectors';
-import { AuthService } from '@/features/auth';
 
 const RECOMMENDED_SECTION_LIMIT = 9;
 
-// Объединенный тип для всех возможных секций
 type SectionKey = 'popular' | 'new' | 'recommended' | 'perfect' | null;
 
 export const MainContent = () => {
@@ -42,8 +43,9 @@ export const MainContent = () => {
   const [sortType, setSortType] = useState<SortType>('default');
   const mode = useSidebarMode();
 
-  const isAuthenticated = AuthService.isAuthenticated();
-  const currentUser = AuthService.getCurrentUser();
+  const { user: currentUser, isAuthenticated } = useAuth();
+  const currentUserId = currentUser?.id ?? null;
+
   const users = useAppSelector((state) => state.users.items);
   const skills = useAppSelector((state) => state.skills.items);
   const skillType = useAppSelector(selectSkillType);
@@ -64,9 +66,8 @@ export const MainContent = () => {
 
   const recommendedSkills = useAppSelector(selectRecommendedSkills).map((s) => s.id);
 
-  // Данные для авторизованных
-  const perfectMatches = useAppSelector(
-    currentUser ? selectPerfectMatches(currentUser.id) : () => []
+  const perfectMatches = useAppSelector(state => 
+    selectPerfectMatches(state, currentUserId)
   );
 
   const perfectMatchSkillIds = useMemo(() => {
@@ -74,18 +75,19 @@ export const MainContent = () => {
       .map(user => skills.find(skill => skill.userId === user.id)?.id)
       .filter((id): id is number => id !== undefined);
   }, [perfectMatches, skills]);
+  
   const perfectMatchPreview = useMemo(
     () => perfectMatchSkillIds.slice(0, 3),
     [perfectMatchSkillIds]
   );
+  
   const excludedUserIds = useMemo(
     () => perfectMatches.map(u => u.id),
     [perfectMatches]
   );
-  const personalizedRecommendations = useAppSelector(
-    currentUser
-      ? selectPersonalizedRecommendations(currentUser.id, excludedUserIds)
-      : () => []
+
+  const personalizedRecommendations = useAppSelector(state => 
+    selectPersonalizedRecommendations(state, currentUserId, excludedUserIds)
   );
 
   const handleBackToMain = () => {
@@ -108,16 +110,24 @@ export const MainContent = () => {
     (usersStatus === 'loading' || skillsStatus === 'loading');
   const errorMessage = usersError ?? skillsError;
 
-  // Логика выбора в зависимости от режима (для фильтров)
-  const displaySkillIds = useMemo(() => {
-    if (skillType === 'learn') {
-      return filteredUsers
-        .map(user => skills.find(skill => skill.userId === user.id)?.id)
-        .filter((id): id is number => id !== undefined);
-    } else {
-      return sortType === 'default' ? filteredSkillIds : sortedSkillIds;
-    }
-  }, [skillType, filteredUsers, skills, filteredSkillIds, sortedSkillIds, sortType]);
+  // Мемоизируем userIds для предотвращения лишних ререндеров
+const userIds = useMemo(() => filteredUsers.map(u => u.id), [filteredUsers]);
+
+// Используем селектор через useAppSelector
+const sortedUserSkillIds = useAppSelector(state => 
+  selectSortedUserSkills(state, userIds, sortType)
+);
+
+// Исправленная логика отображения с сортировкой для всех режимов
+const displaySkillIds = useMemo(() => {
+  if (skillType === 'learn') {
+    // Для режима "Хочу научиться" - используем отсортированные навыки пользователей
+    return sortedUserSkillIds;
+  } else {
+    // Для режимов "Все" и "Могу научить" - используем существующую логику
+    return sortType === 'default' ? filteredSkillIds : sortedSkillIds;
+  }
+}, [skillType, sortedUserSkillIds, filteredSkillIds, sortedSkillIds, sortType]);
 
   return (
     <section className={styles.content}>
@@ -126,6 +136,8 @@ export const MainContent = () => {
       {mode === 'single' ? (
         /* РЕЖИМ ФИЛЬТРАЦИИ */
         <>
+          <ActiveFilters className={styles.activeFilters} />
+          
           <SectionHeader
             title="Подходящие предложения"
             appearance="filtered"
@@ -151,7 +163,7 @@ export const MainContent = () => {
       ) : (
         /* РЕЖИМ СЕКЦИЙ (БЕЗ ФИЛЬТРОВ) */
         <>
-          {isAuthenticated ? (
+          {isAuthenticated() ? (
             /* АВТОРИЗОВАННЫЙ ПОЛЬЗОВАТЕЛЬ */
             <ul className={styles.sectionList}>
               {/* Секция 1: Точные совпадения */}
@@ -176,7 +188,7 @@ export const MainContent = () => {
                   />
                 </li>
               )}
-              {/* Секция 2: Новые идеи - показываем только если не выбрана другая секция */}
+              {/* Секция 2: Новые идеи */}
               {(!selectedSection || selectedSection === 'new') && (
                 <li className={styles.sectionListItem}>
                   <SectionHeader
@@ -198,13 +210,12 @@ export const MainContent = () => {
                   />
                 </li>
               )}
-              {/* Секция 3: Рекомендуем - показываем только если не выбрана другая секция */}
+              {/* Секция 3: Рекомендуем */}
               {(!selectedSection || selectedSection === 'recommended') && (
                 <li className={styles.sectionListItem}>
                   <SectionHeader
                     title="Рекомендуем"
                     className={styles.sectionHeader}
-                    // Без кнопки "Смотреть все", всегда показывает 9 карточек
                   />
                   <SectionGrid
                     skillIds={personalizedRecommendations}
@@ -268,7 +279,6 @@ export const MainContent = () => {
                   <SectionHeader
                     title="Рекомендуем"
                     className={styles.sectionHeader}
-                    // Без кнопки "Смотреть все", всегда показывает 9 карточек
                   />
                   <SectionGrid
                     skillIds={recommendedSkills}

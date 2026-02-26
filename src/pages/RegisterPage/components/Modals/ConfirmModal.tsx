@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { Modal } from '@/shared/ui/Modal';
 import { Button } from '@/shared/ui/Button';
+import { Icon } from '@/shared/ui/Icon';
 import styles from './ConfirmModal.module.css';
-import EditIcon from '@/assets/edit.svg';
 
 export interface ConfirmModalProps {
   isOpen: boolean;
@@ -82,7 +82,7 @@ export const ConfirmModal = ({
               size="medium"
               onClick={onEdit}
               disabled={isConfirming}
-              endIcon={<img src={EditIcon} className={styles.editIcon} />}
+              endIcon={<Icon name="edit" size={20} className={styles.editIcon} />}
               className={styles.editButton}
             >
               Редактировать

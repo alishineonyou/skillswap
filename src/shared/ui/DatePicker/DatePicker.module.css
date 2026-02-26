@@ -46,8 +46,9 @@
 .icon {
   position: absolute;
   right: 20px;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
+  color: var(--text-color);
 }
 
 .popover {
@@ -84,14 +85,15 @@
 
 .chevronBtn {
   padding: 0;
+  color: var(--text-color);
   cursor: pointer;
   background: none;
   border: none;
 }
 
 .chevron {
-  width: 16px;
-  height: 8px;
+  width: 24px;
+  height: 24px;
   transition: transform 0.2s ease;
 }
 

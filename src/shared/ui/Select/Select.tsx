@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { ChevronDownIcon } from '@/shared/ui/icons/ChevronDownIcon';
+import { Icon } from '@/shared/ui/Icon';
 
 import styles from './Select.module.css';
 
@@ -293,7 +293,7 @@ export const Select = ({
             className={[styles.chevron, isOpen ? styles.chevronOpen : ''].filter(Boolean).join(' ')}
             aria-hidden="true"
           >
-            <ChevronDownIcon className={styles.chevronIcon} />
+            <Icon name="chevron-down" size={24} className={styles.chevronIcon} />
           </span>
         </button>
 

@@ -1,8 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { Icon } from '@/shared/ui/Icon';
 import styles from './DatePicker.module.css';
-
-import calendarIcon from '@/assets/calendar.svg';
-import chevronDown from '@/assets/chevron-down2.svg';
 
 interface DatePickerProps {
   label?: string;
@@ -265,7 +263,7 @@ export const DatePicker = ({
         >
           {formatInput(tempDate) || placeholder}
         </span>
-        <img src={calendarIcon} className={styles.icon} alt="" />
+        <Icon name="calendar" size={24} className={styles.icon} aria-hidden="true" />
       </button>
 
       {error && (
@@ -324,10 +322,11 @@ export const DatePicker = ({
                 aria-label="Выбрать месяц"
                 aria-expanded={monthOpen}
               >
-                <img
-                  src={chevronDown}
+                <Icon
+                  name="chevron-down"
+                  size={24}
                   className={`${styles.chevron} ${monthOpen ? styles.rotated : ''}`}
-                  alt=""
+                  aria-hidden="true"
                 />
               </button>
             </div>
@@ -343,10 +342,11 @@ export const DatePicker = ({
                 aria-label="Выбрать год"
                 aria-expanded={yearOpen}
               >
-                <img
-                  src={chevronDown}
+                <Icon
+                  name="chevron-down"
+                  size={24}
                   className={`${styles.chevron} ${yearOpen ? styles.rotated : ''}`}
-                  alt=""
+                  aria-hidden="true"
                 />
               </button>
             </div>

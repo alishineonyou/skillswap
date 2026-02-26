@@ -30,7 +30,7 @@
 .card {
   box-sizing: border-box;
   padding: 25px;
-  background: white;
+  background: var(--base-color, #fff);
   border-radius: 20px;
 }
 

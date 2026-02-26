@@ -1,10 +1,8 @@
 import { Button, Headline } from '@/shared/ui';
+import { Icon } from '@/shared/ui/Icon';
 import { useAppSelector } from '@/app/store/hooks';
 import { selectHasAnyFilters } from '@/features/filters/selectors';
 import { selectFilteredSkillsCount } from '@/features/skills/selectors'; 
-import chevronRightIcon from '@/assets/chevron-right.svg';
-import chevronLeftIcon from '@/assets/chevron-left.svg';
-import sortIcon from '@/assets/sort.svg';
 import styles from './SectionHeader.module.css';
 
 export interface SectionHeaderProps {
@@ -40,20 +38,25 @@ export const SectionHeader = ({
 
   // В режиме "назад" показываем левую иконку и меняем текст
   const buttonLabel = isBackMode ? 'На главную' : actionLabel;
-  const buttonIcon = isBackMode ? (
-    <img src={chevronLeftIcon} alt="" className={styles.actionIcon} aria-hidden="true" />
-  ) : effectiveAppearance === 'filtered' ? (
-    <img src={sortIcon} alt="" className={styles.actionIcon} aria-hidden="true" />
-  ) : undefined;
+  
+  // Определяем иконку для начала кнопки
+  const getButtonStartIcon = () => {
+    if (isBackMode) {
+      return <Icon name="chevron-left" size={20} className={styles.actionIcon} />;
+    }
+    if (effectiveAppearance === 'filtered') {
+      return <Icon name="sort" size={20} className={styles.actionIcon} />;
+    }
+    return undefined;
+  };
 
-  const buttonEndIcon = !isBackMode && effectiveAppearance === 'default' ? (
-    <img
-      src={chevronRightIcon}
-      alt=""
-      className={styles.actionChevron}
-      aria-hidden="true"
-    />
-  ) : undefined;
+  // Определяем иконку для конца кнопки
+  const getButtonEndIcon = () => {
+    if (!isBackMode && effectiveAppearance === 'default') {
+      return <Icon name="chevron-right" size={20} className={styles.actionChevron} />;
+    }
+    return undefined;
+  };
 
   const handleClick = isBackMode ? onBackClick : onActionClick;
   const showButton = (isBackMode || (showAction && actionLabel && onActionClick)) && buttonLabel;
@@ -77,8 +80,8 @@ export const SectionHeader = ({
             size="medium"
             className={buttonClassName}
             onClick={handleClick}
-            startIcon={buttonIcon}
-            endIcon={buttonEndIcon}
+            startIcon={getButtonStartIcon()}
+            endIcon={getButtonEndIcon()}
           >
             {buttonLabel}
           </Button>

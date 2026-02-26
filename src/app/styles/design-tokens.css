@@ -42,11 +42,12 @@
   --color-error: #ff6b4a;
   --color-input-border: #444;
   --color-button-muted: #2a2a2a;
-  --color-input-spinner: rgba(255 255 255 / 10%);
+  --color-input-spinner: rgb(255 255 255 / 10%);
   --color-input-caret: #9bc26b;
   --color-caption: #b0b0b0;
-  --color-overlay: rgba(0, 0, 0, 0.6);
-
+  --color-overlay: rgb(0 0 0 / 60%);
+  --color-button-hover: #6e7b55;
+  --color-disabled: #6e7b55;
   --color-tag-business: #322b3a;
   --color-tag-art: #3a2e37;
   --color-tag-language: #3d392b;

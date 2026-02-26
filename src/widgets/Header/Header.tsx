@@ -5,6 +5,7 @@ import { Link } from '@/shared/ui/Link';
 import { SkillsDropdownMenu } from './components/SkillsDropdownMenu';
 import { UserMenu } from './components/UserMenu/UserMenu';
 import { useAuth } from '@/features/auth/hooks/useAuth';
+import { Icon } from '@/shared/ui/Icon';
 import styles from './Header.module.css';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useTheme } from '@/shared/hooks/useTheme';
@@ -16,7 +17,6 @@ export const Header = () => {
   const { theme, toggleTheme } = useTheme();
 
   const handleLoginClick = () => {
-    // Передаем текущий путь в state
     navigate('/login', { state: { from: location.pathname } });
   };
 
@@ -46,13 +46,14 @@ export const Header = () => {
         
         {/* Кнопка смены темы */}
         <button
-          className={styles.moonButton}
+          className={styles.themeButton}
           aria-label="Переключить тему"
           onClick={toggleTheme}
         >
-          <img
-            src={theme === 'light' ? '/src/assets/moon.svg' : '/src/assets/sun.svg'}
-            alt=""
+          <Icon
+            name={theme === 'light' ? 'moon' : 'sun'}
+            size={24}
+            className={styles.themeIcon}
           />
         </button>
 
@@ -64,14 +65,12 @@ export const Header = () => {
             <div className={styles.authButtons}>
               <Button 
                 variant="secondary" 
-                className={styles.loginButton}
                 onClick={handleLoginClick} 
               >
                 Войти
               </Button>
               <Button 
                 variant="primary" 
-                className={styles.registerButton}
                 onClick={handleRegisterClick}
               >
                 Зарегистрироваться
